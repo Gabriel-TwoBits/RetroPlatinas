@@ -1290,7 +1290,10 @@ def test_normal_ending_mem_addr_fires_when_cortex_s_fight_loads_the_ending_level
     list(
         zip(
             KEY_ACHIEVEMENTS,
-            ("0xH6188d=h34_d0xH6188d=h34_0xQ619ae=1_d0xQ619ae=0",),
+            (
+                "0xH6188d=h34_d0xH6188d=h34_0xQ619ae=1_d0xQ619ae=0",
+                "0xH6188d=h34_d0xH6188d=h34_0xO619ad=1_d0xO619ad=0",
+            ),
             strict=True,
         )
     ),

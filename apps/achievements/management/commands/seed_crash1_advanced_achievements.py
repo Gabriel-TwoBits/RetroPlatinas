@@ -170,6 +170,13 @@ KEY_ACHIEVEMENTS = (
         4,
         "Win the key in Sunset Vista's Cortex bonus round, the way to Whole Hog.",
     ),
+    KeyAchievement(
+        "Key to the Dark",
+        "Jaws of Darkness",
+        0x619AD,
+        2,
+        "Win the key in Jaws of Darkness' Cortex bonus round, the way to Fumbling in the Dark.",
+    ),
 )
 
 
