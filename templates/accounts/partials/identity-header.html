@@ -4,7 +4,10 @@
     <div class="flex min-w-0 gap-4">
       <img src="{{ avatar_url }}" alt="" width="80" height="80" class="h-20 w-20 shrink-0 rounded-2xl border border-line2">
       <div class="min-w-0">
-        <h1 class="break-all font-display text-3xl font-bold leading-none text-txt">{{ profile_user.username }}</h1>
+        <div class="flex flex-wrap items-baseline gap-x-2">
+          <h1 class="break-all font-display text-3xl font-bold leading-none text-txt">{{ profile_user.username }}</h1>
+          {% if profile_user.is_developer %}<span class="rounded-chip border border-brand-dim px-1.5 font-data text-xs font-normal text-brand">{% trans "Developer" %}</span>{% endif %}
+        </div>
         {% if profile_user.bio %}
           <p class="mt-2 max-w-lg whitespace-pre-line break-words text-sm leading-relaxed text-txt-muted">{{ profile_user.bio }}</p>
         {% endif %}

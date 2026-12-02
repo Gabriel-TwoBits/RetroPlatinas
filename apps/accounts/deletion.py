@@ -30,6 +30,7 @@ def anonymize(user):
     user.played_games.all().delete()
     user.set_preferences.all().delete()
     user.set_requests.all().delete()
+    user.developer_applications.all().delete()
     user.notifications.all().delete()
     SuspiciousActivity.objects.filter(user=user).delete()
     Friendship.objects.filter(Q(user=user) | Q(friend=user)).delete()
@@ -52,6 +53,7 @@ def anonymize(user):
     user.is_active = False
     user.is_staff = False
     user.is_superuser = False
+    user.is_developer = False
     user.last_login = None
     user.save()
     user.groups.clear()

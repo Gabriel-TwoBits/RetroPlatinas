@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 14:27-0300\n"
+"POT-Creation-Date: 2026-12-02 14:35-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -24,7 +24,7 @@ msgstr ""
 msgid "This username is reserved."
 msgstr "Este nome de usuário é reservado."
 
-#: apps/accounts/forms.py:34 apps/accounts/models.py:32
+#: apps/accounts/forms.py:34 apps/accounts/models.py:34
 msgid "A user with that email already exists."
 msgstr "Já existe um usuário com esse email."
 
@@ -62,31 +62,36 @@ msgstr "bio"
 msgid "email verified"
 msgstr "e-mail confirmado"
 
-#: apps/accounts/models.py:41 apps/achievements/models.py:369
-#: apps/anticheat/models.py:24 apps/games/models.py:289
-#: apps/games/models.py:358 apps/leaderboards/models.py:93
-#: apps/notifications/models.py:39 apps/set_requests/models.py:38
+#: apps/accounts/models.py:25
+msgid "developer"
+msgstr "desenvolvedor"
+
+#: apps/accounts/models.py:43 apps/achievements/models.py:369
+#: apps/anticheat/models.py:24 apps/developers/models.py:22
+#: apps/games/models.py:289 apps/games/models.py:358
+#: apps/leaderboards/models.py:93 apps/notifications/models.py:44
+#: apps/set_requests/models.py:38
 msgid "user"
 msgstr "usuário"
 
-#: apps/accounts/models.py:44
+#: apps/accounts/models.py:46
 msgid "friend"
 msgstr "amigo"
 
-#: apps/accounts/models.py:46 apps/achievements/models.py:113
+#: apps/accounts/models.py:48 apps/achievements/models.py:113
 #: apps/achievements/models.py:190 apps/achievements/models.py:262
 #: apps/anticheat/models.py:28 apps/comments/models.py:43
-#: apps/games/models.py:94 apps/leaderboards/models.py:54
-#: apps/notifications/models.py:46 apps/set_requests/models.py:48
-#: apps/tickets/models.py:59
+#: apps/developers/models.py:32 apps/games/models.py:94
+#: apps/leaderboards/models.py:54 apps/notifications/models.py:51
+#: apps/set_requests/models.py:48 apps/tickets/models.py:59
 msgid "created at"
 msgstr "criado em"
 
-#: apps/accounts/models.py:49
+#: apps/accounts/models.py:51
 msgid "friendship"
 msgstr "amizade"
 
-#: apps/accounts/models.py:50
+#: apps/accounts/models.py:52
 msgid "friendships"
 msgstr "amizades"
 
@@ -131,12 +136,12 @@ msgid "%(game)s — %(set)s subset"
 msgstr "%(game)s — subset %(set)s"
 
 #: apps/accounts/ranking.py:19
-#: templates/accounts/partials/identity-header.html:23
+#: templates/accounts/partials/identity-header.html:26
 msgid "Hardcore"
 msgstr "Hardcore"
 
 #: apps/accounts/ranking.py:20
-#: templates/accounts/partials/identity-header.html:34
+#: templates/accounts/partials/identity-header.html:37
 msgid "Softcore"
 msgstr "Softcore"
 
@@ -165,7 +170,7 @@ msgid "Badge"
 msgstr "Emblema"
 
 #: apps/achievements/admin.py:57 apps/achievements/models.py:181
-#: apps/achievements/models.py:253
+#: apps/achievements/models.py:253 apps/developers/models.py:29
 msgid "status"
 msgstr "status"
 
@@ -422,7 +427,7 @@ msgstr "revisões de conquista"
 
 #: apps/achievements/models.py:376 apps/achievements/models.py:387
 #: apps/tickets/models.py:49
-#: templates/accounts/partials/identity-header.html:64
+#: templates/accounts/partials/identity-header.html:67
 #: templates/accounts/partials/sec-recent-unlocks.html:15
 #: templates/feed/partials/feed-list.html:14
 #: templates/games/partials/achievement-row.html:18 templates/home.html:75
@@ -443,7 +448,7 @@ msgid "user unlocks"
 msgstr "desbloqueios de usuário"
 
 #: apps/achievements/models.py:387
-#: templates/accounts/partials/identity-header.html:64
+#: templates/accounts/partials/identity-header.html:67
 #: templates/accounts/partials/sec-recent-unlocks.html:15
 #: templates/games/partials/achievement-row.html:18 templates/home.html:76
 #: templates/home.html:149 templates/tickets/detail.html:16
@@ -556,7 +561,7 @@ msgstr "Muitos desbloqueios em pouco tempo"
 msgid "Unlock right after the session started"
 msgstr "Desbloqueio logo após o início da sessão"
 
-#: apps/anticheat/models.py:16
+#: apps/anticheat/models.py:16 apps/developers/models.py:14
 msgid "Pending"
 msgstr "Pendente"
 
@@ -568,7 +573,7 @@ msgstr "Legítimo"
 msgid "Cheater"
 msgstr "Trapaceiro"
 
-#: apps/anticheat/models.py:26 apps/notifications/models.py:41
+#: apps/anticheat/models.py:26 apps/notifications/models.py:46
 msgid "kind"
 msgstr "tipo"
 
@@ -580,11 +585,11 @@ msgstr "detalhes"
 msgid "review status"
 msgstr "status da revisão"
 
-#: apps/anticheat/models.py:41
+#: apps/anticheat/models.py:41 apps/developers/models.py:40
 msgid "reviewed by"
 msgstr "revisado por"
 
-#: apps/anticheat/models.py:43
+#: apps/anticheat/models.py:43 apps/developers/models.py:42
 msgid "reviewed at"
 msgstr "revisado em"
 
@@ -691,6 +696,65 @@ msgstr "Termos de uso"
 #: apps/core/views.py:55
 msgid "Unknown feed filter"
 msgstr "Filtro de feed desconhecido"
+
+#: apps/developers/admin.py:24
+msgid "Approve selected applications"
+msgstr "Aprovar as candidaturas selecionadas"
+
+#: apps/developers/admin.py:28
+#, python-format
+msgid "%(count)d application approved."
+msgid_plural "%(count)d applications approved."
+msgstr[0] "%(count)d candidatura aprovada."
+msgstr[1] "%(count)d candidaturas aprovadas."
+
+#: apps/developers/admin.py:32
+msgid "Reject selected applications"
+msgstr "Recusar as candidaturas selecionadas"
+
+#: apps/developers/admin.py:36
+#, python-format
+msgid "%(count)d application rejected."
+msgid_plural "%(count)d applications rejected."
+msgstr[0] "%(count)d candidatura recusada."
+msgstr[1] "%(count)d candidaturas recusadas."
+
+#: apps/developers/forms.py:15
+msgid "About you"
+msgstr "Sobre você"
+
+#: apps/developers/forms.py:18
+msgid ""
+"Which games you want to build sets for, and what you have done so far: "
+"achievements written here or elsewhere, memory hunting, code notes."
+msgstr ""
+"Para quais jogos você quer criar sets e o que já fez até aqui: conquistas "
+"escritas aqui ou em outro lugar, caça de endereços de memória, anotações de "
+"código."
+
+#: apps/developers/models.py:15
+msgid "Approved"
+msgstr "Aprovada"
+
+#: apps/developers/models.py:16
+msgid "Rejected"
+msgstr "Recusada"
+
+#: apps/developers/models.py:24
+msgid "message"
+msgstr "mensagem"
+
+#: apps/developers/models.py:45
+msgid "developer application"
+msgstr "candidatura a desenvolvedor"
+
+#: apps/developers/models.py:46
+msgid "developer applications"
+msgstr "candidaturas a desenvolvedor"
+
+#: apps/developers/views.py:30
+msgid "Your application was sent. Staff will review it."
+msgstr "Sua candidatura foi enviada. A equipe vai analisá-la."
 
 #: apps/games/admin.py:15
 msgid "Game icon"
@@ -1132,42 +1196,42 @@ msgstr "entrada de placar"
 msgid "leaderboard entries"
 msgstr "entradas de placar"
 
-#: apps/notifications/display.py:19
+#: apps/notifications/display.py:20
 #, python-format
 msgid ""
 "Your achievement “%(achievement)s” in the %(set)s subset is now official."
 msgstr "Sua conquista “%(achievement)s” do subset %(set)s agora é oficial."
 
-#: apps/notifications/display.py:21
+#: apps/notifications/display.py:22
 #, python-format
 msgid "Your achievement “%(achievement)s” is now official."
 msgstr "Sua conquista “%(achievement)s” agora é oficial."
 
-#: apps/notifications/display.py:24
+#: apps/notifications/display.py:25
 #, python-format
 msgid ""
 "Your achievement “%(achievement)s” in the %(set)s subset is now unofficial."
 msgstr ""
 "Sua conquista “%(achievement)s” do subset %(set)s deixou de ser oficial."
 
-#: apps/notifications/display.py:27
+#: apps/notifications/display.py:28
 #, python-format
 msgid "Your achievement “%(achievement)s” is now unofficial."
 msgstr "Sua conquista “%(achievement)s” deixou de ser oficial."
 
-#: apps/notifications/display.py:37
+#: apps/notifications/display.py:38
 #, python-format
 msgid ""
 "%(actor)s resolved your ticket on “%(achievement)s” in the %(set)s subset."
 msgstr ""
 "%(actor)s resolveu seu ticket sobre “%(achievement)s” no subset %(set)s."
 
-#: apps/notifications/display.py:39
+#: apps/notifications/display.py:40
 #, python-format
 msgid "%(actor)s resolved your ticket on “%(achievement)s”."
 msgstr "%(actor)s resolveu seu ticket sobre “%(achievement)s”."
 
-#: apps/notifications/display.py:42
+#: apps/notifications/display.py:43
 #, python-format
 msgid ""
 "%(actor)s closed your ticket on “%(achievement)s” in the %(set)s subset "
@@ -1176,12 +1240,21 @@ msgstr ""
 "%(actor)s fechou sem correção seu ticket sobre “%(achievement)s” no subset "
 "%(set)s."
 
-#: apps/notifications/display.py:45
+#: apps/notifications/display.py:46
 #, python-format
 msgid "%(actor)s closed your ticket on “%(achievement)s” without a fix."
 msgstr "%(actor)s fechou sem correção seu ticket sobre “%(achievement)s”."
 
+#: apps/notifications/display.py:54
+msgid "Your developer application was approved: you are now a developer."
+msgstr ""
+"Sua candidatura a desenvolvedor foi aprovada: agora você é desenvolvedor."
+
 #: apps/notifications/display.py:56
+msgid "Your developer application was not approved."
+msgstr "Sua candidatura a desenvolvedor não foi aprovada."
+
+#: apps/notifications/display.py:67
 #, python-format
 msgid ""
 "%(actor)s commented on your achievement “%(achievement)s” in the %(set)s "
@@ -1189,24 +1262,24 @@ msgid ""
 msgstr ""
 "%(actor)s comentou na sua conquista “%(achievement)s” do subset %(set)s."
 
-#: apps/notifications/display.py:59
+#: apps/notifications/display.py:70
 #, python-format
 msgid "%(actor)s commented on your achievement “%(achievement)s”."
 msgstr "%(actor)s comentou na sua conquista “%(achievement)s”."
 
-#: apps/notifications/display.py:62
+#: apps/notifications/display.py:73
 #, python-format
 msgid ""
 "%(actor)s unlocked your achievement “%(achievement)s” in the %(set)s subset."
 msgstr ""
 "%(actor)s desbloqueou a sua conquista “%(achievement)s” do subset %(set)s."
 
-#: apps/notifications/display.py:65
+#: apps/notifications/display.py:76
 #, python-format
 msgid "%(actor)s unlocked your achievement “%(achievement)s”."
 msgstr "%(actor)s desbloqueou a sua conquista “%(achievement)s”."
 
-#: apps/notifications/display.py:70
+#: apps/notifications/display.py:81
 #, python-format
 msgid ""
 "%(actor)s reported a problem with your achievement “%(achievement)s” in the "
@@ -1215,48 +1288,61 @@ msgstr ""
 "%(actor)s reportou um problema na sua conquista “%(achievement)s” no subset "
 "%(set)s."
 
-#: apps/notifications/display.py:74
+#: apps/notifications/display.py:85
 #, python-format
 msgid "%(actor)s reported a problem with your achievement “%(achievement)s”."
 msgstr "%(actor)s reportou um problema na sua conquista “%(achievement)s”."
 
-#: apps/notifications/models.py:28
+#: apps/notifications/display.py:91
+#, python-format
+msgid "%(actor)s applied to be a developer."
+msgstr "%(actor)s se candidatou a desenvolvedor."
+
+#: apps/notifications/models.py:31
 msgid "Comment on your achievement"
 msgstr "Comentário na sua conquista"
 
-#: apps/notifications/models.py:29
+#: apps/notifications/models.py:32
 msgid "Unlock of your achievement"
 msgstr "Desbloqueio da sua conquista"
 
-#: apps/notifications/models.py:30
+#: apps/notifications/models.py:33
 msgid "Status change of your achievement"
 msgstr "Mudança de status da sua conquista"
 
-#: apps/notifications/models.py:31
+#: apps/notifications/models.py:34
 msgid "Ticket on your achievement"
 msgstr "Ticket na sua conquista"
 
-#: apps/notifications/models.py:32
+#: apps/notifications/models.py:35
 msgid "Your ticket closed"
 msgstr "Seu ticket foi fechado"
 
-#: apps/notifications/models.py:42
+#: apps/notifications/models.py:36
+msgid "Your developer application reviewed"
+msgstr "Sua candidatura a desenvolvedor analisada"
+
+#: apps/notifications/models.py:37
+msgid "New developer application"
+msgstr "Nova candidatura a desenvolvedor"
+
+#: apps/notifications/models.py:47
 msgid "message parameters"
 msgstr "parâmetros da mensagem"
 
-#: apps/notifications/models.py:43
+#: apps/notifications/models.py:48
 msgid "target URL"
 msgstr "URL de destino"
 
-#: apps/notifications/models.py:44
+#: apps/notifications/models.py:49
 msgid "read"
 msgstr "lida"
 
-#: apps/notifications/models.py:52
+#: apps/notifications/models.py:57
 msgid "notification"
 msgstr "notificação"
 
-#: apps/notifications/models.py:53
+#: apps/notifications/models.py:58
 msgid "notifications"
 msgstr "notificações"
 
@@ -1353,12 +1439,13 @@ msgstr "Excluir minha conta"
 #: templates/accounts/delete-account.html:9
 msgid ""
 "This cannot be undone. Your unlocks, points, leaderboard entries, comments, "
-"tickets, set requests, follows and notifications are deleted, and your "
-"email, password and bio are wiped."
+"tickets, set requests, developer applications, follows and notifications are "
+"deleted, and your email, password and bio are wiped."
 msgstr ""
 "Não dá para desfazer. Seus desbloqueios, pontos, entradas em leaderboards, "
-"comentários, tickets, pedidos de set, pessoas seguidas e notificações são "
-"apagados, e seu e-mail, senha e bio são removidos."
+"comentários, tickets, pedidos de set, candidaturas a desenvolvedor, pessoas "
+"seguidas e notificações são apagados, e seu e-mail, senha e bio são "
+"removidos."
 
 #: templates/accounts/delete-account.html:10
 msgid ""
@@ -1481,33 +1568,37 @@ msgstr "%(shown)s pts hardcore"
 msgid "%(shown)s softcore pts"
 msgstr "%(shown)s pts softcore"
 
-#: templates/accounts/partials/identity-header.html:12
+#: templates/accounts/partials/identity-header.html:9
+msgid "Developer"
+msgstr "Desenvolvedor"
+
+#: templates/accounts/partials/identity-header.html:15
 #, python-format
 msgid "member since %(date)s"
 msgstr "membro desde %(date)s"
 
-#: templates/accounts/partials/identity-header.html:16
+#: templates/accounts/partials/identity-header.html:19
 #: templates/accounts/profile-edit.html:4
 #: templates/accounts/profile-edit.html:8
 msgid "Edit profile"
 msgstr "Editar perfil"
 
-#: templates/accounts/partials/identity-header.html:27
-#: templates/accounts/partials/identity-header.html:38
+#: templates/accounts/partials/identity-header.html:30
+#: templates/accounts/partials/identity-header.html:41
 #, python-format
 msgid "#%(rank)s of %(players)s"
 msgstr "#%(rank)s de %(players)s"
 
-#: templates/accounts/partials/identity-header.html:29
-#: templates/accounts/partials/identity-header.html:40
+#: templates/accounts/partials/identity-header.html:32
+#: templates/accounts/partials/identity-header.html:43
 msgid "unranked"
 msgstr "sem ranking"
 
-#: templates/accounts/partials/identity-header.html:53 templates/home.html:135
+#: templates/accounts/partials/identity-header.html:56 templates/home.html:135
 msgid "Playing now"
 msgstr "Jogando agora"
 
-#: templates/accounts/partials/identity-header.html:53
+#: templates/accounts/partials/identity-header.html:56
 msgid "Last played"
 msgstr "Último jogo"
 
@@ -2003,7 +2094,7 @@ msgstr "Voltar às anotações de código"
 
 #: templates/achievements/code-notes.html:4
 #: templates/achievements/code-notes.html:10
-#: templates/docs/statuses-and-contributing.html:63
+#: templates/docs/statuses-and-contributing.html:68
 #: templates/games/detail.html:37
 msgid "Code notes"
 msgstr "Anotações de código"
@@ -2252,6 +2343,41 @@ msgstr "Idioma"
 #: templates/components/site-menu.html:38
 msgid "Change language"
 msgstr "Mudar idioma"
+
+#: templates/developers/apply.html:4 templates/developers/apply.html:8
+#: templates/docs/statuses-and-contributing.html:60
+msgid "Become a developer"
+msgstr "Seja desenvolvedor"
+
+#: templates/developers/apply.html:9
+msgid ""
+"Anyone logged in writes unofficial achievements. Developers also claim a "
+"game, so the community knows who is building its set. Staff review each "
+"application."
+msgstr ""
+"Qualquer pessoa logada escreve conquistas não oficiais. Desenvolvedores "
+"também reservam um jogo, para a comunidade saber quem está criando o set "
+"dele. A equipe analisa cada candidatura."
+
+#: templates/developers/apply.html:12
+msgid "You are a developer."
+msgstr "Você é desenvolvedor."
+
+#: templates/developers/apply.html:14
+#, python-format
+msgid "Your application of %(date)s awaits review."
+msgstr "Sua candidatura de %(date)s está aguardando análise."
+
+#: templates/developers/apply.html:16
+#, python-format
+msgid "Your application of %(date)s was not approved. You can apply again."
+msgstr ""
+"Sua candidatura de %(date)s não foi aprovada. Você pode se candidatar de "
+"novo."
+
+#: templates/developers/apply.html:25
+msgid "Send application"
+msgstr "Enviar candidatura"
 
 #: templates/docs/creating-achievements.html:4
 msgid ""
@@ -3227,7 +3353,21 @@ msgstr ""
 "Adicione uma anotação de código para cada endereço que você desvendou, para "
 "o próximo autor começar dali."
 
-#: templates/docs/statuses-and-contributing.html:65
+#: templates/docs/statuses-and-contributing.html:61
+msgid ""
+"To build a whole set, apply to be a developer. Staff review each "
+"application; a developer claims a game so the community knows who is working "
+"on it."
+msgstr ""
+"Para criar um set inteiro, candidate-se a desenvolvedor. A equipe analisa "
+"cada candidatura; um desenvolvedor reserva um jogo para a comunidade saber "
+"quem está trabalhando nele."
+
+#: templates/docs/statuses-and-contributing.html:62
+msgid "Apply to be a developer →"
+msgstr "Candidatar-se a desenvolvedor →"
+
+#: templates/docs/statuses-and-contributing.html:70
 msgid ""
 "A code note describes one memory address of a game: its size, the values it "
 "takes and what they mean."
@@ -3235,7 +3375,7 @@ msgstr ""
 "Uma anotação de código descreve um endereço de memória de um jogo: o "
 "tamanho, os valores que ele assume e o que eles significam."
 
-#: templates/docs/statuses-and-contributing.html:66
+#: templates/docs/statuses-and-contributing.html:71
 msgid ""
 "Anyone can read and search them. A logged-in player adds new ones; the "
 "author or staff edit or delete a note."
@@ -3243,7 +3383,7 @@ msgstr ""
 "Qualquer pessoa pode ler e buscar as anotações. Um jogador logado adiciona "
 "novas; o autor ou a equipe edita ou apaga uma anotação."
 
-#: templates/docs/statuses-and-contributing.html:67
+#: templates/docs/statuses-and-contributing.html:72
 msgid ""
 "Notes are a starting point, not the truth: many come from RetroAchievements "
 "and describe another region or revision of the game. Check each address in "
@@ -3734,11 +3874,12 @@ msgstr ""
 
 #: templates/legal/privacy.html:16
 msgid ""
-"Contributions: the achievements, code notes, leaderboards, comments and "
-"tickets you write, and the sets you request."
+"Contributions: the achievements, code notes, leaderboards, comments, tickets "
+"and developer applications you write, and the sets you request."
 msgstr ""
-"Contribuições: as conquistas, anotações de código, leaderboards, comentários "
-"e tickets que você escreve, e os sets que você pede."
+"Contribuições: as conquistas, anotações de código, leaderboards, "
+"comentários, tickets e candidaturas a desenvolvedor que você escreve, e os "
+"sets que você pede."
 
 #: templates/legal/privacy.html:17
 msgid ""
@@ -3812,16 +3953,17 @@ msgstr "Por quanto tempo guardamos"
 #: templates/legal/privacy.html:42
 msgid ""
 "As long as your account exists. When you delete it, your unlocks, points, "
-"leaderboard entries, comments, tickets, set requests, follows and "
-"notifications are deleted and your email, password and bio are wiped. The "
-"achievements, code notes and leaderboards you made stay on the site, "
-"credited to a deleted user (see the Terms of use)."
+"leaderboard entries, comments, tickets, set requests, developer "
+"applications, follows and notifications are deleted and your email, password "
+"and bio are wiped. The achievements, code notes and leaderboards you made "
+"stay on the site, credited to a deleted user (see the Terms of use)."
 msgstr ""
 "Enquanto sua conta existir. Quando você a exclui, seus desbloqueios, pontos, "
-"entradas em leaderboards, comentários, tickets, pedidos de set, pessoas "
-"seguidas e notificações são apagados, e seu e-mail, senha e bio são "
-"removidos. As conquistas, anotações de código e leaderboards que você criou "
-"continuam no site, creditadas a um usuário excluído (veja os Termos de uso)."
+"entradas em leaderboards, comentários, tickets, pedidos de set, candidaturas "
+"a desenvolvedor, pessoas seguidas e notificações são apagados, e seu e-mail, "
+"senha e bio são removidos. As conquistas, anotações de código e leaderboards "
+"que você criou continuam no site, creditadas a um usuário excluído (veja os "
+"Termos de uso)."
 
 #: templates/legal/privacy.html:46
 msgid "Your rights"

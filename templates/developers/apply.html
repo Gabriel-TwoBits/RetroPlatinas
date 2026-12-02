@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Become a developer" %} — RetroPlatinas{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-xl px-4 py-10">
+  <h1 class="border-b border-line2 pb-3 font-display text-2xl font-bold text-txt">{% trans "Become a developer" %}</h1>
+  <p class="mt-4 text-sm leading-relaxed text-txt-muted">{% trans "Anyone logged in writes unofficial achievements. Developers also claim a game, so the community knows who is building its set. Staff review each application." %}</p>
+
+  {% if user.is_developer %}
+    <p class="mt-6 border-l-2 border-brand py-1 pl-3 text-sm text-txt">{% trans "You are a developer." %}</p>
+  {% elif latest.status == "pending" %}
+    <p class="mt-6 border-l-2 border-gold py-1 pl-3 text-sm text-txt">{% blocktrans with date=latest.created_at|date:"SHORT_DATE_FORMAT" %}Your application of {{ date }} awaits review.{% endblocktrans %}</p>
+  {% elif latest.status == "rejected" %}
+    <p class="mt-6 border-l-2 border-line2 py-1 pl-3 text-sm text-txt-muted">{% blocktrans with date=latest.created_at|date:"SHORT_DATE_FORMAT" %}Your application of {{ date }} was not approved. You can apply again.{% endblocktrans %}</p>
+  {% else %}
+    {# No application yet, or one approved before the role was revoked. #}
+  {% endif %}
+
+  {% if may_apply %}
+    <form method="post" class="rp-form mt-6">
+      {% csrf_token %}
+      {% include "components/form-fields.html" %}
+      <button type="submit" class="mt-2 w-full rounded-tile bg-brand px-4 py-2.5 font-display text-sm font-bold text-brand-ink">{% trans "Send application" %}</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

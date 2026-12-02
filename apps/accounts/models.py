@@ -21,6 +21,8 @@ class User(AbstractUser):
     # Accounts made by staff, commands or the admin are trusted; only sign-up on the site sets it
     # False until the emailed link is followed.
     email_verified = models.BooleanField(default=True, verbose_name=_("email verified"))
+    # Granted when staff approve the user's developer application.
+    is_developer = models.BooleanField(default=False, verbose_name=_("developer"))
 
     class Meta(AbstractUser.Meta):
         constraints = [

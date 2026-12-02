@@ -1,12 +1,13 @@
-"""Creates the notifications an achievement's author and a ticket's reporter receive. Nobody is
-notified of what they did themselves, and an inactive account, which cannot log in to read them,
-is notified of nothing.
+"""Creates the notifications an achievement's author, a ticket's reporter, a developer applicant
+and staff receive. Nobody is notified of what they did themselves, and an inactive account, which
+cannot log in to read them, is notified of nothing.
 
 Imports nothing from the achievements app, which calls into it while recording revisions.
 """
 
 from dataclasses import dataclass
 
+from django.contrib.auth import get_user_model
 from django.urls import reverse
 
 from apps.notifications.models import Notification
@@ -151,3 +152,41 @@ def notify_ticket_closed(ticket, resolver):
             },
             target_url=reverse("ticket_detail", args=[ticket.pk]),
         )
+
+
+def notify_new_application(application):
+    """Tells every active staff member but the applicant that `application` awaits review."""
+    staff = (
+        get_user_model()
+        .objects.filter(is_staff=True, is_active=True)
+        .exclude(pk=application.user_id)
+    )
+    Notification.objects.bulk_create(
+        [
+            Notification(
+                user=member,
+                kind=Notification.KIND_NEW_APPLICATION,
+                params={"actor": application.user.username},
+                target_url=reverse(
+                    "admin:developers_developerapplication_change", args=[application.pk]
+                ),
+            )
+            for member in staff
+        ]
+    )
+
+
+def notify_application_reviewed(applications):
+    """Tells each applicant whether staff approved or rejected their application."""
+    Notification.objects.bulk_create(
+        [
+            Notification(
+                user_id=application.user_id,
+                kind=Notification.KIND_APPLICATION,
+                params={"state": application.status},
+                target_url=reverse("developer_apply"),
+            )
+            for application in applications
+            if application.user.is_active
+        ]
+    )

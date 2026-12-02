@@ -4,6 +4,7 @@ the reader's language from its kind and parameters."""
 from django.utils.translation import gettext
 
 from apps.achievements.models import Achievement
+from apps.developers.models import DeveloperApplication
 from apps.notifications.models import Notification
 from apps.tickets.models import Ticket
 
@@ -47,6 +48,16 @@ def _ticket_closed_template(notification, in_subset):
         raise ValueError(f"Notification {notification.pk} has unknown state {params['state']!r}")
 
 
+def _application_template(notification):
+    state = notification.params["state"]
+    if state == DeveloperApplication.Status.APPROVED:
+        return gettext("Your developer application was approved: you are now a developer.")
+    elif state == DeveloperApplication.Status.REJECTED:
+        return gettext("Your developer application was not approved.")
+    else:
+        raise ValueError(f"Notification {notification.pk} has unknown state {state!r}")
+
+
 def _template(notification):
     """The message's translated template; an achievement of a subset carries the subset's
     title under `set`."""
@@ -74,6 +85,10 @@ def _template(notification):
         return gettext("%(actor)s reported a problem with your achievement “%(achievement)s”.")
     elif notification.kind == Notification.KIND_TICKET_CLOSED:
         return _ticket_closed_template(notification, in_subset)
+    elif notification.kind == Notification.KIND_APPLICATION:
+        return _application_template(notification)
+    elif notification.kind == Notification.KIND_NEW_APPLICATION:
+        return gettext("%(actor)s applied to be a developer.")
     else:
         raise ValueError(f"Notification {notification.pk} has unknown kind {notification.kind!r}")
 

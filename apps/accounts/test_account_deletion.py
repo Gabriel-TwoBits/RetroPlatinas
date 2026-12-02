@@ -7,6 +7,7 @@ from apps.accounts.deletion import deleted_username
 from apps.accounts.models import Friendship
 from apps.achievements.models import Achievement, UserUnlock
 from apps.comments.models import Comment
+from apps.developers.models import DeveloperApplication
 from apps.games.models import Console, Game, PlayerGame
 from apps.leaderboards.models import Leaderboard, LeaderboardEntry
 from apps.notifications.emit import notify_unlock
@@ -46,6 +47,7 @@ def world(db):
     )
     PlayerGame.objects.create(user=alice, game=game)
     SetRequest.objects.create(user=alice, game=game)
+    DeveloperApplication.objects.create(user=alice, message="hi")
     Friendship.objects.create(user=alice, friend=bob)
     Friendship.objects.create(user=bob, friend=alice)
     return alice, bob, alices, board
@@ -79,6 +81,7 @@ def test_deleting_removes_play_data_comments_tickets_and_follows(client, world):
     assert not Comment.objects.filter(author=alice).exists()
     assert not Ticket.objects.filter(reporter=alice).exists()
     assert not SetRequest.objects.filter(user=alice).exists()
+    assert not DeveloperApplication.objects.filter(user=alice).exists()
     assert not PlayerGame.objects.filter(user=alice).exists()
     assert not Friendship.objects.exists()
 

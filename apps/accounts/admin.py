@@ -12,16 +12,18 @@ class UserAdmin(DjangoUserAdmin):
         "softcore_points",
         "hardcore_points",
         "is_staff",
+        "is_developer",
         "email_verified",
         "date_joined",
     )
-    list_filter = (*DjangoUserAdmin.list_filter, "email_verified")
+    list_filter = (*DjangoUserAdmin.list_filter, "is_developer", "email_verified")
     fieldsets = DjangoUserAdmin.fieldsets + (
         (
             "RetroPlatinas",
             {
                 "fields": (
                     "email_verified",
+                    "is_developer",
                     "bio",
                     "softcore_points",
                     "hardcore_points",
