@@ -1407,28 +1407,30 @@ def attempt_problems(title, attempt, level_id, opening, session):
             "neither a quit nor a game over"
         )
     elif attempt.outcome == SUBMITTED:
-        problems += submit_problems(title, attempt, session)
+        problems += submit_problems(title, attempt, level_id, session)
     else:
         pass  # Running, cut short by a state load, or canceled by a quit or a game over.
     return problems
 
 
-def submit_problems(title, attempt, session):
-    """A submit off Stage Clear and the map, or with a time other than the frames from the start
-    to the first win after it (session.wins, the frame the stage is won is not played)."""
+def submit_problems(title, attempt, level_id, session):
+    """A submit off Stage Clear and the map, or with a time other than the frames played from the
+    start to the first win of the stage `level_id` after it (session.wins, the frame the stage is
+    won is not played). A bonus round won inside the stage is no win of it, and its save screen
+    is not played."""
     problems = []
     if attempt.end.level_id not in SUBMIT_LIDS:
         problems.append(f"{title}: submitted on lid {attempt.end.level_id:#x}")
     else:
         pass  # Submitted on Stage Clear or the map.
     start, end = attempt.start.clock, attempt.end.clock
-    wins = [clock for clock in session.wins if start < clock <= end]
+    wins = [win for win in session.wins if start < win.clock <= end and win.level_id == level_id]
     if not wins:
         problems.append(f"{title}: submitted at clock {end} with no win since clock {start}")
-    elif attempt.end.value != wins[0] - start:
+    elif attempt.end.value != wins[0].played - attempt.start.played + 1:
         problems.append(
             f"{title}: submitted {attempt.end.value} frames, the stage was won "
-            f"{wins[0] - start} frames after the start"
+            f"{wins[0].played - attempt.start.played + 1} played frames after the start"
         )
     else:
         pass  # The time runs from the start to the win.

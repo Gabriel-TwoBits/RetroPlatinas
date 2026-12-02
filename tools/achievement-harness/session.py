@@ -86,6 +86,13 @@ class Trigger:
 
 
 @dataclass(frozen=True)
+class Win:
+    clock: int
+    played: int  # Session.played before the win's frame, which a fastest-clear run does not count
+    level_id: int  # a stage's, or a bonus round's inside one
+
+
+@dataclass(frozen=True)
 class LeaderboardEvent:
     kind: str  # LEADERBOARD_EVENTS value, or STATE_LOADED
     title: str
@@ -215,7 +222,7 @@ class Session:
         self.clock = 0
         self.played = 0
         self.handovers = []  # (clock, lid, opening)
-        self.wins = []  # clock
+        self.wins = []  # Win
         self._previous = (False, None)
         self._last_frame = self.emu.frame
         self.emu.activate_rich_presence(achievements.rich_presence())
@@ -275,13 +282,14 @@ class Session:
         else:
             pass  # The emulation ran on.
         self._last_frame = emu.frame
+        played_before = self.played
         if player_in_play(emu):
             self.played += 1
         else:
             pass  # Menus, loads, the clear, the pause menu.
         current = (emu.u32(GAME_STATE) == GAME_STATE_PLAYING, player_object(emu))
         if self._previous[0] and in_a_stage(emu) and emu.u32(GAME_STATE) in WINNING_GAME_STATES:
-            self.wins.append(self.clock)
+            self.wins.append(Win(self.clock, played_before, navigation.level_id(emu)))
         else:
             pass  # No win on this frame.
         for opening in handovers(self._previous, current):
