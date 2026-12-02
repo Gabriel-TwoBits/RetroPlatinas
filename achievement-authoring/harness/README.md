@@ -52,7 +52,7 @@ On first use the harness needs network access:
   `.cache/achievement-harness/build/libharness.so`; `harness.py` rebuilds it whenever a source is
   newer.
 
-Versions are printed by `python tools/achievement-harness/harness.py` and at the top of every
+Versions are printed by `python achievement-authoring/harness/harness.py` and at the top of every
 session log: the core build (e.g. `PCSX-ReARMed r26 ff81ed1`) and the rcheevos version with the
 vendored upstream commit (`vendor/rcheevos/UPSTREAM-COMMIT`). The vendored runtime is 12.3;
 DuckStation ships 12.4.0, so the in-game check still runs the conditions on a newer runtime.
@@ -66,11 +66,11 @@ one-off container with `run -v` (the harness needs neither the database nor Redi
 podman-compose --in-pod=false run --rm --no-deps \
   -v "/path/to/Crash Bandicoot (USA)":/roms:ro \
   -e CRASH1_CUE="/roms/Crash Bandicoot (USA).cue" \
-  web python tools/achievement-harness/scenarios.py all
+  web python achievement-authoring/harness/scenarios.py all
 ```
 
 Add `-v /path/to/bios:/bios:ro -e CRASH1_BIOS_DIR=/bios` for swanstation. Every command below is
-`python tools/achievement-harness/<script>.py ...` run that way.
+`python achievement-authoring/harness/<script>.py ...` run that way.
 
 | Command | What it does |
 | --- | --- |
@@ -119,7 +119,7 @@ get a `-start` state.
 `map-password` makes no write: from the title menu it opens PASSWORD (title state `0e`), types the
 community's password for the Koala Kong save point and continues to the map, which then holds the
 stages up to Koala Kong, no gem and no key, with the cursor on Koala Kong (measured in
-`apps/achievements/crash-bandicoot-1-completion-inventory.md`). `navigation.move_cursor_to` walks
+`achievement-authoring/games/crash-bandicoot-1-completion-inventory.md`). `navigation.move_cursor_to` walks
 back from there: Wumpa Island's screen runs right to left, so RIGHT moves the cursor back on it.
 
 `map-unlocked` is the only RAM write a state makes: it sets c1 `levels_unlocked` (`0x61948`) to 7,
@@ -270,8 +270,8 @@ deaths scenario replays to die mid-stage; another failed goal writes nothing.
 To search, or re-search a plan that stopped replaying (a new core build, a changed recipe):
 
 ```bash
-python tools/achievement-harness/explore.py jungle-rollers
-python tools/achievement-harness/states.py --fresh jungle-rollers-clear   # proves it replays
+python achievement-authoring/harness/explore.py jungle-rollers
+python achievement-authoring/harness/states.py --fresh jungle-rollers-clear   # proves it replays
 ```
 
 ## Playing a state by hand
@@ -285,8 +285,8 @@ serves the game on a port; publish it on the host's loopback only, never on ever
 podman-compose --in-pod=false run --rm --no-deps -p 127.0.0.1:8765:8765 \
   -v "/path/to/Crash Bandicoot (USA)":/roms:ro \
   -e CRASH1_CUE="/roms/Crash Bandicoot (USA).cue" \
-  web python tools/achievement-harness/play.py neo-cortex-start \
-    --out tools/achievement-harness/plans/neo-cortex-boss.json
+  web python achievement-authoring/harness/play.py neo-cortex-start \
+    --out achievement-authoring/harness/plans/neo-cortex-boss.json
 ```
 
 Open http://localhost:8765 once it prints `open http://localhost:8765 and play`. The page shows
@@ -316,8 +316,8 @@ there instead of to the stage's start, and the run so far is saved under
 picks up at the round:
 
 ```bash
-... web python tools/achievement-harness/play.py jaws-of-darkness-start \
-    --until-bit 0x619AD:2 --out tools/achievement-harness/plans/jaws-of-darkness-key.json \
+... web python achievement-authoring/harness/play.py jaws-of-darkness-start \
+    --until-bit 0x619AD:2 --out achievement-authoring/harness/plans/jaws-of-darkness-key.json \
     [--resume .cache/achievement-harness/checkpoints/<the saved file>.json]
 ```
 
@@ -328,8 +328,8 @@ the restart point, as for a key, and `--resume` takes `--through-bonus` the same
 plan `plans/<stage>-bonus-rounds.json`:
 
 ```bash
-... web python tools/achievement-harness/play.py rolling-stones-start --through-bonus \
-    --out tools/achievement-harness/plans/rolling-stones-bonus-rounds.json
+... web python achievement-authoring/harness/play.py rolling-stones-start --through-bonus \
+    --out achievement-authoring/harness/plans/rolling-stones-bonus-rounds.json
 ```
 
 Die only before a checkpoint on such a run: a death past one skips Stage Clear, and the run never
@@ -352,7 +352,7 @@ wins), and a boss plan its own, which must print `OK` before the plan is committ
 `CROSS SQUARE CIRCLE TRIANGLE START SELECT UP DOWN LEFT RIGHT L1 R1 L2 R2`.
 
 ```bash
-python tools/achievement-harness/nav.py --from map "press CROSS; wait 900; shot beach; peek"
+python achievement-authoring/harness/nav.py --from map "press CROSS; wait 900; shot beach; peek"
 ```
 
 ## Python API

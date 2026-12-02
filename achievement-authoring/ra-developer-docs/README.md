@@ -6,7 +6,7 @@
 
 Vendored verbatim so achievement logic is written against the specification rather than guessed at.
 Do not edit these files — refresh them from upstream instead. RetroPlatinas' own notes on Crash
-Bandicoot conditions live in `../crash-bandicoot-1-level-achievements.md`.
+Bandicoot conditions live in `../games/` (start with `crash-bandicoot-1-level-achievements.md`).
 
 ## Read these before writing or debugging any `mem_addr`
 

@@ -4,10 +4,10 @@
 > corrected and extended by measurement). Engine globals, level ids, the game states and the GOOL object
 > layout: the **wurlyfox/c1** decompilation of Crash Bandicoot, <https://github.com/wurlyfox/c1>
 > (`src/globals.h`, `src/common.h`, `src/gool.h`, `src/main.c`).
-> **Leaderboard syntax and runtime:** the vendored `ra-developer-docs/` in this directory (`leaderboards.md`,
+> **Leaderboard syntax and runtime:** the vendored `../ra-developer-docs/` (`leaderboards.md`,
 > `value-definition.md`, `flags/pauseif.md`) and rcheevos' `rc_evaluate_lboard` (`vendor/rcheevos`,
 > `src/rcheevos/lboard.c`).
-> **Validated** in the headless harness (`tools/achievement-harness/`) against `SCUS-94900 — Crash
+> **Validated** in the headless harness (`achievement-authoring/harness/`) against `SCUS-94900 — Crash
 > Bandicoot (USA)`; see **Validation** for exactly what, and what still needs the in-game check.
 
 Two time trials, one per stage whose clear the harness plays. Titles and descriptions are our own.

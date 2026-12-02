@@ -3,8 +3,8 @@
 > **Addresses:** `apps/games/code-notes/crash-bandicoot-1.md`; level ids, title screens and game states from
 > the **wurlyfox/c1** decompilation of Crash Bandicoot, <https://github.com/wurlyfox/c1> (`src/common.h`
 > `LID_*`, `src/globals.h`, `src/title.c`, `src/pbak.c`, `src/main.c`).
-> **Script format:** `ra-developer-docs/rich-presence.md` in this directory.
-> **Validated** in the headless harness (`tools/achievement-harness/`) against `SCUS-94900 — Crash Bandicoot
+> **Script format:** `../ra-developer-docs/rich-presence.md`.
+> **Validated** in the headless harness (`achievement-authoring/harness/`) against `SCUS-94900 — Crash Bandicoot
 > (USA)`; see **Validation**.
 
 The script the emulator evaluates to tell the site what the player is doing, e.g. `In N. Sanity Beach · 4 lives ·

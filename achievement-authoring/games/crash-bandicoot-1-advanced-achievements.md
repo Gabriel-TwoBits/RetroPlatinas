@@ -5,8 +5,8 @@
 > decompilation of Crash Bandicoot, <https://github.com/wurlyfox/c1> (`src/globals.h`, `src/common.h`,
 > `src/level.c`). The gem bit layout matches DuckStation's all-gems cheat for SCUS-94900,
 > <https://github.com/duckstation/chtdb/blob/master/cheats/SCUS-94900.cht>.
-> **Condition syntax:** the vendored `ra-developer-docs/` in this directory.
-> **Validated** in the headless harness (`tools/achievement-harness/`) against `SCUS-94900 — Crash
+> **Condition syntax:** the vendored `../ra-developer-docs/`.
+> **Validated** in the headless harness (`achievement-authoring/harness/`) against `SCUS-94900 — Crash
 > Bandicoot (USA)`; see **Validation** for exactly what, how, and what still needs the in-game check.
 
 The clear gems and the bosses, created as `official` in the core set: both are part of the game's own 100%.
@@ -93,7 +93,7 @@ harness imports them.
 | `0x<bit>addr=1_d0x<bit>addr=0` | the stage's gem bit rises on this frame (`0xN`…`0xR` are rcheevos' bit 1 to bit 5 reads) |
 
 The bit is the event, so the condition fires once, on the frame the game awards the gem
-(`ra-developer-docs/why-delta.md`). The level guard keeps every other way of setting gem bits out: a memory
+(`../ra-developer-docs/why-delta.md`). The level guard keeps every other way of setting gem bits out: a memory
 card load and a password restore the gems on the title level (`19`).
 
 ### Bosses
@@ -258,7 +258,7 @@ Papu's among them), `attract-then-new-game`, `game-over`, `<stage>-deaths` and `
 level-achievement stage, the level clears, the collectible scenarios, `password-all-gems` (the 100% password typed
 from the title menu sets all 26 gem bits on the title level) and `<boss>-quit` for every boss and `<boss>-deaths`
 for every boss with a searched win: none of them fires a gem or a boss. Every scenario above is a test in
-`tools/achievement-harness/test_achievement_harness.py`.
+`achievement-authoring/harness/test_achievement_harness.py`.
 
 ### Still for the in-game check (DuckStation)
 

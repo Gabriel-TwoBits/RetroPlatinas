@@ -1,7 +1,7 @@
 # Crash Bandicoot 1 — 100% Completion Inventory
 
 > **Sources**, each fact labelled with one of them:
-> - **measured**: the headless harness (`tools/achievement-harness/`) on the real `SCUS-94900 — Crash Bandicoot
+> - **measured**: the headless harness (`achievement-authoring/harness/`) on the real `SCUS-94900 — Crash Bandicoot
 >   (USA)` disc, `PCSX-ReARMed r26 ff81ed1`.
 > - **c1**: the wurlyfox/c1 decompilation of Crash Bandicoot, <https://github.com/wurlyfox/c1> (`src/common.h`
 >   `LID_*`, `src/globals.h`, `src/main.c`, `src/title.c`, `src/level.c`).

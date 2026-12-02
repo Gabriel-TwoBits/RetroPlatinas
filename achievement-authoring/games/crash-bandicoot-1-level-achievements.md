@@ -3,8 +3,8 @@
 > **Addresses:** `apps/games/code-notes/crash-bandicoot-1.md` (RetroAchievements code notes for game 10434,
 > corrected and extended). Level ids and engine globals: the **wurlyfox/c1** decompilation of Crash
 > Bandicoot, <https://github.com/wurlyfox/c1> (`src/common.h` `LID_*`, `src/globals.h`, `src/main.c`).
-> **Condition syntax:** the vendored `ra-developer-docs/` in this directory.
-> **Validated** in the headless harness (`tools/achievement-harness/`) against `SCUS-94900 — Crash
+> **Condition syntax:** the vendored `../ra-developer-docs/`.
+> **Validated** in the headless harness (`achievement-authoring/harness/`) against `SCUS-94900 — Crash
 > Bandicoot (USA)`; see **Validation** for exactly what, and what still needs the in-game check.
 
 The "finish the level" achievements, 5 points each, created as `official` in the core set.
@@ -87,7 +87,7 @@ shows Stage Clear as usual. The condition has one alt group per way out:
 | alt 2 | `0xH6188d=h19_0xH618d1=3` | on this frame it is the title/map level, and the game state says the level was won |
 
 Each is true on exactly one frame: the one where the level switches from this stage to Stage Clear, or
-straight to the map on a won stage (`ra-developer-docs/why-delta.md`: describe the moment the event happens,
+straight to the map on a won stage (`../ra-developer-docs/why-delta.md`: describe the moment the event happens,
 not a state). Neither frame can occur on:
 
 | Look-alike | What `0x6188d` does | Game state `0x618d1` |
@@ -127,7 +127,7 @@ Behaviour: the harness plays the real disc on `pcsx_rearmed` (interpreter, deter
 achievement active in the vendored rcheevos runtime, and judges every trigger: an expected achievement must
 fire exactly once, while the game shows the Stage Clear level `2d` (the map level `19` on a clear that skips
 it), and nothing else may fire anything.
-Each scenario is a test in `tools/achievement-harness/test_achievement_harness.py` (skipped without the disc).
+Each scenario is a test in `achievement-authoring/harness/test_achievement_harness.py` (skipped without the disc).
 
 Runs on `PCSX-ReARMed r26 ff81ed1` with the vendored rcheevos 12.3. Jungle Rollers to Rolling Stones are
 reached by poking the map's unlocked-stage count (`0x61948`) and walking the map cursor there. Every later stage is

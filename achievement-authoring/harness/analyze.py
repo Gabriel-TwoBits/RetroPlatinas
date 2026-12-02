@@ -1,7 +1,7 @@
 """Summarises a trace CSV: per probe, how often it changed and the values it took.
 
-    python tools/achievement-harness/analyze.py TRACE.csv [PROBE ...]
-    python tools/achievement-harness/analyze.py TRACE.csv --timeline PROBE [PROBE ...]
+    python achievement-authoring/harness/analyze.py TRACE.csv [PROBE ...]
+    python achievement-authoring/harness/analyze.py TRACE.csv --timeline PROBE [PROBE ...]
 
 `--timeline` prints one line per frame where any of the probes changed.
 """

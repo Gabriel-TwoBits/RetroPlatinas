@@ -31,7 +31,7 @@ RAM finds it in one run.
 
 ## 2. A harness the agent can drive
 
-`tools/achievement-harness/` (see its README) is a headless PS1 emulator built for this loop:
+`harness/` (see its README) is a headless PS1 emulator built for this loop:
 
 - A small C libretro frontend loads a PS1 core (pcsx_rearmed by default; swanstation, the DuckStation
   fork, with a real BIOS) and the user's disc, with no window.
@@ -112,7 +112,7 @@ Achievement work ran in a separate git worktree with its own database and a thro
 
 ## 7. Hand-off to the human
 
-Each achievement doc in this directory ends with **"Still for the in-game check (DuckStation)"**: the
+Each achievement doc in `games/` ends with **"Still for the in-game check (DuckStation)"**: the
 exact events the harness could not prove (unreached stages, poked values, bonus rounds, DuckStation's
 own CD timing). The person tests those, as an unofficial achievement with "Test Unofficial
 Achievements" if the achievement is new, and makes it official once it behaves.

@@ -3,8 +3,8 @@
 > **Addresses:** `apps/games/code-notes/crash-bandicoot-1.md` (RetroAchievements code notes for game 10434,
 > corrected and extended by measurement). Engine globals and game states: the **wurlyfox/c1** decompilation of
 > Crash Bandicoot, <https://github.com/wurlyfox/c1> (`src/globals.h`, `src/level.c`).
-> **Condition syntax:** the vendored `ra-developer-docs/` in this directory.
-> **Validated** in the headless harness (`tools/achievement-harness/`) against `SCUS-94900 — Crash
+> **Condition syntax:** the vendored `../ra-developer-docs/`.
+> **Validated** in the headless harness (`achievement-authoring/harness/`) against `SCUS-94900 — Crash
 > Bandicoot (USA)`; see **Validation** for exactly what, how, and what still needs the in-game check.
 
 Six achievements about the things Crash picks up, created as `official`. Titles and descriptions are our
@@ -80,7 +80,7 @@ next one does.
 
 ### The triggers
 
-Each fires on the single frame its event happens (`ra-developer-docs/why-delta.md`); AddAddress applies the
+Each fires on the single frame its event happens (`../ra-developer-docs/why-delta.md`); AddAddress applies the
 pointer to both sides of a comparison, so `d` reads the same object's previous value.
 
 | Title | Trigger after `in_play()` | Event |

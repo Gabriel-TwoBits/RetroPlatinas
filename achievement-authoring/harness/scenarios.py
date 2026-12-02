@@ -11,7 +11,7 @@ the frames from the start to the win, and on a cancel without a quit or a game o
 the rich presence strings the game must show on the way (regular expressions), and fails when one
 never shows or when a string names an unknown macro or level.
 
-    python tools/achievement-harness/scenarios.py [--core CORE] NAME [NAME ...] | all
+    python achievement-authoring/harness/scenarios.py [--core CORE] NAME [NAME ...] | all
 
 A core and the rcheevos runtime are process-global, so several scenarios run one per process.
 """

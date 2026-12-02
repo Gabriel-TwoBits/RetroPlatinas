@@ -40,5 +40,5 @@ htmlcov/
 *.swp
 *.swo
 
-# Local cache: the mem_addr validator binary (scripts/check-mem-addr.sh) and the achievement harness (tools/achievement-harness)
+# Local cache: the mem_addr validator binary (scripts/check-mem-addr.sh) and the achievement harness (achievement-authoring/harness)
 .cache/

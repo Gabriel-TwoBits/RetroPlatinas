@@ -18,7 +18,7 @@ Backspace returns there, the inputs before it kept, and they are saved under CHE
 for `--resume` to replay in a later session. A hard round is then retried without its stage's
 tokens, still as one real run.
 
-    python tools/achievement-harness/play.py STATE --out PLAN [--port PORT]
+    python achievement-authoring/harness/play.py STATE --out PLAN [--port PORT]
         [--until-bit A:B | --through-bonus] [--resume PLAN]
 
 Run in the container with the port published, e.g. `podman run -p 127.0.0.1:8765:8765 ...`.

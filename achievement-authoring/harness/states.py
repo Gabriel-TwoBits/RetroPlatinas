@@ -6,7 +6,7 @@ build and a digest of RECIPE_SOURCES, so a new core build or an edited recipe, n
 plan derives afresh instead of reusing a state a fresh checkout could no longer derive.
 `fresh=True` re-derives anyway.
 
-    python tools/achievement-harness/states.py [--core CORE] [--fresh] [NAME ...]
+    python achievement-authoring/harness/states.py [--core CORE] [--fresh] [NAME ...]
 """
 
 import argparse

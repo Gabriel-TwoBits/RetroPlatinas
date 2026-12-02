@@ -48,12 +48,12 @@ Target ROM: **NTSC-US, SCUS-94900**.
 ## Validated addresses
 
 Validated on SCUS-94900, in game (DuckStation, by the maintainer) or in the headless harness
-(`tools/achievement-harness/`: the real disc on a libretro core with the rcheevos runtime judging every frame).
+(`achievement-authoring/harness/`: the real disc on a libretro core with the rcheevos runtime judging every frame).
 The c1 name is the global's name in the decompilation.
 
 | Address (rcheevos) | Size | Meaning | Source | Status |
 | --- | --- | --- | --- | --- |
-| `0xH6188d` | 8-bit | Level id (c1 `cur_lid_ro`, GOOL global 0 set by `GoolInitLid`; `LID_*` in `src/common.h`): `19` title, menus and island map · `09` N. Sanity Beach · `0c` Jungle Rollers · `12` The Great Gate · `0e` Boulders · `0f` Upstream · `15` Rolling Stones · `2d` Stage Clear screen (`LID_LEVELEND`); every map stage's id is measured in `apps/achievements/crash-bandicoot-1-completion-inventory.md`. A clear moves it from the stage's id to `2d`, or straight to `19` (game state `03`) when it follows a death past a checkpoint; a boss win moves it from the fight's id straight to `19` (game state `03`); a death respawns in place; a game over and a pause → quit move it to `19`; the attract demos go stage id → `19` | c1 + harness | **VALIDATED** (harness) |
+| `0xH6188d` | 8-bit | Level id (c1 `cur_lid_ro`, GOOL global 0 set by `GoolInitLid`; `LID_*` in `src/common.h`): `19` title, menus and island map · `09` N. Sanity Beach · `0c` Jungle Rollers · `12` The Great Gate · `0e` Boulders · `0f` Upstream · `15` Rolling Stones · `2d` Stage Clear screen (`LID_LEVELEND`); every map stage's id is measured in `achievement-authoring/games/crash-bandicoot-1-completion-inventory.md`. A clear moves it from the stage's id to `2d`, or straight to `19` (game state `03`) when it follows a death past a checkpoint; a boss win moves it from the fight's id straight to `19` (game state `03`); a death respawns in place; a game over and a pause → quit move it to `19`; the attract demos go stage id → `19` | c1 + harness | **VALIDATED** (harness) |
 | `0xH618d1` | 8-bit | Game state (c1 `game_state >> 8`): `00` cutscene / menus · `01` playing (an attract demo too, while `0x61a30` is non-zero) · `02` game over · `03` leaving the Stage Clear screen, or a level won straight to the map (a boss beaten; a stage cleared after a death past a checkpoint, which skips Stage Clear) · `04` quitting from the pause menu · `05` stage cleared (c1 `GAME_STATE_NEW_GEM`, gem or not, unless a death past a checkpoint made it `03`) · `06` title / demo ending. On a clear it reads `05` for about 90 frames, then `01` from the frame `0x6188d` becomes `2d` | c1 + harness | **VALIDATED** (harness) |
 | `0xH61a30` | 8-bit | Attract-demo playback (c1 `pbak_state`): `03` demo picked · `02` demo playing · `00` in normal play. Leaves `02` about 55 frames and is back to `00` about 15–18 frames **before** a demo's level switches back to `19` | c1 + harness | **VALIDATED** (harness) |
 | `0xH618d4` | 8-bit | Title screen (c1 `title_state`, `src/title.c`), meaningful while `0x6188d` is `19`: `0a`/`07` the Sony and Universal screens · `08` Naughty Dog · `05` main menu · `06` options · `0c` game over · `0d`/`0e` password / load game (`0e` the ENTER PASSWORD screen) · `0f` island map. Keeps its last value inside a stage | c1 + harness (`0a`, `07`, `08`, `05`, `0c`, `0e`, `0f`) | **VALIDATED** (harness) |
@@ -119,7 +119,7 @@ This is the map cursor, **not** the level id: `0x6188d` uses the engine's `LID_*
 - **`0x61998` is `is_first_zone`, not a results flag.** It rises `0→1` on every level load and every respawn, so
   any condition built on its edge fires on a death (the original bug of the level-completion achievements),
   on a pause → quit, and on the title screen when an attract demo hands back to it. A stage clear is the level
-  id `0x6188d` changing from the stage's id to `2d` — see `apps/achievements/crash-bandicoot-1-level-achievements.md`.
+  id `0x6188d` changing from the stage's id to `2d` — see `achievement-authoring/games/crash-bandicoot-1-level-achievements.md`.
 - **`0x618cc` is not a "stage loaded" guard.** It is null only until the first level loads after power-on, so
   `0xW618cc!=0` separates the boot sequence from everything else and nothing more; `R:0xW618cc=0` never fires
   once the game has started.

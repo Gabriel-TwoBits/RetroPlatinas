@@ -1,6 +1,6 @@
 """Tiny command language to drive the emulator from the shell, e.g. to find menus by screenshot.
 
-    python tools/achievement-harness/nav.py [--core CORE] [--from STATE] "cmd; cmd; ..."
+    python achievement-authoring/harness/nav.py [--core CORE] [--from STATE] "cmd; cmd; ..."
 
 Commands (frames at 60 Hz):
     wait N              run N frames with no input

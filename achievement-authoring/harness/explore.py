@@ -15,7 +15,7 @@ Progress is logged every LOG_EVERY iterations, with a screenshot of the best cel
 then deepest), and that cell's route is saved every CHECKPOINT_SECONDS under
 CHECKPOINTS_DIR (`done: false`), so a shutdown does not lose a long search's progress.
 
-    python tools/achievement-harness/explore.py STAGE [--goal G] [--from STATE] [--out PLAN]
+    python achievement-authoring/harness/explore.py STAGE [--goal G] [--from STATE] [--out PLAN]
         [--minutes M] [--seed N]
 """
 

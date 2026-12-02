@@ -2,7 +2,7 @@
 
 Usage:
 
-    python tools/achievement-harness/sheet.py OUT.png SHOT.png [SHOT.png ...]
+    python achievement-authoring/harness/sheet.py OUT.png SHOT.png [SHOT.png ...]
 """
 
 import argparse

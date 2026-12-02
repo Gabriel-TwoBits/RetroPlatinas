@@ -4,7 +4,7 @@
 Importing a seed command needs Django, so this module puts the repo root on `sys.path` and calls
 `django.setup()` with the project's settings before the import.
 
-    python tools/achievement-harness/achievements.py  # achievements, leaderboards, the script
+    python achievement-authoring/harness/achievements.py  # achievements, leaderboards, the script
 """
 
 import os
