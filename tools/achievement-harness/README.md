@@ -80,7 +80,7 @@ Add `-v /path/to/bios:/bios:ro -e CRASH1_BIOS_DIR=/bios` for swanstation. Every 
 | `scenarios.py [--core C] NAME ... \| all` | Plays scenarios; prints `OK`/`FAIL` per scenario and exits non-zero on any `FAIL` |
 | `nav.py [--from STATE] "cmd; cmd"` | Drives the emulator by hand (see *Navigation DSL*) |
 | `explore.py STAGE [--goal G] [--from STATE] [--out PLAN] [--minutes M] [--seed N]` | Searches an input plan that reaches a goal in a stage: its clear by default |
-| `play.py STATE --out PLAN [--port P] [--until-bit A:B] [--resume PLAN]` | Plays a state by hand in a browser (`http://localhost:P`, 4:3 picture and sound, keyboard or gamepad) and records the inputs as a plan, for a fight the search cannot win; publish the port on the host's loopback only (`-p 127.0.0.1:8765:8765`). `--until-bit` records a key through its bonus round, whose entry becomes the restart point, saved under `.cache/achievement-harness/checkpoints/` for `--resume` |
+| `play.py STATE --out PLAN [--port P] [--until-bit A:B] [--resume PLAN]` | Plays a state by hand in a browser and records the inputs as a plan, for a fight the search cannot win (see *Playing a state by hand*) |
 | `analyze.py TRACE.csv [PROBE ...] [--timeline]` | Summarises a trace, or prints the frames where the probes changed |
 | `sheet.py OUT.png SHOT.png ...` | Tiles screenshots into one contact sheet |
 
@@ -273,6 +273,57 @@ To search, or re-search a plan that stopped replaying (a new core build, a chang
 python tools/achievement-harness/explore.py jungle-rollers
 python tools/achievement-harness/states.py --fresh jungle-rollers-clear   # proves it replays
 ```
+
+## Playing a state by hand
+
+Some goals no search wins: a boss like Neo Cortex, or a Cortex bonus round for a key. For those
+a person plays the state in a browser and `play.py` records the inputs as a plan, which then
+replays frame by frame like a searched one. The emulator runs in the container at 60 Hz and
+serves the game on a port; publish it on the host's loopback only, never on every interface:
+
+```bash
+podman-compose --in-pod=false run --rm --no-deps -p 127.0.0.1:8765:8765 \
+  -v "/path/to/Crash Bandicoot (USA)":/roms:ro \
+  -e CRASH1_CUE="/roms/Crash Bandicoot (USA).cue" \
+  web python tools/achievement-harness/play.py neo-cortex-start \
+    --out tools/achievement-harness/plans/neo-cortex-boss.json
+```
+
+Open http://localhost:8765 once it prints `open http://localhost:8765 and play`. The page shows
+the game at 4:3 with sound (the browser starts it on the first key press or click) and takes the
+keyboard or a gamepad:
+
+| Key | Gamepad | PS1 button |
+| --- | --- | --- |
+| arrows | D-pad or left stick | D-pad |
+| `X` | cross | cross (jump) |
+| `S` | square | square (spin) |
+| `C` / `D` | circle / triangle | circle / triangle |
+| `Enter` / `Shift` | start / select | start / select |
+| `Backspace` | L2 | restart the recording from the start state |
+| `F` | | fullscreen |
+
+The plan is written to `--out` once the level is left: `done: true` if it was won, else
+`done: false` (a death, a quit). The page then says so and can be closed. Name the file after the
+stage and the goal, as the scenarios look it up: `plans/<stage>-boss.json` for a boss,
+`plans/<stage>-key.json` for a key. Start from the stage's `<stage>-start` state.
+
+A key is won in the Cortex bonus round, which is another level, so give the key's RAM bit with
+`--until-bit ADDRESS:BIT`: the run goes on through the bonus round and ends when the bit rises.
+The round's first frame becomes the restart point, so `Backspace` after a lost round returns
+there instead of to the stage's start, and the run so far is saved under
+`.cache/achievement-harness/checkpoints/`. If the session ends, `--resume` replays that file and
+picks up at the round:
+
+```bash
+... web python tools/achievement-harness/play.py jaws-of-darkness-start \
+    --until-bit 0x619AD:2 --out tools/achievement-harness/plans/jaws-of-darkness-key.json \
+    [--resume .cache/achievement-harness/checkpoints/<the saved file>.json]
+```
+
+The repository is mounted at `/app`, so the plan lands in the working tree. Then run
+`scenarios.py all`: a `plans/<stage>-key.json` adds the `<stage>-key` and `<stage>-key-round-lost`
+scenarios, and a boss plan its own, which must print `OK` before the plan is committed.
 
 ## Navigation DSL
 

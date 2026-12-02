@@ -140,6 +140,10 @@ podman-compose --in-pod=false run --rm --no-deps \
 See `tools/achievement-harness/README.md`. The harness narrows the search, it does not replace
 the game: **the user's check in DuckStation remains the final gate** before a condition ships.
 
+When no search reaches the event (a boss, a Cortex bonus round for a key), the user plays it in
+the browser with `play.py`, which records the inputs as a replayable plan: see *Playing a state by
+hand* in the harness README for the command, the controls and where the plan goes.
+
 - **Code notes are best-effort, not truth.** They come from the RA community and describe another
   region/revision as often as not. Verify each address before relying on it.
 - **Console RAM is zeroed at reset, so `0` means "not initialised yet", not "state zero".** Any
