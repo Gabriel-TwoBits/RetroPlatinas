@@ -141,8 +141,8 @@ Titles go in with an inline translation: `{% include "components/section-heading
 title=_("Recent activity") %}`.
 
 Django renders form widgets without classes, so `.rp-form` (in `static/css/input.css`) styles
-the inputs, selects and help lists inside a form, and `form-fields.html` renders labels, help
-text and errors around them.
+the inputs, selects and help lists inside a form (a checkbox takes the `brand` accent), and
+`form-fields.html` renders labels, help text and errors around them, a checkbox beside its label.
 
 The desktop recent-game card is a genuinely different structure from `game-card.html`
 (percent beside the bar, 20-column achievement grid) with one call site, so it stays inline in

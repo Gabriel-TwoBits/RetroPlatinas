@@ -1,6 +1,7 @@
 {% comment %}
-  Every field of a Django form, labelled, with help text and errors. The surrounding .rp-form
-  styles the widgets, which Django renders without classes. Args: form
+  Every field of a Django form, labelled, with help text and errors; a checkbox sits beside its
+  label. The surrounding .rp-form styles the widgets, which Django renders without classes.
+  Args: form
 {% endcomment %}
 {% if form.non_field_errors %}
   <div class="mb-4 border-l-2 border-danger py-1 pl-3 text-sm text-danger">
@@ -10,8 +11,12 @@
 {% for field in form.hidden_fields %}{{ field }}{% endfor %}
 {% for field in form.visible_fields %}
   <div class="mb-4">
-    <label for="{{ field.id_for_label }}" class="mb-1 block font-display text-sm font-semibold text-txt">{{ field.label }}</label>
-    {{ field }}
+    {% if field.widget_type == "checkbox" %}
+      <label for="{{ field.id_for_label }}" class="flex items-start gap-2 text-sm leading-relaxed text-txt">{{ field }}<span>{{ field.label }}</span></label>
+    {% else %}
+      <label for="{{ field.id_for_label }}" class="mb-1 block font-display text-sm font-semibold text-txt">{{ field.label }}</label>
+      {{ field }}
+    {% endif %}
     {% if field.help_text %}
       <div id="{{ field.auto_id }}_helptext" class="mt-1 text-xs leading-relaxed text-txt-faint">{{ field.help_text|safe }}</div>
     {% endif %}

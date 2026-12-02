@@ -80,6 +80,9 @@
   .rp-form textarea {
     @apply block w-full rounded-card border border-line2 bg-bg px-3 py-2 font-sans text-sm text-txt focus:border-brand focus:outline-none;
   }
+  .rp-form input[type="checkbox"] {
+    @apply mt-1 h-4 w-4 shrink-0 accent-brand;
+  }
   .rp-form ul {
     @apply mt-1 list-disc pl-5 text-xs leading-relaxed text-txt-faint;
   }
