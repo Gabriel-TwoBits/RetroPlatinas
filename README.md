@@ -85,6 +85,24 @@ http://localhost:8000/admin/ → log in with the superuser created above.
   `deleted-user-<id>` so the achievements, code notes and leaderboards it authored keep an
   author. Sign-up refuses that prefix.
 
+## PlayStation catalog
+
+Every PlayStation title can get a page, so players can ask for a set before anyone builds one.
+The titles come from [Redump](http://redump.org/)'s PlayStation DAT, which is not kept in this
+repository: download it from http://redump.org/datfile/psx/, unzip it somewhere the container sees
+(the project directory is mounted at `/app`) and import it:
+
+```bash
+podman-compose exec web python manage.py import_ps1_catalog "<the unzipped .dat>"
+```
+
+Only the *Games* category is imported (no demos, betas or applications), one game per title:
+region, language, revision and disc tags are dropped, so "Crash Bandicoot (USA)" and
+"Crash Bandicoot (Europe, Australia)" are one game. A title already on the site, such as the
+seeded Crash Bandicoot, is kept as it is, so the import can run again after each new DAT. The
+imported games have no hash and no achievements; the games list hides them unless *Minimum
+achievements* is 0.
+
 ## Playing with DuckStation
 
 The official DuckStation build works as is: it sends its achievement requests to the host set in
