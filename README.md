@@ -81,9 +81,9 @@ http://localhost:8000/admin/ → log in with the superuser created above.
   without it; never commit a real address.
 - **Deleting an account:** *Delete my account* on the profile's edit page asks for the password,
   then deletes the player's unlocks, leaderboard entries, comments, tickets, set requests,
-  follows, notifications and play records and wipes the account, which stays inactive as
-  `deleted-user-<id>` so the achievements, code notes and leaderboards it authored keep an
-  author. Sign-up refuses that prefix.
+  developer applications, follows, notifications and play records and wipes the account, which
+  stays inactive as `deleted-user-<id>` so the achievements, code notes and leaderboards it
+  authored keep an author. Sign-up refuses that prefix.
 
 ## PlayStation catalog
 
@@ -329,6 +329,15 @@ A core game whose set has no official achievement yet shows *Request a set* in i
 player holds 5 pending requests plus one per 2,500 points; a request stops counting once its game
 gets an official achievement. `/games/requested/` lists the 100 most requested games still
 without a set, linked from the games list.
+
+## Developers
+
+Any logged-in player writes unofficial achievements; the developer role is what claiming a game
+needs. A player applies at `/developers/apply/` (linked from the contributing docs), one pending
+application at a time, and every active staff member is notified. Staff approve or reject it with
+the actions of *Developer applications* in the admin, which grant the role on approval and notify
+the applicant; a rejected player may apply again. A developer shows a *Developer* chip on their
+profile. Staff revoke the role by unticking *developer* on the user in the admin.
 
 ## Tickets
 
