@@ -5,9 +5,8 @@ import hashlib
 import hmac
 from datetime import timedelta
 
-from django.core.cache import cache
-
 from apps.anticheat.models import SuspiciousActivity
+from apps.core.cache import count_in_window
 from apps.games.models import PlayerGame
 
 # rc_client sends one awardachievement per unlock; no set is played this fast.
@@ -67,27 +66,9 @@ def flag(user, kind, **detail):
     return SuspiciousActivity.objects.create(user=user, kind=kind, detail=detail)
 
 
-def _count_in_window(key, window):
-    """Counts one event under `key`: the events since the window opened, on the first of them."""
-    timeout = int(window.total_seconds())
-    if cache.add(key, 1, timeout=timeout):
-        return 1
-    try:
-        count = cache.incr(key)
-    except ValueError:
-        # The window expired between `add` and `incr`.
-        cache.set(key, 1, timeout=timeout)
-        return 1
-    if count == 1:
-        # The key expired between `incr`'s existence check and Redis INCR, which recreated it
-        # without an expiry; left so, the window would never close.
-        cache.touch(key, timeout)
-    return count
-
-
 def flag_invalid_signature(user, action, **detail):
     key = INVALID_SIGNATURE_KEY.format(user_id=user.pk, action=action)
-    if _count_in_window(key, INVALID_SIGNATURE_FLAG_WINDOW) == 1:
+    if count_in_window(key, INVALID_SIGNATURE_FLAG_WINDOW) == 1:
         flag(user, SuspiciousActivity.Kind.INVALID_SIGNATURE, action=action, **detail)
 
 
@@ -98,7 +79,7 @@ def award_rate_exceeded(user):
     """
     # TRADEOFF: fixed window, so a burst straddling two windows reaches twice the limit; a
     # sliding window (Redis sorted set) closes it.
-    attempts = _count_in_window(AWARD_RATE_KEY.format(user_id=user.pk), AWARD_RATE_WINDOW)
+    attempts = count_in_window(AWARD_RATE_KEY.format(user_id=user.pk), AWARD_RATE_WINDOW)
     if attempts == AWARD_RATE_LIMIT + 1:
         flag(
             user,
@@ -125,7 +106,7 @@ def _flag_unlock_burst(user, game_id):
     # `v` chooses.
     # TRADEOFF: the window opens on the first new unlock, so a burst straddling two windows is
     # split between them; a sliding window (Redis sorted set) closes it.
-    unlocks = _count_in_window(
+    unlocks = count_in_window(
         UNLOCK_BURST_KEY.format(user_id=user.pk, game_id=game_id), UNLOCK_BURST_WINDOW
     )
     # One flag per burst: the unlocks that keep it going are not flagged again.
