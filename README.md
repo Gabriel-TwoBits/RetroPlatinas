@@ -304,6 +304,17 @@ characters); only its author or staff delete it with `POST /comments/<id>/delete
 user gets 403. Official and unofficial achievements take comments alike; staff also moderate
 every comment in the admin.
 
+## Tickets
+
+A player reports a broken achievement with *Report a problem* on its page
+(`/games/<id>/achievements/<aid>/tickets/new/`): what went wrong (did not trigger, or triggered at
+the wrong time), the mode, the emulator and a description. Only a player with a recorded session
+of the game (or, for a subset, of its core game) may open one; anyone else gets 403. Tickets are
+public: the achievement page lists them, open first, and each has its own page
+(`/tickets/<id>/`). The achievement's author or staff resolve it, close it without a fix or
+reopen it there (`POST /tickets/<id>/state/`). The author is notified of each new ticket, and the
+reporter when it is resolved or closed.
+
 ## Following
 
 Following is one-way, as on Twitter. A logged-in user follows another from their profile
