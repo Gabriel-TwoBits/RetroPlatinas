@@ -25,6 +25,7 @@ from apps.achievements.forms import (
 from apps.achievements.models import Achievement, Badge, CodeNote
 from apps.achievements.revisions import can_revert, history, revert
 from apps.achievements.scoring import SCORED_FIELDS, recalculate_unlocker_points
+from apps.claims.claiming import may_build
 from apps.comments.threads import thread
 from apps.core import stats
 from apps.games.models import Game
@@ -49,9 +50,11 @@ def _save(form, editor):
 
 def _editor(request, achievement):
     if request.method == "POST":
-        form = AchievementForm(request.POST, request.FILES, instance=achievement)
+        form = AchievementForm(
+            request.POST, request.FILES, instance=achievement, editor=request.user
+        )
     else:
-        form = AchievementForm(instance=achievement)
+        form = AchievementForm(instance=achievement, editor=request.user)
 
     if form.is_bound and form.is_valid():
         saved = _save(form, request.user)
@@ -102,7 +105,10 @@ def achievement_detail(request, game_id, achievement_id):
 @require_http_methods(["GET", "POST"])
 def new_achievement(request, game_id):
     game = get_object_or_404(Game.objects.select_related("parent_game"), pk=game_id)
-    return _editor(request, Achievement(game=game, author=request.user))
+    if not may_build(request.user, game):
+        raise PermissionDenied("Another developer claimed this game.")
+    else:
+        return _editor(request, Achievement(game=game, author=request.user))
 
 
 @login_required

@@ -31,6 +31,8 @@ def anonymize(user):
     user.set_preferences.all().delete()
     user.set_requests.all().delete()
     user.developer_applications.all().delete()
+    user.claims.all().delete()
+    user.claim_collaborations.all().delete()
     user.notifications.all().delete()
     SuspiciousActivity.objects.filter(user=user).delete()
     Friendship.objects.filter(Q(user=user) | Q(friend=user)).delete()

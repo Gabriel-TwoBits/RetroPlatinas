@@ -4,6 +4,7 @@ the reader's language from its kind and parameters."""
 from django.utils.translation import gettext
 
 from apps.achievements.models import Achievement
+from apps.claims.models import ClaimCollaboration
 from apps.developers.models import DeveloperApplication
 from apps.notifications.models import Notification
 from apps.tickets.models import Ticket
@@ -58,6 +59,16 @@ def _application_template(notification):
         raise ValueError(f"Notification {notification.pk} has unknown state {state!r}")
 
 
+def _collaboration_template(notification):
+    state = notification.params["state"]
+    if state == ClaimCollaboration.Status.ACCEPTED:
+        return gettext("You now collaborate on the claim of “%(game)s”.")
+    elif state == ClaimCollaboration.Status.REJECTED:
+        return gettext("Your request to collaborate on the claim of “%(game)s” was not accepted.")
+    else:
+        raise ValueError(f"Notification {notification.pk} has unknown state {state!r}")
+
+
 def _template(notification):
     """The message's translated template; an achievement of a subset carries the subset's
     title under `set`."""
@@ -89,6 +100,10 @@ def _template(notification):
         return _application_template(notification)
     elif notification.kind == Notification.KIND_NEW_APPLICATION:
         return gettext("%(actor)s applied to be a developer.")
+    elif notification.kind == Notification.KIND_COLLAB_REQUEST:
+        return gettext("%(actor)s asked to collaborate on the claim of “%(game)s”.")
+    elif notification.kind == Notification.KIND_COLLAB_DECIDED:
+        return _collaboration_template(notification)
     else:
         raise ValueError(f"Notification {notification.pk} has unknown kind {notification.kind!r}")
 

@@ -35,6 +35,7 @@ from apps.api.handlers import (
     _not_found,
     _uint_param,
 )
+from apps.claims.claiming import may_build
 from apps.games.models import (
     LOWERCASE_HEX,
     MD5_HEX_DIGITS,
@@ -58,6 +59,9 @@ def _access_denied(message="Access denied."):
 _INVALID_CHECKSUM = _access_denied("Invalid checksum.")
 _STAFF_ONLY = _access_denied("Only staff can perform this action.")
 _NOT_THE_AUTHOR = _access_denied("Only the author or staff can change this.")
+_GAME_CLAIMED = _access_denied(
+    "Another developer claimed this game: only they, their collaborators and staff add to it."
+)
 
 
 def _text_param(request, name, *, required=True, max_length=None):
@@ -273,6 +277,10 @@ def _create_achievement(user, game_id, fields):
     game = _game(game_id)
     if game is None:
         return _GAME_NOT_FOUND
+    elif not may_build(user, game):
+        return _GAME_CLAIMED
+    else:
+        pass  # Free, or claimed by `user` or a collaboration of theirs.
     # New achievements are unofficial whatever `f` asks: only the site makes them official.
     achievement = Achievement(
         game=game,

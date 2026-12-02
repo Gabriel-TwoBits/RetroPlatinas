@@ -13,8 +13,8 @@ class NotificationQuerySet(models.QuerySet):
 
 
 class Notification(models.Model):
-    """Something that happened to one of `user`'s achievements, tickets or developer
-    applications, or, for staff, a new application to review.
+    """Something that happened to one of `user`'s achievements, tickets, developer applications,
+    game claims or collaboration requests, or, for staff, something new to review.
 
     Stores the kind and its parameters, never the sentence: the message is rendered in the
     reader's language when shown (`apps.notifications.display`).
@@ -27,6 +27,8 @@ class Notification(models.Model):
     KIND_TICKET_CLOSED = "ticket_closed"
     KIND_APPLICATION = "application"
     KIND_NEW_APPLICATION = "new_application"
+    KIND_COLLAB_REQUEST = "collab_request"
+    KIND_COLLAB_DECIDED = "collab_decided"
     KIND_CHOICES = [
         (KIND_COMMENT, _("Comment on your achievement")),
         (KIND_UNLOCK, _("Unlock of your achievement")),
@@ -35,6 +37,8 @@ class Notification(models.Model):
         (KIND_TICKET_CLOSED, _("Your ticket closed")),
         (KIND_APPLICATION, _("Your developer application reviewed")),
         (KIND_NEW_APPLICATION, _("New developer application")),
+        (KIND_COLLAB_REQUEST, _("Request to collaborate on a claim")),
+        (KIND_COLLAB_DECIDED, _("Your collaboration request decided")),
     ]
 
     user = models.ForeignKey(

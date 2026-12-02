@@ -7,8 +7,9 @@ from dataclasses import dataclass
 from django.db import transaction
 
 from apps.achievements.editing import can_edit, settable_points
-from apps.achievements.models import REVISED_FIELDS, AchievementRevision
+from apps.achievements.models import REVISED_FIELDS, Achievement, AchievementRevision
 from apps.achievements.scoring import SCORED_FIELDS, recalculate_unlocker_points
+from apps.claims.claiming import may_build
 
 CONDITION_SEPARATOR = "_"
 # An alt group starts at an `S` (or `s`) that ends a condition; after `0x` it is the bit-6 size.
@@ -90,8 +91,14 @@ def changes_between(previous, revision):
 def can_revert(user, achievement, revision):
     """Its author or staff may revert to a revision whose points they may also set in the editor:
     nobody restores points off RA's scale."""
-    return can_edit(user, achievement.author_id) and revision.points in settable_points(
-        achievement.points
+    makes_official = (
+        revision.status == Achievement.STATUS_OFFICIAL
+        and achievement.status != Achievement.STATUS_OFFICIAL
+    )
+    return (
+        can_edit(user, achievement.author_id)
+        and revision.points in settable_points(achievement.points)
+        and (not makes_official or may_build(user, achievement.game))
     )
 
 

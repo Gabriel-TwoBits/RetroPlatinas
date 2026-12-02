@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 14:35-0300\n"
+"POT-Creation-Date: 2026-12-02 14:59-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -61,14 +61,14 @@ msgstr ""
 msgid "email verified"
 msgstr ""
 
-#: apps/accounts/models.py:25
+#: apps/accounts/models.py:25 apps/claims/models.py:43 apps/claims/models.py:91
 msgid "developer"
 msgstr ""
 
 #: apps/accounts/models.py:43 apps/achievements/models.py:369
 #: apps/anticheat/models.py:24 apps/developers/models.py:22
 #: apps/games/models.py:289 apps/games/models.py:358
-#: apps/leaderboards/models.py:93 apps/notifications/models.py:44
+#: apps/leaderboards/models.py:93 apps/notifications/models.py:48
 #: apps/set_requests/models.py:38
 msgid "user"
 msgstr ""
@@ -79,9 +79,10 @@ msgstr ""
 
 #: apps/accounts/models.py:48 apps/achievements/models.py:113
 #: apps/achievements/models.py:190 apps/achievements/models.py:262
-#: apps/anticheat/models.py:28 apps/comments/models.py:43
+#: apps/anticheat/models.py:28 apps/claims/models.py:46
+#: apps/claims/models.py:100 apps/comments/models.py:43
 #: apps/developers/models.py:32 apps/games/models.py:94
-#: apps/leaderboards/models.py:54 apps/notifications/models.py:51
+#: apps/leaderboards/models.py:54 apps/notifications/models.py:55
 #: apps/set_requests/models.py:48 apps/tickets/models.py:59
 msgid "created at"
 msgstr ""
@@ -94,7 +95,7 @@ msgstr ""
 msgid "friendships"
 msgstr ""
 
-#: apps/accounts/profile.py:45 apps/games/page.py:71
+#: apps/accounts/profile.py:45 apps/games/page.py:73
 msgid "Platinum"
 msgstr ""
 
@@ -167,7 +168,8 @@ msgid "Badge"
 msgstr ""
 
 #: apps/achievements/admin.py:57 apps/achievements/models.py:181
-#: apps/achievements/models.py:253 apps/developers/models.py:29
+#: apps/achievements/models.py:253 apps/claims/models.py:97
+#: apps/developers/models.py:29
 msgid "status"
 msgstr ""
 
@@ -212,80 +214,86 @@ msgstr[1] ""
 msgid "badge name"
 msgstr ""
 
-#: apps/achievements/forms.py:33 templates/games/detail.html:23
+#: apps/achievements/forms.py:34 templates/games/detail.html:23
 msgid "Points"
 msgstr ""
 
-#: apps/achievements/forms.py:37
+#: apps/achievements/forms.py:38
 msgid "New badge"
 msgstr ""
 
-#: apps/achievements/forms.py:46
+#: apps/achievements/forms.py:47
 msgid "Condition (mem_addr)"
 msgstr ""
 
-#: apps/achievements/forms.py:49
+#: apps/achievements/forms.py:50
 msgid ""
 "The trigger in rcheevos syntax, checked with the same parser the emulators "
 "run."
 msgstr ""
 
-#: apps/achievements/forms.py:52
+#: apps/achievements/forms.py:53
 msgid ""
 "Every player receives both. An official achievement is awarded and worth "
 "points; an unofficial one sits in the emulator's unofficial list and is "
 "never awarded."
 msgstr ""
 
-#: apps/achievements/forms.py:72
+#: apps/achievements/forms.py:74
 #, python-format
 msgid ""
 "PNG, JPEG or GIF, at most %(megabytes)s MiB and %(pixels)s pixels a side. "
 "Leave empty to keep the current badge."
 msgstr ""
 
-#: apps/achievements/forms.py:100
+#: apps/achievements/forms.py:96
+msgid ""
+"Another developer claimed this game: only they, their collaborators and "
+"staff make its achievements official."
+msgstr ""
+
+#: apps/achievements/forms.py:120
 msgid "Set"
 msgstr ""
 
-#: apps/achievements/forms.py:102
+#: apps/achievements/forms.py:122
 msgid ""
 "The core set holds the game's own 100%; a subset holds challenges players "
 "opt into."
 msgstr ""
 
-#: apps/achievements/forms.py:113
+#: apps/achievements/forms.py:133
 #, python-format
 msgid "%(title)s (%(type)s subset)"
 msgstr ""
 
-#: apps/achievements/forms.py:118 apps/games/page.py:57
+#: apps/achievements/forms.py:138 apps/games/page.py:59
 #: templates/docs/creating-achievements.html:13
 msgid "Core set"
 msgstr ""
 
-#: apps/achievements/forms.py:126 templates/achievements/code-notes.html:22
+#: apps/achievements/forms.py:146 templates/achievements/code-notes.html:22
 #: templates/components/site-menu.html:11
 msgid "Search"
 msgstr ""
 
-#: apps/achievements/forms.py:133
+#: apps/achievements/forms.py:153
 msgid "Note"
 msgstr ""
 
-#: apps/achievements/forms.py:135
+#: apps/achievements/forms.py:155
 msgid "What the address holds: its size, its values and what they mean."
 msgstr ""
 
-#: apps/achievements/forms.py:143 templates/achievements/code-note-edit.html:16
+#: apps/achievements/forms.py:163 templates/achievements/code-note-edit.html:16
 msgid "Address"
 msgstr ""
 
-#: apps/achievements/forms.py:145
+#: apps/achievements/forms.py:165
 msgid "In hexadecimal, such as 0x001234."
 msgstr ""
 
-#: apps/achievements/forms.py:154
+#: apps/achievements/forms.py:174
 #, python-format
 msgid "Enter a hexadecimal address from 0x0 to 0x%(max)x, such as 0x001234."
 msgstr ""
@@ -342,9 +350,9 @@ msgid "Missable"
 msgstr ""
 
 #: apps/achievements/models.py:160 apps/achievements/models.py:396
-#: apps/comments/models.py:51 apps/games/models.py:122 apps/games/models.py:226
-#: apps/games/models.py:295 apps/leaderboards/models.py:37
-#: apps/set_requests/models.py:45
+#: apps/claims/models.py:37 apps/comments/models.py:51 apps/games/models.py:122
+#: apps/games/models.py:226 apps/games/models.py:295
+#: apps/leaderboards/models.py:37 apps/set_requests/models.py:45
 msgid "game"
 msgstr ""
 
@@ -418,7 +426,7 @@ msgstr ""
 #: templates/accounts/partials/sec-recent-unlocks.html:15
 #: templates/feed/partials/feed-list.html:14
 #: templates/games/partials/achievement-row.html:18 templates/home.html:75
-#: templates/home.html:149 templates/tickets/detail.html:16
+#: templates/home.html:149 templates/tickets/detail.html:21
 msgid "hardcore"
 msgstr ""
 
@@ -438,7 +446,7 @@ msgstr ""
 #: templates/accounts/partials/identity-header.html:67
 #: templates/accounts/partials/sec-recent-unlocks.html:15
 #: templates/games/partials/achievement-row.html:18 templates/home.html:76
-#: templates/home.html:149 templates/tickets/detail.html:16
+#: templates/home.html:149 templates/tickets/detail.html:21
 msgid "softcore"
 msgstr ""
 
@@ -484,31 +492,31 @@ msgstr ""
 msgid "rcheevos cannot parse this condition: %(reason)s."
 msgstr ""
 
-#: apps/achievements/views.py:58
+#: apps/achievements/views.py:61
 msgid "Achievement saved."
 msgstr ""
 
-#: apps/achievements/views.py:148
+#: apps/achievements/views.py:154
 msgid "Achievement reverted."
 msgstr ""
 
-#: apps/achievements/views.py:207
+#: apps/achievements/views.py:213
 msgid "Invalid code note search"
 msgstr ""
 
-#: apps/achievements/views.py:243
+#: apps/achievements/views.py:249
 msgid "This game already has a note at this address: edit it."
 msgstr ""
 
-#: apps/achievements/views.py:247
+#: apps/achievements/views.py:253
 msgid "Code note added."
 msgstr ""
 
-#: apps/achievements/views.py:265
+#: apps/achievements/views.py:271
 msgid "Code note saved."
 msgstr ""
 
-#: apps/achievements/views.py:277
+#: apps/achievements/views.py:283
 msgid "Code note deleted."
 msgstr ""
 
@@ -547,7 +555,8 @@ msgstr ""
 msgid "Unlock right after the session started"
 msgstr ""
 
-#: apps/anticheat/models.py:16 apps/developers/models.py:14
+#: apps/anticheat/models.py:16 apps/claims/models.py:77
+#: apps/developers/models.py:14
 msgid "Pending"
 msgstr ""
 
@@ -559,7 +568,7 @@ msgstr ""
 msgid "Cheater"
 msgstr ""
 
-#: apps/anticheat/models.py:26 apps/notifications/models.py:46
+#: apps/anticheat/models.py:26 apps/notifications/models.py:50
 msgid "kind"
 msgstr ""
 
@@ -585,6 +594,91 @@ msgstr ""
 
 #: apps/anticheat/models.py:47
 msgid "suspicious activities"
+msgstr ""
+
+#: apps/claims/admin.py:34
+msgid "Release selected claims"
+msgstr ""
+
+#: apps/claims/admin.py:37
+#, python-format
+msgid "%(count)d claim released."
+msgid_plural "%(count)d claims released."
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/claims/models.py:48
+msgid "expires at"
+msgstr ""
+
+#: apps/claims/models.py:49
+msgid "released at"
+msgstr ""
+
+#: apps/claims/models.py:54
+msgid "game claim"
+msgstr ""
+
+#: apps/claims/models.py:55
+msgid "game claims"
+msgstr ""
+
+#: apps/claims/models.py:78
+msgid "Accepted"
+msgstr ""
+
+#: apps/claims/models.py:79 apps/developers/models.py:16
+msgid "Rejected"
+msgstr ""
+
+#: apps/claims/models.py:85
+msgid "claim"
+msgstr ""
+
+#: apps/claims/models.py:103
+msgid "accepted by the owner at"
+msgstr ""
+
+#: apps/claims/models.py:111
+msgid "accepted by staff member"
+msgstr ""
+
+#: apps/claims/models.py:114
+msgid "accepted by staff at"
+msgstr ""
+
+#: apps/claims/models.py:118
+msgid "claim collaboration"
+msgstr ""
+
+#: apps/claims/models.py:119
+msgid "claim collaborations"
+msgstr ""
+
+#: apps/claims/views.py:12
+msgid "Only developers claim games. Apply to be one first."
+msgstr ""
+
+#: apps/claims/views.py:13
+msgid "Someone else claimed this game first."
+msgstr ""
+
+#: apps/claims/views.py:15
+msgid ""
+"You already have a claim. Release it, or let it lapse, before claiming "
+"another game."
+msgstr ""
+
+#: apps/claims/views.py:17
+msgid "That claim or request is no longer open."
+msgstr ""
+
+#: apps/claims/views.py:18
+msgid "Only the claim's developer and staff do that."
+msgstr ""
+
+#: apps/claims/views.py:19
+msgid "You already asked to collaborate on this claim."
 msgstr ""
 
 #: apps/comments/forms.py:15
@@ -707,10 +801,6 @@ msgstr ""
 
 #: apps/developers/models.py:15
 msgid "Approved"
-msgstr ""
-
-#: apps/developers/models.py:16
-msgid "Rejected"
 msgstr ""
 
 #: apps/developers/models.py:24
@@ -961,69 +1051,69 @@ msgstr ""
 msgid "subset preferences"
 msgstr ""
 
-#: apps/games/page.py:28 templates/accounts/partials/sec-completion.html:7
+#: apps/games/page.py:30 templates/accounts/partials/sec-completion.html:7
 #: templates/games/detail.html:19 templates/home.html:8
 msgid "Achievements"
 msgstr ""
 
-#: apps/games/page.py:29 templates/docs/leaderboards-and-rich-presence.html:8
+#: apps/games/page.py:31 templates/docs/leaderboards-and-rich-presence.html:8
 msgid "Leaderboards"
 msgstr ""
 
-#: apps/games/page.py:30
+#: apps/games/page.py:32
 msgid "Recent players"
 msgstr ""
 
-#: apps/games/page.py:38
+#: apps/games/page.py:40
 msgid "All"
 msgstr ""
 
-#: apps/games/page.py:39
+#: apps/games/page.py:41
 msgid "Unlocked"
 msgstr ""
 
-#: apps/games/page.py:40
+#: apps/games/page.py:42
 msgid "Locked"
 msgstr ""
 
-#: apps/games/page.py:46
+#: apps/games/page.py:48
 msgid "No achievements yet"
 msgstr ""
 
-#: apps/games/page.py:47
+#: apps/games/page.py:49
 msgid "No achievements unlocked yet"
 msgstr ""
 
-#: apps/games/page.py:48
+#: apps/games/page.py:50
 msgid "Every achievement unlocked"
 msgstr ""
 
-#: apps/games/page.py:58
+#: apps/games/page.py:60
 msgid "The game's own 100%: everything the game asks of you to finish it."
 msgstr ""
 
-#: apps/games/page.py:60
+#: apps/games/page.py:62
 msgid ""
 "Bonus subset: challenges you can take on while playing the game normally."
 msgstr ""
 
-#: apps/games/page.py:61
+#: apps/games/page.py:63
 msgid "Challenge subset: a specific challenge run, such as a deathless run."
 msgstr ""
 
-#: apps/games/page.py:63
+#: apps/games/page.py:65
 msgid ""
 "Specialty subset: needs a different disc or version of the game, and plays "
 "alongside the core set."
 msgstr ""
 
-#: apps/games/page.py:67
+#: apps/games/page.py:69
 msgid ""
 "Exclusive subset: needs a different disc or version of the game, and plays "
 "on its own."
 msgstr ""
 
-#: apps/games/page.py:72
+#: apps/games/page.py:74
 msgctxt "subset seal"
 msgid "Completed"
 msgstr ""
@@ -1156,144 +1246,168 @@ msgstr ""
 msgid "leaderboard entries"
 msgstr ""
 
-#: apps/notifications/display.py:20
+#: apps/notifications/display.py:21
 #, python-format
 msgid ""
 "Your achievement “%(achievement)s” in the %(set)s subset is now official."
 msgstr ""
 
-#: apps/notifications/display.py:22
+#: apps/notifications/display.py:23
 #, python-format
 msgid "Your achievement “%(achievement)s” is now official."
 msgstr ""
 
-#: apps/notifications/display.py:25
+#: apps/notifications/display.py:26
 #, python-format
 msgid ""
 "Your achievement “%(achievement)s” in the %(set)s subset is now unofficial."
 msgstr ""
 
-#: apps/notifications/display.py:28
+#: apps/notifications/display.py:29
 #, python-format
 msgid "Your achievement “%(achievement)s” is now unofficial."
 msgstr ""
 
-#: apps/notifications/display.py:38
+#: apps/notifications/display.py:39
 #, python-format
 msgid ""
 "%(actor)s resolved your ticket on “%(achievement)s” in the %(set)s subset."
 msgstr ""
 
-#: apps/notifications/display.py:40
+#: apps/notifications/display.py:41
 #, python-format
 msgid "%(actor)s resolved your ticket on “%(achievement)s”."
 msgstr ""
 
-#: apps/notifications/display.py:43
+#: apps/notifications/display.py:44
 #, python-format
 msgid ""
 "%(actor)s closed your ticket on “%(achievement)s” in the %(set)s subset "
 "without a fix."
 msgstr ""
 
-#: apps/notifications/display.py:46
+#: apps/notifications/display.py:47
 #, python-format
 msgid "%(actor)s closed your ticket on “%(achievement)s” without a fix."
 msgstr ""
 
-#: apps/notifications/display.py:54
+#: apps/notifications/display.py:55
 msgid "Your developer application was approved: you are now a developer."
 msgstr ""
 
-#: apps/notifications/display.py:56
+#: apps/notifications/display.py:57
 msgid "Your developer application was not approved."
 msgstr ""
 
+#: apps/notifications/display.py:65
+#, python-format
+msgid "You now collaborate on the claim of “%(game)s”."
+msgstr ""
+
 #: apps/notifications/display.py:67
+#, python-format
+msgid ""
+"Your request to collaborate on the claim of “%(game)s” was not accepted."
+msgstr ""
+
+#: apps/notifications/display.py:78
 #, python-format
 msgid ""
 "%(actor)s commented on your achievement “%(achievement)s” in the %(set)s "
 "subset."
 msgstr ""
 
-#: apps/notifications/display.py:70
+#: apps/notifications/display.py:81
 #, python-format
 msgid "%(actor)s commented on your achievement “%(achievement)s”."
 msgstr ""
 
-#: apps/notifications/display.py:73
+#: apps/notifications/display.py:84
 #, python-format
 msgid ""
 "%(actor)s unlocked your achievement “%(achievement)s” in the %(set)s subset."
 msgstr ""
 
-#: apps/notifications/display.py:76
+#: apps/notifications/display.py:87
 #, python-format
 msgid "%(actor)s unlocked your achievement “%(achievement)s”."
 msgstr ""
 
-#: apps/notifications/display.py:81
+#: apps/notifications/display.py:92
 #, python-format
 msgid ""
 "%(actor)s reported a problem with your achievement “%(achievement)s” in the "
 "%(set)s subset."
 msgstr ""
 
-#: apps/notifications/display.py:85
+#: apps/notifications/display.py:96
 #, python-format
 msgid "%(actor)s reported a problem with your achievement “%(achievement)s”."
 msgstr ""
 
-#: apps/notifications/display.py:91
+#: apps/notifications/display.py:102
 #, python-format
 msgid "%(actor)s applied to be a developer."
 msgstr ""
 
-#: apps/notifications/models.py:31
-msgid "Comment on your achievement"
-msgstr ""
-
-#: apps/notifications/models.py:32
-msgid "Unlock of your achievement"
+#: apps/notifications/display.py:104
+#, python-format
+msgid "%(actor)s asked to collaborate on the claim of “%(game)s”."
 msgstr ""
 
 #: apps/notifications/models.py:33
-msgid "Status change of your achievement"
+msgid "Comment on your achievement"
 msgstr ""
 
 #: apps/notifications/models.py:34
-msgid "Ticket on your achievement"
+msgid "Unlock of your achievement"
 msgstr ""
 
 #: apps/notifications/models.py:35
-msgid "Your ticket closed"
+msgid "Status change of your achievement"
 msgstr ""
 
 #: apps/notifications/models.py:36
-msgid "Your developer application reviewed"
+msgid "Ticket on your achievement"
 msgstr ""
 
 #: apps/notifications/models.py:37
+msgid "Your ticket closed"
+msgstr ""
+
+#: apps/notifications/models.py:38
+msgid "Your developer application reviewed"
+msgstr ""
+
+#: apps/notifications/models.py:39
 msgid "New developer application"
 msgstr ""
 
-#: apps/notifications/models.py:47
+#: apps/notifications/models.py:40
+msgid "Request to collaborate on a claim"
+msgstr ""
+
+#: apps/notifications/models.py:41
+msgid "Your collaboration request decided"
+msgstr ""
+
+#: apps/notifications/models.py:51
 msgid "message parameters"
 msgstr ""
 
-#: apps/notifications/models.py:48
+#: apps/notifications/models.py:52
 msgid "target URL"
 msgstr ""
 
-#: apps/notifications/models.py:49
+#: apps/notifications/models.py:53
 msgid "read"
 msgstr ""
 
-#: apps/notifications/models.py:57
+#: apps/notifications/models.py:61
 msgid "notification"
 msgstr ""
 
-#: apps/notifications/models.py:58
+#: apps/notifications/models.py:62
 msgid "notifications"
 msgstr ""
 
@@ -1388,8 +1502,8 @@ msgstr ""
 #: templates/accounts/delete-account.html:9
 msgid ""
 "This cannot be undone. Your unlocks, points, leaderboard entries, comments, "
-"tickets, set requests, developer applications, follows and notifications are "
-"deleted, and your email, password and bio are wiped."
+"tickets, set requests, developer applications, game claims, follows and "
+"notifications are deleted, and your email, password and bio are wiped."
 msgstr ""
 
 #: templates/accounts/delete-account.html:10
@@ -1892,7 +2006,7 @@ msgstr ""
 #: templates/accounts/profile.html:31 templates/base.html:65
 #: templates/components/site-menu.html:8 templates/games/list.html:4
 #: templates/games/list.html:9 templates/home.html:7
-#: templates/legal/terms.html:37 templates/set_requests/most-requested.html:8
+#: templates/legal/terms.html:37 templates/set_requests/most-requested.html:9
 msgid "Games"
 msgstr ""
 
@@ -2014,7 +2128,7 @@ msgstr ""
 #: templates/achievements/code-notes.html:4
 #: templates/achievements/code-notes.html:10
 #: templates/docs/statuses-and-contributing.html:68
-#: templates/games/detail.html:37
+#: templates/games/detail.html:38
 msgid "Code notes"
 msgstr ""
 
@@ -2102,7 +2216,7 @@ msgid "Players of the game"
 msgstr ""
 
 #: templates/achievements/edit.html:4 templates/achievements/edit.html:9
-#: templates/games/detail.html:35
+#: templates/games/detail.html:36
 msgid "New achievement"
 msgstr ""
 
@@ -2198,6 +2312,74 @@ msgstr ""
 msgid "Terms"
 msgstr ""
 
+#: templates/claims/partials/claim.html:13
+#, python-format
+msgid ""
+"Claimed by <a href=\"%(owner_url)s\" class=\"text-brand\">%(name)s</a> until "
+"%(date)s"
+msgstr ""
+
+#: templates/claims/partials/claim.html:13
+msgctxt "claim collaborators"
+msgid "with"
+msgstr ""
+
+#: templates/claims/partials/claim.html:18
+msgid "Renew claim"
+msgstr ""
+
+#: templates/claims/partials/claim.html:22
+msgid "Release claim"
+msgstr ""
+
+#: templates/claims/partials/claim.html:27
+msgid "Ask to collaborate"
+msgstr ""
+
+#: templates/claims/partials/claim.html:30
+msgid ""
+"Your request to collaborate awaits the developer's and staff's acceptance."
+msgstr ""
+
+#: templates/claims/partials/claim.html:35
+msgid "Nobody has claimed this game."
+msgstr ""
+
+#: templates/claims/partials/claim.html:38
+msgid "Claim this game"
+msgstr ""
+
+#: templates/claims/partials/claim.html:48
+#, python-format
+msgid ""
+"<a href=\"%(requester_url)s\" class=\"text-brand\">%(name)s</a> asked to "
+"collaborate"
+msgstr ""
+
+#: templates/claims/partials/claim.html:49
+msgid "developer accepted"
+msgstr ""
+
+#: templates/claims/partials/claim.html:49
+msgid "developer to accept"
+msgstr ""
+
+#: templates/claims/partials/claim.html:50
+msgid "staff accepted"
+msgstr ""
+
+#: templates/claims/partials/claim.html:50
+msgid "staff to accept"
+msgstr ""
+
+#: templates/claims/partials/claim.html:54
+msgid "Accept"
+msgstr ""
+
+#: templates/claims/partials/claim.html:58
+msgid "Reject"
+msgstr ""
+
 #: templates/comments/partials/thread.html:7
 #, python-format
 msgid "%(comments)s comment"
@@ -2286,10 +2468,11 @@ msgstr ""
 
 #: templates/docs/creating-achievements.html:4
 msgid ""
-"Every logged-in player can write achievements for a game on the site. Put "
-"what the game asks of every player in its core set and the challenges in a "
-"subset. A new achievement starts unofficial: it is never awarded, so you can "
-"test it in the emulator before it counts for anyone."
+"Every logged-in player can write achievements for a game on the site, unless "
+"a developer claimed it: then only they, their collaborators and staff add to "
+"it. Put what the game asks of every player in its core set and the "
+"challenges in a subset. A new achievement starts unofficial: it is never "
+"awarded, so you can test it in the emulator before it counts for anyone."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:9
@@ -3041,8 +3224,9 @@ msgstr ""
 #: templates/docs/statuses-and-contributing.html:61
 msgid ""
 "To build a whole set, apply to be a developer. Staff review each "
-"application; a developer claims a game so the community knows who is working "
-"on it."
+"application. A developer claims a game for three months, renewable; while "
+"the claim lasts, only they, the collaborators they and staff accept, and "
+"staff add achievements to it or make them official."
 msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:62
@@ -3121,7 +3305,7 @@ msgstr ""
 msgid "Be the first to play →"
 msgstr ""
 
-#: templates/games/detail.html:39 templates/games/subset-new.html:4
+#: templates/games/detail.html:40 templates/games/subset-new.html:4
 #: templates/games/subset-new.html:9
 msgid "New subset"
 msgstr ""
@@ -3134,7 +3318,7 @@ msgid ""
 msgstr ""
 
 #: templates/games/list.html:11 templates/set_requests/most-requested.html:4
-#: templates/set_requests/most-requested.html:9
+#: templates/set_requests/most-requested.html:10
 msgid "Most requested sets"
 msgstr ""
 
@@ -3575,9 +3759,10 @@ msgstr ""
 msgid ""
 "As long as your account exists. When you delete it, your unlocks, points, "
 "leaderboard entries, comments, tickets, set requests, developer "
-"applications, follows and notifications are deleted and your email, password "
-"and bio are wiped. The achievements, code notes and leaderboards you made "
-"stay on the site, credited to a deleted user (see the Terms of use)."
+"applications, game claims, follows and notifications are deleted and your "
+"email, password and bio are wiped. The achievements, code notes and "
+"leaderboards you made stay on the site, credited to a deleted user (see the "
+"Terms of use)."
 msgstr ""
 
 #: templates/legal/privacy.html:46
@@ -3773,20 +3958,20 @@ msgid_plural "%(unread)s unread notifications"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/set_requests/most-requested.html:10
+#: templates/set_requests/most-requested.html:11
 msgid ""
 "The games players most want achievements for. Ask for a set on a game's "
 "page; each player holds a few requests, more as they earn points."
 msgstr ""
 
-#: templates/set_requests/most-requested.html:19
+#: templates/set_requests/most-requested.html:21
 #, python-format
 msgid "%(shown)s request"
 msgid_plural "%(shown)s requests"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/set_requests/most-requested.html:24
+#: templates/set_requests/most-requested.html:26
 msgid "No set requested yet"
 msgstr ""
 
@@ -3831,41 +4016,41 @@ msgstr ""
 msgid "Ticket #%(number)s"
 msgstr ""
 
-#: templates/tickets/detail.html:15
+#: templates/tickets/detail.html:16
 msgid "Problem"
 msgstr ""
 
-#: templates/tickets/detail.html:16
+#: templates/tickets/detail.html:20
 msgid "Mode"
 msgstr ""
 
-#: templates/tickets/detail.html:17
+#: templates/tickets/detail.html:24
 msgid "Emulator"
 msgstr ""
 
-#: templates/tickets/detail.html:18
+#: templates/tickets/detail.html:28
 msgid "Reported by"
 msgstr ""
 
-#: templates/tickets/detail.html:28
+#: templates/tickets/detail.html:40
 #, python-format
 msgid "Resolved by %(name)s"
 msgstr ""
 
-#: templates/tickets/detail.html:30
+#: templates/tickets/detail.html:42
 #, python-format
 msgid "Closed without a fix by %(name)s"
 msgstr ""
 
-#: templates/tickets/detail.html:40
+#: templates/tickets/detail.html:52
 msgid "Mark as resolved"
 msgstr ""
 
-#: templates/tickets/detail.html:41
+#: templates/tickets/detail.html:53
 msgid "Close without a fix"
 msgstr ""
 
-#: templates/tickets/detail.html:43
+#: templates/tickets/detail.html:55
 msgid "Reopen"
 msgstr ""
 

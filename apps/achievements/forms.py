@@ -14,6 +14,7 @@ from apps.achievements.models import (
     validate_badge_image,
 )
 from apps.achievements.triggers import validate_trigger
+from apps.claims.claiming import may_build
 from apps.games.models import Game, site_set_order
 
 BADGE_UPLOAD_ACCEPT = ",".join(
@@ -58,8 +59,9 @@ class AchievementForm(forms.ModelForm):
             "mem_addr": forms.Textarea(attrs={"rows": MEM_ADDR_ROWS, "spellcheck": "false"}),
         }
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, editor, **kwargs):
         super().__init__(*args, **kwargs)
+        self.editor = editor
         if self.instance.pk is None:
             self.fields["set"] = SetChoiceField(self.instance.game)
             self.order_fields(self.field_order)
@@ -80,6 +82,24 @@ class AchievementForm(forms.ModelForm):
         mem_addr = self.cleaned_data["mem_addr"]
         validate_trigger(mem_addr)
         return mem_addr
+
+    def clean_status(self):
+        status = self.cleaned_data["status"]
+        # `instance` still holds the stored status: the form writes to it after cleaning.
+        made_official = (
+            status == Achievement.STATUS_OFFICIAL
+            and self.instance.status != Achievement.STATUS_OFFICIAL
+        )
+        if made_official and not may_build(self.editor, self.instance.game):
+            raise forms.ValidationError(
+                _(
+                    "Another developer claimed this game: only they, their collaborators and "
+                    "staff make its achievements official."
+                ),
+                code="claimed",
+            )
+        else:
+            return status
 
     def clean_set(self):
         chosen = self.cleaned_data["set"]

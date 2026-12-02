@@ -27,11 +27,12 @@
       </div>
     </div>
     {% include "set_requests/partials/request-control.html" %}
+    {% include "claims/partials/claim.html" %}
     {% if game.description %}
       <p class="mt-4 max-w-2xl whitespace-pre-line break-words text-sm leading-relaxed text-txt-muted">{{ game.description }}</p>
     {% endif %}
     <div class="mt-4 flex flex-wrap gap-2">
-      {% if user.is_authenticated %}
+      {% if can_build %}
         <a href="{% url 'achievement_new' game.pk %}" class="inline-block rounded-card border border-line2 px-4 py-2 font-display text-sm font-semibold text-txt-muted no-underline hover:border-brand hover:text-brand-hi hover:no-underline">{% trans "New achievement" %}</a>
       {% endif %}
       <a href="{% url 'code_notes' game.pk %}" class="inline-block rounded-card border border-line2 px-4 py-2 font-display text-sm font-semibold text-txt-muted no-underline hover:border-brand hover:text-brand-hi hover:no-underline">{% trans "Code notes" %}</a>

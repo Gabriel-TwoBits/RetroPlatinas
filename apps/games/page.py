@@ -6,6 +6,8 @@ from django.utils.translation import pgettext_lazy
 
 from apps.achievements.editing import can_edit
 from apps.achievements.models import Achievement, UserUnlock
+from apps.claims.claiming import may_build
+from apps.claims.page import claim_context
 from apps.comments.threads import thread
 from apps.core import stats
 from apps.games.models import (
@@ -254,6 +256,8 @@ def _achievements_panel(sets, rows_by_set, viewer, achievement_filter):
     return {
         "achievement_filter": achievement_filter,
         "filters": FILTERS,
+        # The sets share one core game, which a claim covers whole.
+        "can_build": may_build(viewer, sets[0]),
         "sets": [
             _set_section(
                 set_game,
@@ -328,4 +332,5 @@ def game_context(game, viewer):
         "can_add_subsets": viewer.is_staff,
         "thread": thread(game, viewer),
         "set_request": request_context(game, viewer),
+        "claim": claim_context(game, viewer),
     }

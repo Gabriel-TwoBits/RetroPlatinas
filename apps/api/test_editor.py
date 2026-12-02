@@ -37,6 +37,7 @@ from apps.api.handlers import (
     ACHIEVEMENTWONDATA_DEFAULT_COUNT,
     API_TOKEN_LIFETIME,
 )
+from apps.claims.models import CLAIM_DURATION, GameClaim
 from apps.games.models import MD5_HEX_DIGITS, Console, Game, GameHash, PlayerGame
 from apps.images.catalog import avatar_path
 from apps.images.rendering import BADGE_SIZE_PX
@@ -282,6 +283,25 @@ def test_uploadachievement_creates_an_unofficial_achievement_by_its_uploader(
     assert achievement.points == RCHEEVOS_POINTS
     assert achievement.badge_name == BADGE_NAME
     assert achievement.type == Achievement.TYPE_PROGRESSION
+
+
+@pytest.mark.django_db
+def test_uploadachievement_refuses_a_game_another_developer_claimed(client, player, other, game):
+    GameClaim.objects.create(game=game, user=other, expires_at=timezone.now() + CLAIM_DURATION)
+
+    data = _post(client, **_signed_achievement(PLAYER, PLAYER_TOKEN))
+
+    assert data["Code"] == "access_denied"
+    assert not Achievement.objects.exists()
+
+
+@pytest.mark.django_db
+def test_uploadachievement_lets_the_claims_developer_add(client, player, game):
+    GameClaim.objects.create(game=game, user=player, expires_at=timezone.now() + CLAIM_DURATION)
+
+    data = _post(client, **_signed_achievement(PLAYER, PLAYER_TOKEN))
+
+    assert data["Success"] is True
 
 
 @pytest.mark.django_db

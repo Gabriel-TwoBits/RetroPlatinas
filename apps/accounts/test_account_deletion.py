@@ -2,10 +2,12 @@ from http import HTTPStatus
 
 import pytest
 from django.contrib.auth import get_user_model
+from django.utils import timezone
 
 from apps.accounts.deletion import deleted_username
 from apps.accounts.models import Friendship
 from apps.achievements.models import Achievement, UserUnlock
+from apps.claims.models import CLAIM_DURATION, GameClaim
 from apps.comments.models import Comment
 from apps.developers.models import DeveloperApplication
 from apps.games.models import Console, Game, PlayerGame
@@ -48,6 +50,7 @@ def world(db):
     PlayerGame.objects.create(user=alice, game=game)
     SetRequest.objects.create(user=alice, game=game)
     DeveloperApplication.objects.create(user=alice, message="hi")
+    GameClaim.objects.create(game=game, user=alice, expires_at=timezone.now() + CLAIM_DURATION)
     Friendship.objects.create(user=alice, friend=bob)
     Friendship.objects.create(user=bob, friend=alice)
     return alice, bob, alices, board
@@ -82,6 +85,7 @@ def test_deleting_removes_play_data_comments_tickets_and_follows(client, world):
     assert not Ticket.objects.filter(reporter=alice).exists()
     assert not SetRequest.objects.filter(user=alice).exists()
     assert not DeveloperApplication.objects.filter(user=alice).exists()
+    assert not GameClaim.objects.filter(user=alice).exists()
     assert not PlayerGame.objects.filter(user=alice).exists()
     assert not Friendship.objects.exists()
 

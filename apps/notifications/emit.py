@@ -1,6 +1,6 @@
-"""Creates the notifications an achievement's author, a ticket's reporter, a developer applicant
-and staff receive. Nobody is notified of what they did themselves, and an inactive account, which
-cannot log in to read them, is notified of nothing.
+"""Creates the notifications an achievement's author, a ticket's reporter, a developer applicant,
+a claim's developer and collaborators, and staff receive. Nobody is notified of what they did
+themselves, and an inactive account, which cannot log in to read them, is notified of nothing.
 
 Imports nothing from the achievements app, which calls into it while recording revisions.
 """
@@ -8,6 +8,7 @@ Imports nothing from the achievements app, which calls into it while recording r
 from dataclasses import dataclass
 
 from django.contrib.auth import get_user_model
+from django.db.models import Q
 from django.urls import reverse
 
 from apps.notifications.models import Notification
@@ -190,3 +191,39 @@ def notify_application_reviewed(applications):
             if application.user.is_active
         ]
     )
+
+
+def notify_collaboration_request(collaboration):
+    """Tells the claim's owner and every active staff member that `collaboration` awaits their
+    acceptance; the requester is not told of their own request."""
+    claim = collaboration.claim
+    reviewers = (
+        get_user_model()
+        .objects.filter(is_active=True)
+        .filter(Q(pk=claim.user_id) | Q(is_staff=True))
+    )
+    Notification.objects.bulk_create(
+        [
+            Notification(
+                user=reviewer,
+                kind=Notification.KIND_COLLAB_REQUEST,
+                params={"actor": collaboration.user.username, "game": claim.game.title},
+                target_url=claim.get_absolute_url(),
+            )
+            for reviewer in reviewers.exclude(pk=collaboration.user_id)
+        ]
+    )
+
+
+def notify_collaboration_decided(collaboration):
+    """Tells the requester that `collaboration` was accepted by both, or rejected."""
+    if not collaboration.user.is_active:
+        return None
+    else:
+        claim = collaboration.claim
+        return Notification.objects.create(
+            user_id=collaboration.user_id,
+            kind=Notification.KIND_COLLAB_DECIDED,
+            params={"state": collaboration.status, "game": claim.game.title},
+            target_url=claim.get_absolute_url(),
+        )
