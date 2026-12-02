@@ -87,9 +87,10 @@ game state does not leak into play.
 
 - **The site shows the string DuckStation pings**, every two minutes, on the user's page: the harness reads the
   runtime directly and never goes through `ping`.
-- **Bonus rounds** (`In a Tawna bonus round · …`, Brio): the harness never collected three of their tokens. Their
-  level ids (`24`, `33` Tawna, `25` Brio) are c1's, not measured; `34` Cortex is measured (`sunset-vista-key`,
-  `jaws-of-darkness-key`).
+- **Bonus rounds** (`In a Tawna bonus round · …`, Brio): their levels are measured on hand-played rounds, `24`
+  (Jungle Rollers) and `33` (Rolling Stones) Tawna, `25` Brio (`jungle-rollers-bonus-rounds`,
+  `rolling-stones-bonus-rounds`), and `34` Cortex (`sunset-vista-key`, `jaws-of-darkness-key`); the other
+  stages' rounds load them by c1's tables, unplayed.
 - **Stages and bosses the harness never entered**: every name but the six level-achievement stages, the demo
   stages (The Lost City, Jaws of Darkness, The Lab) and Papu Papu comes from c1's `LID_*` table. The ending
   (`39`) is measured: `neo-cortex-boss` shows `Watching the ending` once Cortex is beaten.

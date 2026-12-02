@@ -83,7 +83,7 @@ observed, not a full validation of the address.
 | `0x61988`–`0x6198b` | bitfield ×4 | Gems collected: bit *n*+1 counted from `0x61988` is stage *n* of the `0x619c5` table | Core of the 26-gem tracking |
 | `0x619ad` | bitfield | Key/Gem pt1: bit0 Fumbling-in-the-Dark gem, bit2 Jaws-of-Darkness **key** | Secret / key-gated; c1 `item_pool2` byte 1. A password with both keys and no gem loads `0x619ac` = `0x00100400`, the 100% password `0x00140500` (harness) |
 | `0x619ae` | bitfield | Key/Gem pt2: bit2 Whole Hog gem, bit4 Sunset Vista **key** | Secret / key-gated |
-| `0x6197c` | 8-bit | Current bonus stage id (Tawna/Brio/Cortex) | Bonus-round identity, not token count |
+| `0x6197c` | 8-bit | Current bonus stage id (Tawna/Brio/Cortex) | Bonus-round identity, not token count. Set on the third token and back to `00` once the round is won (harness: Rolling Stones `08` Tawna, `0e` Brio); Jungle Rollers' round is `00`, so `00` names no round. The round's level (`0x6188d`: `24`/`33` Tawna, `25` Brio, `34` Cortex) is what the achievements read |
 | `0x61974` | 8-bit | Game progress — **updates only while the progress screen is shown** | Laggy; not a live counter. c1 `percent_complete`; a password load sets it on the title level (100 for the 100% password, harness) |
 | `0x61a10` | 8-bit | Gems total — **updates only while the progress screen is shown** | Laggy aggregate. c1 `gem_count`, next to `key_count` at `0x61a14`; a password load sets both on the title level (26 and 2 for the 100% password, harness) |
 | `0x618a4` | 24-bit ptr | Wumpa fruit count (deref `+0x6c → +0xe4 → +0x0c`) | In-stage Wumpa, live (harness); holds leftovers of the previous level for up to about 20 frames after a level loads (harness); the pointer reads `0` until the first stage after power-on loads, then keeps the last stage's HUD on the map (harness) |
@@ -162,9 +162,9 @@ Climb), Purple (Lights Out), Yellow (The Lab). **Keys:** Sunset Vista → `0x619
 
 ### What the data does NOT cover — discovery required
 
-1. **Bonus-round token count.** Achievements need "collect 3 Tawna / 3 Brio tokens". `0x6197c` gives the
-   bonus-stage **identity** but **no note documents the token counter**. c1 names a `tawna_count` global at
-   `0x61900` (24.8); Cortex and Brio have `0x618f8` / `0x618fc`. Unvalidated.
+1. **Bonus-round token count.** No note documents the token counter. c1 names a `tawna_count` global at
+   `0x61900` (24.8); Cortex and Brio have `0x618f8` / `0x618fc`. Unvalidated, and not needed: the bonus-round
+   achievements read the round's level and its win (`crash-bandicoot-1-collectible-achievements.md`).
 2. **Per-stage box totals.** Only a single running box counter (`0x61985`) exists — no per-stage "X of Y"
    totals in RAM. Fine for standard 100% (gem bit = all boxes); N. Sanity Beach (49) and Jungle Rollers (38)
    are measured, any other "N of M boxes" achievement needs its stage's total measured.

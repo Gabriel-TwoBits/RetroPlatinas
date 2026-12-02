@@ -188,6 +188,7 @@ out the hall's opening (walking up at once falls off the platform), walks up and
   DuckStation runs rcheevos 12.4.0 against its own CD timing; the harness ran 12.3 on libretro cores.
 - **Load a save state taken inside a stage (softcore) and finish it:** the edge needs the stage's level id
   on the previous frame, which a state load inside the stage keeps; not exercised in the harness.
-- **Bonus rounds:** c1 has separate bonus levels (`LID_BONUS*`), so entering and leaving a Tawna/Brio bonus
-  round should switch the level id to the bonus level and back, firing nothing; the searches never entered
-  one.
+- **Bonus rounds:** a Tawna or Brio round loads its own level and returns to the stage; the level
+  achievement fires only on the Stage Clear screen after it (`jungle-rollers-bonus-rounds`,
+  `rolling-stones-bonus-rounds`, hand-played), and falling out of a round fires nothing
+  (`<stage>-bonus-round-lost`). Rounds of the other stages were not played.

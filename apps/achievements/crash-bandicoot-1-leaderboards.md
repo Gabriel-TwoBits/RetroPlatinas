@@ -46,7 +46,7 @@ back then gets their conditions replaced in place; entries submitted under the o
 | The clear | **stops** on the frame the stage is won; **submits** when the stage hands over to Stage Clear, or to the map | The fade and the Stage Clear load after the win are not played |
 | A clear after a death past a checkpoint | **submits** too | The game skips Stage Clear and goes to the map, the stage still won |
 | Pause → quit, a game over | **cancels** on the frame the game state turns quit (`04`) or game over (`02`), still in the stage | No clear |
-| A trip through the title/map level that returns to the stage (a Tawna bonus round's save screen) | **keeps running**, not counting on that level | Only a quit or a game over loses the run; a cancel there would let the stage's opening start a second run mid-stage |
+| A bonus round (Tawna, Brio, Cortex) and back | **keeps running**; a Tawna round's save point screen (game state `03` on the round's level) **does not count** | Only a quit or a game over loses the run; a cancel there would let the stage's opening start a second run mid-stage |
 | A console reset | **cancels** through the emulator: `rc_client_reset` puts every leaderboard back to waiting | The condition cannot tell it from a title screen: RAM is zeroed and the game state reads `00` |
 
 The clock counts emulator frames (60 per second on NTSC), not the game's own ticks, so a load inside the run
@@ -112,9 +112,8 @@ counts the frames from the start up to the last one before the win.
   83 frames before Crash can move.
 - **Bit 15 of the state flags** for N. Sanity Beach: it falls on the first button, not when Crash can move.
 - **The level id switch from the map** (`19` → the stage): the level loads before the opening.
-- **Cancel on any title/map level load without a win:** a Tawna bonus round won leads to the save screen
-  (c1 `title_state` `0d`/`0e`, on the title level) and back to the stage through the bonus return, which
-  replays the spin-in with `respawn_count` back to `0`. A cancel there would start a second run at the bonus
+- **Cancel on any title/map level load without a win:** a run can leave the stage without ending (a bonus
+  round and back, which replays the spin-in with `respawn_count` back to `0`). A cancel there would start a second run at the bonus
   platform, and the clear would submit only the rest of the stage. The game over's own game state is not
   read on the title level either: it turns `00` on the frame the level loads (harness).
 - **Cancel on any level other than the stage:** a Tawna or Brio bonus round loads its own level (c1
@@ -165,10 +164,11 @@ the same win frame), which is what lets a timed scenario start on the map.
 - **A clear after a death past a checkpoint:** submitted when the island map loads. Seen in the harness on
   N. Sanity Beach only.
 - **The Tawna bonus round of Jungle Rollers:** collect the 3 Tawna tokens, win the bonus round, save or
-  continue on the save screen, and check that the attempt is neither canceled nor restarted when the stage
-  comes back, and that the clear submits the time from the original start (the save screen not counted). The
-  harness never played a bonus round, and the game state on that save screen is not measured: if it reads
-  quit (`04`), the run is canceled there and the spin-in on the return starts a second one, a short time
-  that must not ship. A lost bonus round returns straight to the stage and should keep the run too.
+  continue on the save point screen, and check that the attempt is neither canceled nor restarted when the
+  stage comes back, and that the clear submits the time from the original start, the save point screen not
+  counted. The harness saw exactly that on a hand-played round (`jungle-rollers-bonus-rounds`: the screen is
+  on the round's level `24` with game state `03`, about 360 frames, and the submitted time leaves them out),
+  and a fall out of the round keeps the run (`jungle-rollers-bonus-round-lost`). Saving to a real memory card
+  there was not tried: the harness run continued without saving.
 - **CD read speed:** DuckStation's CD-ROM read speed-up may shorten the loads inside a run (a respawn).
   DuckStation runs rcheevos 12.4.0 against its own CD timing; the harness ran 12.3 on a libretro core.

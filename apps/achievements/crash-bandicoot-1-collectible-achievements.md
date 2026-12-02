@@ -1,4 +1,4 @@
-# Crash Bandicoot 1 — Collectible Achievements (Wumpa, Lives, Aku Aku)
+# Crash Bandicoot 1 — Collectible Achievements (Wumpa, Lives, Aku Aku, Bonus Rounds)
 
 > **Addresses:** `apps/games/code-notes/crash-bandicoot-1.md` (RetroAchievements code notes for game 10434,
 > corrected and extended by measurement). Engine globals and game states: the **wurlyfox/c1** decompilation of
@@ -7,7 +7,7 @@
 > **Validated** in the headless harness (`tools/achievement-harness/`) against `SCUS-94900 — Crash
 > Bandicoot (USA)`; see **Validation** for exactly what, how, and what still needs the in-game check.
 
-Four achievements about the things Crash picks up, created as `official`. Titles and descriptions are our
+Six achievements about the things Crash picks up, created as `official`. Titles and descriptions are our
 own.
 
 | Title | Set | Points | Unlocks when |
@@ -16,10 +16,13 @@ own.
 | Mask Stack | core | 10 | Aku Aku gets his third mask at once (Crash turns invincible) |
 | Bandicoot Reserve | Bonus subset | 10 | the lives reach 99, the most the game holds |
 | Beach Diet | Bonus subset | 10 | N. Sanity Beach is finished without picking up a single Wumpa |
+| Heart of the Bonus | Bonus subset | 5 | a Tawna bonus round, opened by three Tawna tokens, is won |
+| Beaker Bounce | Bonus subset | 10 | a Nitrus Brio bonus round, opened by three Brio tokens, is won |
 
 **Sets.** The core set holds what any player meets on the way to the game's own 100%: Wumpa turn into lives
 and Aku Aku stacks up by themselves. `Bandicoot Reserve` (a grind) and `Beach Diet` (a self-imposed
-restriction) are challenges beyond it, so they live in the `bonus` subset titled `Bonus` (the game
+restriction) are challenges beyond it, and so are the bonus rounds, whose boxes count for no gem
+(`crash-bandicoot-1-completion-inventory.md`); they live in the `bonus` subset titled `Bonus` (the game
 `Crash Bandicoot [Subset - Bonus]`), which a player opts into on the game page. Every subset is off
 until then.
 
@@ -109,6 +112,30 @@ stage started with.
 | alt 1 | `0xH618d1=5` | the stage is cleared, Stage Clear next |
 | alt 2 | `0xH618d1=3` | the stage is cleared after a death past a checkpoint, the map next (inside a stage, `03` means nothing else: a quit is `04`, a game over `02`) |
 
+### Bonus rounds
+
+Three Tawna or Nitrus Brio tokens in a stage open its bonus round, a level of its own: `24` or `33` for
+Tawna's (c1 `LID_BONUSTAWNA1`/`2`; Jungle Rollers loads `24`, Rolling Stones `33`), `25` for Brio's
+(c1 `LID_BONUSBRIO`). All three measured on hand-played rounds. Winning the round turns the game state from
+`01` to `03` on the round's level; Tawna's then shows the save point screen (still that level, game state
+`03`, about 360 frames) and returns to the stage, Brio's returns at once. A fall out of the round goes straight
+back to the stage with the game state still `01` (measured, two seeds per round), so the edge is the win
+alone. `0x6197c` names the round from the third token until it is won (Rolling Stones: `08` Tawna, `0e`
+Brio), then reads `00`; Jungle Rollers' Tawna round is `00` throughout, so it identifies nothing.
+
+```
+Heart of the Bonus  d0xH618d1=1_0xH618d1=3Sd0xH6188d=h24_0xH6188d=h24Sd0xH6188d=h33_0xH6188d=h33
+Beaker Bounce       d0xH618d1=1_0xH618d1=3Sd0xH6188d=h25_0xH6188d=h25
+```
+
+| Group | Part | Meaning |
+| --- | --- | --- |
+| core | `d0xH618d1=1_0xH618d1=3` | the game state turns from playing to won |
+| alt n | `d0xH6188d=hNN_0xH6188d=hNN` | on a round's level, held on the previous frame too: a level load or a state load cannot fire it |
+
+TRADEOFF: one achievement per kind of round, not one per round: `0x6197c` cannot tell Jungle Rollers' round
+from none, and the other 17 rounds would each need a hand-played plan.
+
 TRADEOFF: exactly 100 Wumpa collected in one run also commits an unchanged count; telling it apart would need the
 lives, which a death on the same run changes too. A quit commits the fruit collected so far, so a run counts from
 the last entry: quitting and finishing a fresh run without fruit earns it, as it should.
@@ -124,13 +151,15 @@ the last entry: quitting and finishing a fresh run without fruit earns it, as it
 | Pause → quit, game over | game state leaves `01`, the player pointer is freed, the level changes |
 | Loading a save state after the event | every trigger is an edge: the loaded frame repeats nothing |
 | Stage Clear screen | the level is `2d` |
+| A bonus round fallen out of | the game state stays `01` on the way back to the stage |
+| A boss fight or a Cortex round won | the same `01` → `03` edge, on a level that is not a Tawna or Brio round |
 
 ## Validation
 
-Syntax: `scripts/check-mem-addr.sh` accepts all four conditions; `pytest` runs it over every seeded condition.
+Syntax: `scripts/check-mem-addr.sh` accepts all six conditions; `pytest` runs it over every seeded condition.
 
-Behaviour: the harness plays the real disc on `PCSX-ReARMed r26 ff81ed1` with every repo achievement (the six
-level ones and these four) and the rich presence active in the vendored rcheevos 12.3, and judges every trigger:
+Behaviour: the harness plays the real disc on `PCSX-ReARMed r26 ff81ed1` with every repo achievement and the
+rich presence active in the vendored rcheevos 12.3, and judges every trigger:
 an expected achievement fires exactly once, on its level; nothing else fires.
 
 **Real play.** The routes were found by the harness's Go-Explore search (`explore.py --goal`), which may also
@@ -142,6 +171,10 @@ quit from the pause menu and re-enter the stage, the way a player farms crates; 
 | `nsanity-beach-clear` | the level achievement's clear, 20 Wumpa collected | `Beach Diet` does not fire |
 | `nsanity-beach-checkpoint-death` | the checkpoint route, a death, and the clear from the checkpoint, which skips Stage Clear (`crash-bandicoot-1-advanced-achievements.md`); no Wumpa picked up | `Beach Diet` fires once, on the clear (frame 3690, game state `03`, lid `09`); `N. Sanity Beach` fires on the switch to the map (lid `19`) |
 | `nsanity-beach-aku` | from `nsanity-beach-two-masks` (two masks farmed from the stage's first Aku Aku crate by replaying the clearing route to it, quitting and re-entering, twice), `plans/nsanity-beach-aku.json` breaks the crate a third time; then a state saved after the event is loaded, and the stage is quit, re-entered with the three masks committed, and quit | `Mask Stack` fires once, on the frame Aku Aku goes 2 → 3 (lid `09`); the state load and the re-entry (Aku Aku back to 2 after holding 3 for 21 frames) fire nothing |
+| `jungle-rollers-bonus-rounds` | `plans/jungle-rollers-bonus-rounds.json`, played by hand (`play.py --through-bonus`): the three Tawna tokens, the round won, its save point screen, the stage finished; then Stage Clear → map, the next stage quit | `Heart of the Bonus` fires once, on the win (frame 17401, lid `24`); `Jungle Rollers` on Stage Clear; the stage's leaderboard submits the time without the save point screen |
+| `jungle-rollers-bonus-round-lost` | the same plan into the round, then random play until Crash falls out of it | nothing fires; the leaderboard keeps running |
+| `rolling-stones-bonus-rounds` | `plans/rolling-stones-bonus-rounds.json`, played by hand: three Aku Aku masks, the Tawna round won, the Brio round won, the stage finished | `Mask Stack` on the third mask (lid `15`); `Heart of the Bonus` once (frame 6113, lid `33`); `Beaker Bounce` once (frame 9523, lid `25`); `Rolling Stones` on Stage Clear |
+| `rolling-stones-bonus-round-lost` | the same plan into the Tawna round, then random play until Crash falls out of it | only `Mask Stack`, before the round |
 | `nsanity-beach-wumpa` | from `nsanity-beach-farmed-wumpa` (36 Wumpa: twice, the clearing route up to its 20th fruit, a quit and a re-entry), `plans/nsanity-beach-wumpa.json` farms the stage with 46 more quits and re-entries (104367 frames) until the count goes 99 → 0 → 2; then the state load, the quit and the re-entry | `Fruit Into Life` fires once, on the wrap (frame 104352, lid `09`); the extra life lands 106 frames later; nothing fires after |
 
 **Secondary evidence (RAM poke).** 99 lives are out of a searched run's reach, so two scenarios set the player's
@@ -159,7 +192,7 @@ The cap itself was measured the same way, before writing the condition, on the c
 with its Wumpa poked to 95: lives poked to 99 stayed 99 through the wrap's extra life, and lives poked to 150
 dropped to 99 on it.
 
-**No-fire scenarios**, every one with these four achievements active: `cold-boot`, `attract` (15 minutes of
+**No-fire scenarios**, every one with these six achievements active: `cold-boot`, `attract` (15 minutes of
 demos), `attract-then-new-game`, `game-over`, `<stage>-deaths` and `<stage>-quit` for the six level-achievement
 stages, the two level clears and `papu-papu-quit`. None fires a collectible achievement.
 
@@ -167,7 +200,10 @@ stages, the two level clears and `papu-papu-quit`. None fires a collectible achi
 
 - **Bandicoot Reserve** was only seen firing from poked lives: reach 99 lives (or poke 98 in softcore) and earn
   one more; then earn another at 99 and see nothing more.
-- **All four on DuckStation**, which runs rcheevos 12.4.0 with its own timing; the harness ran 12.3 on a libretro
+- **Heart of the Bonus and Beaker Bounce:** win a Tawna and a Brio round and see each pop once, as the round
+  ends; fall out of one and see nothing. Only Jungle Rollers' and Rolling Stones' rounds were played; the other
+  13 Tawna and 3 Brio rounds load the same levels (`24`/`33`, `25`) by c1's tables, not measured.
+- **All six on DuckStation**, which runs rcheevos 12.4.0 with its own timing; the harness ran 12.3 on a libretro
   core.
 - **Beach Diet must not fire with fruit:** clear N. Sanity Beach after picking up Wumpa and see nothing. The
   condition needs the clear's game state and Wumpa commit on one evaluated frame, as they are on PCSX-ReARMed;
@@ -175,7 +211,8 @@ stages, the two level clears and `papu-papu-quit`. None fires a collectible achi
 - **Beach Diet after a death past the checkpoint:** break the checkpoint crate without fruit, die, finish
   without fruit (no Stage Clear screen) and see it pop; the harness saw it with no fruit, and saw the fruit case
   only from a poked Wumpa count.
-- **Fruit and masks in other stages, bonus rounds and boss fights:** only N. Sanity Beach was played. A bonus
+- **Fruit and masks in other stages, bonus rounds and boss fights:** only N. Sanity Beach was played for
+  them, and Rolling Stones' masks. A bonus
   round loads its own level, so an event in its first 60 frames does not count; whether entering or leaving one
   commits the counts was not measured (N. Sanity Beach has no bonus round, so `Beach Diet` is unaffected).
 - **The end of invincibility** (Aku Aku 3 → 2 inside a stage) was not reached in the harness runs; it is a fall

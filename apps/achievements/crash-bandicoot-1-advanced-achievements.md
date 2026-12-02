@@ -293,7 +293,8 @@ for every boss with a searched win: none of them fires a gem or a boss. Every sc
 - **Key to the Hog and Key to the Dark on DuckStation**: win each key and see its achievement pop as Crash reaches
   it; save and reload the game and see nothing.
 - **Bonus rounds inside a gem stage**: Jungle Rollers, The Great Gate and Upstream each have a Tawna bonus
-  round (code notes, `0x6197c`), which no harness route entered. Win a gem through the bonus round and see its
+  round (code notes, `0x6197c`). Jungle Rollers' was played by hand (`jungle-rollers-bonus-rounds`) on a run
+  that left boxes behind, so no gem; bonus-round boxes count for no gem. Win a gem through the bonus round and see its
   achievement pop; fall out of the bonus round, finish the stage, and see the achievement pop only if the
   Stage Clear screen still hands out the gem.
 - **All of them on DuckStation**, which runs rcheevos 12.4.0 with its own timing; the harness ran 12.3 on a

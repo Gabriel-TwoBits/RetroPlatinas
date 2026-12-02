@@ -276,7 +276,7 @@ python tools/achievement-harness/states.py --fresh jungle-rollers-clear   # prov
 
 ## Playing a state by hand
 
-Some goals no search wins: a boss like Neo Cortex, or a Cortex bonus round for a key. For those
+Some goals no search wins: a boss like Neo Cortex, a bonus round, a Cortex bonus round for a key. For those
 a person plays the state in a browser and `play.py` records the inputs as a plan, which then
 replays frame by frame like a searched one. The emulator runs in the container at 60 Hz and
 serves the game on a port; publish it on the host's loopback only, never on every interface:
@@ -321,9 +321,27 @@ picks up at the round:
     [--resume .cache/achievement-harness/checkpoints/<the saved file>.json]
 ```
 
+A Tawna or Brio bonus round is another level too, and the stage goes on after it. Play the whole
+stage with `--through-bonus`: the run goes on through each round and back, and ends won on the
+Stage Clear screen (or lost on a game over or a quit). The first bonus round's first frame becomes
+the restart point, as for a key, and `--resume` takes `--through-bonus` the same way. Name the
+plan `plans/<stage>-bonus-rounds.json`:
+
+```bash
+... web python tools/achievement-harness/play.py rolling-stones-start --through-bonus \
+    --out tools/achievement-harness/plans/rolling-stones-bonus-rounds.json
+```
+
+Die only before a checkpoint on such a run: a death past one skips Stage Clear, and the run never
+ends; `Backspace` then. Live play twice sat on the save point screen after a Tawna round won (the
+emulator still running, the screen never returning to the stage), where replays always return
+after about 360 frames, buttons pressed or not; `Backspace` and winning the round again got past it.
+
 The repository is mounted at `/app`, so the plan lands in the working tree. Then run
 `scenarios.py all`: a `plans/<stage>-key.json` adds the `<stage>-key` and `<stage>-key-round-lost`
-scenarios, and a boss plan its own, which must print `OK` before the plan is committed.
+scenarios, a `plans/<stage>-bonus-rounds.json` the `<stage>-bonus-rounds` and
+`<stage>-bonus-round-lost` ones (for a stage listed in `BONUS_ROUND_RUNS`, which says what its run
+wins), and a boss plan its own, which must print `OK` before the plan is committed.
 
 ## Navigation DSL
 

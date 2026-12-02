@@ -78,8 +78,9 @@ player had control. Every level id agrees with c1's `LID_*` name. The gem bit fo
   `crash-bandicoot-1-advanced-achievements.md`.
 - **Stormy Ascent** (c1 `LID_STORMYASCENT` `22`) is on the disc but on no map path (community: cut from every
   retail release); the map graph above never reaches it.
-- **Bonus levels (c1).** `24` Tawna 1, `25` Brio, `26` bonus, `33` Tawna 2, `34` Cortex. Not entered by the
-  harness yet.
+- **Bonus levels (c1).** `24` Tawna 1, `25` Brio, `26` bonus, `33` Tawna 2, `34` Cortex. Measured on
+  hand-played rounds: `24` (Jungle Rollers), `33` (Rolling Stones), `25` (Rolling Stones), `34` (Sunset Vista,
+  Jaws of Darkness); `26` never seen.
 
 ## Coloured gems and their paths (community)
 
