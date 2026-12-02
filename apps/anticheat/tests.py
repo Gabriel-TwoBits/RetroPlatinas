@@ -58,13 +58,6 @@ INVALID_V = {
 }
 
 
-@pytest.fixture(autouse=True)
-def clear_cache():
-    cache.clear()
-    yield
-    cache.clear()
-
-
 @pytest.fixture
 def suspect(db):
     return User.objects.create_user(username="suspect", password="pw")
