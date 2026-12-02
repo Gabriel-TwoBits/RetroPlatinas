@@ -663,6 +663,8 @@ def bonus_round_lost(plan_path, round_level_ids):
         route = plans.load(plan_path).inputs
         if not replay_until(s, route, lambda e: navigation.level_id(e) in round_level_ids):
             raise RuntimeError(f"{plan_path.name} never entered a bonus round")
+        else:
+            pass  # In the round.
         s.note(f"in the bonus round on lid {navigation.level_id(s.emu):#x}; playing at random")
         leave_the_bonus_round(s)
 
