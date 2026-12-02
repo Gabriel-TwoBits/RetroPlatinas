@@ -5,14 +5,16 @@
 <title>Crash harness: play and record</title>
 <style>
   body { background: #111; color: #ddd; font: 14px sans-serif; margin: 16px; }
-  canvas { image-rendering: pixelated; width: 960px; border: 1px solid #444; }
+  /* A PS1 shows every framebuffer width (Crash draws 512x240) on a 4:3 screen. */
+  canvas { image-rendering: pixelated; width: 960px; aspect-ratio: 4 / 3; border: 1px solid #444; }
   code { color: #fc6; }
   button { margin: 8px 0; }
-  canvas:fullscreen { width: 100vw; height: 100vh; object-fit: contain; border: 0; background: #000; }
+  #display:fullscreen { display: flex; align-items: center; justify-content: center; background: #000; }
+  #display:fullscreen canvas { width: auto; height: 100%; border: 0; }
 </style>
 </head>
 <body>
-<canvas id="screen" width="320" height="240"></canvas>
+<div id="display"><canvas id="screen" width="320" height="240"></canvas></div>
 <p><button id="fullscreen" type="button" tabindex="-1">Fullscreen</button></p>
 <p id="status">connecting…</p>
 <p>
@@ -46,7 +48,7 @@ function keyName(event) {
 }
 function toggleFullscreen() {
   if (document.fullscreenElement) { document.exitFullscreen(); }
-  else { document.getElementById("screen").requestFullscreen(); }
+  else { document.getElementById("display").requestFullscreen(); }
 }
 const fullscreenButton = document.getElementById("fullscreen");
 // The mouse must not leave the focus here: Enter and Space would press the button mid-game.
