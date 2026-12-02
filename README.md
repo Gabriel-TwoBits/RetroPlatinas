@@ -76,6 +76,14 @@ http://localhost:8000/admin/ → log in with the superuser created above.
   development every email is printed to the `web` container's console
   (`podman-compose logs web`) instead of being sent. A deploy sets `DJANGO_EMAIL_BACKEND` and
   `DJANGO_DEFAULT_FROM_EMAIL` (plus the backend's own settings) to send them for real.
+- **Privacy and terms:** `/privacy/` and `/terms/` (linked in the footer, accepted at sign-up)
+  name `PRIVACY_CONTACT_EMAIL` as the address for data requests. Production refuses to start
+  without it; never commit a real address.
+- **Deleting an account:** *Delete my account* on the profile's edit page asks for the password,
+  then deletes the player's unlocks, leaderboard entries, comments, follows, notifications and
+  play records and wipes the account, which stays inactive as `deleted-user-<id>` so the
+  achievements, code notes and leaderboards it authored keep an author. Sign-up refuses that
+  prefix.
 
 ## Playing with DuckStation
 
