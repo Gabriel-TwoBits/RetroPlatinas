@@ -4,14 +4,14 @@
     set_request : apps.set_requests.requesting.request_context, None once the game has a set
 {% endcomment %}
 {% if set_request %}
-<div id="set-request" class="mt-4 flex flex-wrap items-center gap-3 border-l-2 border-gold-dim py-1 pl-3">
+<div id="set-request" class="mt-4 flex flex-wrap items-center gap-3">
   <span class="font-data text-xs text-txt-muted">
     {% if set_request.request_count == 0 %}{% trans "No set yet. Nobody has asked for one." %}{% else %}{% blocktrans count n=set_request.request_count with shown=set_request.request_count|intcomma %}No set yet. {{ shown }} player asked for one.{% plural %}No set yet. {{ shown }} players asked for one.{% endblocktrans %}{% endif %}
   </span>
   {% if set_request.action == "request" %}
     <form method="post" action="{% url 'set_request' set_request.game.pk %}" hx-post="{% url 'set_request' set_request.game.pk %}" hx-target="#set-request" hx-swap="outerHTML">
       {% csrf_token %}
-      <button type="submit" class="rounded-card bg-brand px-4 py-2 font-display text-sm font-bold text-brand-ink">{% trans "Request a set" %}</button>
+      <button type="submit" class="rounded-card border border-line2 px-4 py-2 font-display text-sm font-semibold text-txt-muted hover:border-brand hover:text-brand-hi">{% trans "Request a set" %}</button>
     </form>
   {% elif set_request.action == "withdraw" %}
     <form method="post" action="{% url 'set_request_withdraw' set_request.game.pk %}" hx-post="{% url 'set_request_withdraw' set_request.game.pk %}" hx-target="#set-request" hx-swap="outerHTML">

@@ -1,11 +1,11 @@
 {% comment %}
-  Outlined chip naming a ticket's state: open in danger, resolved in brand, closed muted.
+  Outlined chip naming a ticket's state: open in txt, resolved in brand, closed faint.
   Args: ticket
 {% endcomment %}
 {% if ticket.state == "open" %}
-  <span class="rounded-chip border border-danger px-1.5 font-data text-xs font-normal text-danger">{{ ticket.get_state_display }}</span>
+  <span class="rounded-chip border border-line2 px-1.5 font-data text-xs font-normal text-txt">{{ ticket.get_state_display }}</span>
 {% elif ticket.state == "resolved" %}
   <span class="rounded-chip border border-brand-dim px-1.5 font-data text-xs font-normal text-brand">{{ ticket.get_state_display }}</span>
 {% else %}
-  <span class="rounded-chip border border-line2 px-1.5 font-data text-xs font-normal text-txt-muted">{{ ticket.get_state_display }}</span>
+  <span class="rounded-chip border border-line px-1.5 font-data text-xs font-normal text-txt-faint">{{ ticket.get_state_display }}</span>
 {% endif %}
