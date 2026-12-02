@@ -12,6 +12,7 @@ urlpatterns = [
     path("", include("apps.achievements.urls")),
     path("", include("apps.comments.urls")),
     path("", include("apps.tickets.urls")),
+    path("", include("apps.set_requests.urls")),
     path("", include("apps.notifications.urls")),
     path("", include("apps.leaderboards.urls")),
     path("", include("apps.api.urls")),

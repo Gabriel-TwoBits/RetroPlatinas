@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 13:23-0300\n"
+"POT-Creation-Date: 2026-12-02 14:27-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -64,7 +64,7 @@ msgstr ""
 #: apps/accounts/models.py:41 apps/achievements/models.py:369
 #: apps/anticheat/models.py:24 apps/games/models.py:289
 #: apps/games/models.py:358 apps/leaderboards/models.py:93
-#: apps/notifications/models.py:39
+#: apps/notifications/models.py:39 apps/set_requests/models.py:38
 msgid "user"
 msgstr ""
 
@@ -76,7 +76,8 @@ msgstr ""
 #: apps/achievements/models.py:190 apps/achievements/models.py:262
 #: apps/anticheat/models.py:28 apps/comments/models.py:43
 #: apps/games/models.py:94 apps/leaderboards/models.py:54
-#: apps/notifications/models.py:46 apps/tickets/models.py:59
+#: apps/notifications/models.py:46 apps/set_requests/models.py:48
+#: apps/tickets/models.py:59
 msgid "created at"
 msgstr ""
 
@@ -88,7 +89,7 @@ msgstr ""
 msgid "friendships"
 msgstr ""
 
-#: apps/accounts/profile.py:45 apps/games/page.py:70
+#: apps/accounts/profile.py:45 apps/games/page.py:71
 msgid "Platinum"
 msgstr ""
 
@@ -253,7 +254,7 @@ msgstr ""
 msgid "%(title)s (%(type)s subset)"
 msgstr ""
 
-#: apps/achievements/forms.py:118 apps/games/page.py:56
+#: apps/achievements/forms.py:118 apps/games/page.py:57
 #: templates/docs/creating-achievements.html:13
 msgid "Core set"
 msgstr ""
@@ -338,6 +339,7 @@ msgstr ""
 #: apps/achievements/models.py:160 apps/achievements/models.py:396
 #: apps/comments/models.py:51 apps/games/models.py:122 apps/games/models.py:226
 #: apps/games/models.py:295 apps/leaderboards/models.py:37
+#: apps/set_requests/models.py:45
 msgid "game"
 msgstr ""
 
@@ -898,69 +900,69 @@ msgstr ""
 msgid "subset preferences"
 msgstr ""
 
-#: apps/games/page.py:27 templates/accounts/partials/sec-completion.html:7
+#: apps/games/page.py:28 templates/accounts/partials/sec-completion.html:7
 #: templates/games/detail.html:19 templates/home.html:8
 msgid "Achievements"
 msgstr ""
 
-#: apps/games/page.py:28 templates/docs/leaderboards-and-rich-presence.html:8
+#: apps/games/page.py:29 templates/docs/leaderboards-and-rich-presence.html:8
 msgid "Leaderboards"
 msgstr ""
 
-#: apps/games/page.py:29
+#: apps/games/page.py:30
 msgid "Recent players"
 msgstr ""
 
-#: apps/games/page.py:37
+#: apps/games/page.py:38
 msgid "All"
 msgstr ""
 
-#: apps/games/page.py:38
+#: apps/games/page.py:39
 msgid "Unlocked"
 msgstr ""
 
-#: apps/games/page.py:39
+#: apps/games/page.py:40
 msgid "Locked"
 msgstr ""
 
-#: apps/games/page.py:45
+#: apps/games/page.py:46
 msgid "No achievements yet"
 msgstr ""
 
-#: apps/games/page.py:46
+#: apps/games/page.py:47
 msgid "No achievements unlocked yet"
 msgstr ""
 
-#: apps/games/page.py:47
+#: apps/games/page.py:48
 msgid "Every achievement unlocked"
 msgstr ""
 
-#: apps/games/page.py:57
+#: apps/games/page.py:58
 msgid "The game's own 100%: everything the game asks of you to finish it."
 msgstr ""
 
-#: apps/games/page.py:59
+#: apps/games/page.py:60
 msgid ""
 "Bonus subset: challenges you can take on while playing the game normally."
 msgstr ""
 
-#: apps/games/page.py:60
+#: apps/games/page.py:61
 msgid "Challenge subset: a specific challenge run, such as a deathless run."
 msgstr ""
 
-#: apps/games/page.py:62
+#: apps/games/page.py:63
 msgid ""
 "Specialty subset: needs a different disc or version of the game, and plays "
 "alongside the core set."
 msgstr ""
 
-#: apps/games/page.py:66
+#: apps/games/page.py:67
 msgid ""
 "Exclusive subset: needs a different disc or version of the game, and plays "
 "on its own."
 msgstr ""
 
-#: apps/games/page.py:71
+#: apps/games/page.py:72
 msgctxt "subset seal"
 msgid "Completed"
 msgstr ""
@@ -1213,6 +1215,22 @@ msgstr ""
 msgid "notifications"
 msgstr ""
 
+#: apps/set_requests/models.py:54
+msgid "set request"
+msgstr ""
+
+#: apps/set_requests/models.py:55
+msgid "set requests"
+msgstr ""
+
+#: apps/set_requests/views.py:35
+msgid "This game already has a set."
+msgstr ""
+
+#: apps/set_requests/views.py:37
+msgid "You have no set requests left."
+msgstr ""
+
 #: apps/tickets/forms.py:15
 msgid "I was playing in hardcore mode"
 msgstr ""
@@ -1288,8 +1306,8 @@ msgstr ""
 #: templates/accounts/delete-account.html:9
 msgid ""
 "This cannot be undone. Your unlocks, points, leaderboard entries, comments, "
-"tickets, follows and notifications are deleted, and your email, password and "
-"bio are wiped."
+"tickets, set requests, follows and notifications are deleted, and your "
+"email, password and bio are wiped."
 msgstr ""
 
 #: templates/accounts/delete-account.html:10
@@ -1788,7 +1806,7 @@ msgstr ""
 #: templates/accounts/profile.html:31 templates/base.html:65
 #: templates/components/site-menu.html:8 templates/games/list.html:4
 #: templates/games/list.html:9 templates/home.html:7
-#: templates/legal/terms.html:37
+#: templates/legal/terms.html:37 templates/set_requests/most-requested.html:8
 msgid "Games"
 msgstr ""
 
@@ -1910,7 +1928,7 @@ msgstr ""
 #: templates/achievements/code-notes.html:4
 #: templates/achievements/code-notes.html:10
 #: templates/docs/statuses-and-contributing.html:63
-#: templates/games/detail.html:36
+#: templates/games/detail.html:37
 msgid "Code notes"
 msgstr ""
 
@@ -1998,7 +2016,7 @@ msgid "Players of the game"
 msgstr ""
 
 #: templates/achievements/edit.html:4 templates/achievements/edit.html:9
-#: templates/games/detail.html:34
+#: templates/games/detail.html:35
 msgid "New achievement"
 msgstr ""
 
@@ -2976,7 +2994,7 @@ msgstr ""
 msgid "Be the first to play →"
 msgstr ""
 
-#: templates/games/detail.html:38 templates/games/subset-new.html:4
+#: templates/games/detail.html:39 templates/games/subset-new.html:4
 #: templates/games/subset-new.html:9
 msgid "New subset"
 msgstr ""
@@ -2988,11 +3006,16 @@ msgid ""
 "size."
 msgstr ""
 
-#: templates/games/list.html:19
+#: templates/games/list.html:11 templates/set_requests/most-requested.html:4
+#: templates/set_requests/most-requested.html:9
+msgid "Most requested sets"
+msgstr ""
+
+#: templates/games/list.html:20
 msgid "Search by title"
 msgstr ""
 
-#: templates/games/list.html:34
+#: templates/games/list.html:35
 msgid "Apply filters"
 msgstr ""
 
@@ -3364,7 +3387,7 @@ msgstr ""
 #: templates/legal/privacy.html:16
 msgid ""
 "Contributions: the achievements, code notes, leaderboards, comments and "
-"tickets you write."
+"tickets you write, and the sets you request."
 msgstr ""
 
 #: templates/legal/privacy.html:17
@@ -3424,10 +3447,10 @@ msgstr ""
 #: templates/legal/privacy.html:42
 msgid ""
 "As long as your account exists. When you delete it, your unlocks, points, "
-"leaderboard entries, comments, tickets, follows and notifications are "
-"deleted and your email, password and bio are wiped. The achievements, code "
-"notes and leaderboards you made stay on the site, credited to a deleted user "
-"(see the Terms of use)."
+"leaderboard entries, comments, tickets, set requests, follows and "
+"notifications are deleted and your email, password and bio are wiped. The "
+"achievements, code notes and leaderboards you made stay on the site, "
+"credited to a deleted user (see the Terms of use)."
 msgstr ""
 
 #: templates/legal/privacy.html:46
@@ -3622,6 +3645,59 @@ msgid "%(unread)s unread notification"
 msgid_plural "%(unread)s unread notifications"
 msgstr[0] ""
 msgstr[1] ""
+
+#: templates/set_requests/most-requested.html:10
+msgid ""
+"The games players most want achievements for. Ask for a set on a game's "
+"page; each player holds a few requests, more as they earn points."
+msgstr ""
+
+#: templates/set_requests/most-requested.html:19
+#, python-format
+msgid "%(shown)s request"
+msgid_plural "%(shown)s requests"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/set_requests/most-requested.html:24
+msgid "No set requested yet"
+msgstr ""
+
+#: templates/set_requests/partials/request-control.html:9
+msgid "No set yet. Nobody has asked for one."
+msgstr ""
+
+#: templates/set_requests/partials/request-control.html:9
+#, python-format
+msgid "No set yet. %(shown)s player asked for one."
+msgid_plural "No set yet. %(shown)s players asked for one."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/set_requests/partials/request-control.html:14
+msgid "Request a set"
+msgstr ""
+
+#: templates/set_requests/partials/request-control.html:19
+msgid "Withdraw my request"
+msgstr ""
+
+#: templates/set_requests/partials/request-control.html:22
+msgid "You have no set requests left: withdraw one, or earn points for more."
+msgstr ""
+
+#: templates/set_requests/partials/request-control.html:24
+msgid "Log in to request a set"
+msgstr ""
+
+#: templates/set_requests/partials/request-control.html:27
+#, python-format
+msgid "%(remaining)s of %(allowance)s requests left"
+msgstr ""
+
+#: templates/set_requests/partials/request-control.html:29
+msgid "Most requested"
+msgstr ""
 
 #: templates/tickets/detail.html:4 templates/tickets/detail.html:10
 #, python-format

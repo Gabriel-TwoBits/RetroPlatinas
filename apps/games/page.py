@@ -19,6 +19,7 @@ from apps.games.models import (
     site_set_order,
 )
 from apps.images.catalog import avatar_path, badge_path, versioned_game_icon_path
+from apps.set_requests.requesting import request_context
 
 TAB_ACHIEVEMENTS = "achievements"
 TAB_LEADERBOARDS = "leaderboards"
@@ -326,4 +327,5 @@ def game_context(game, viewer):
         "official_points": sum(row["achievement"].points for row in official),
         "can_add_subsets": viewer.is_staff,
         "thread": thread(game, viewer),
+        "set_request": request_context(game, viewer),
     }

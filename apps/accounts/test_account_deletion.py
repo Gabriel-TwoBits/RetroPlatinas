@@ -11,6 +11,7 @@ from apps.games.models import Console, Game, PlayerGame
 from apps.leaderboards.models import Leaderboard, LeaderboardEntry
 from apps.notifications.emit import notify_unlock
 from apps.notifications.models import Notification
+from apps.set_requests.models import SetRequest
 from apps.tickets.models import Ticket
 
 User = get_user_model()
@@ -44,6 +45,7 @@ def world(db):
         achievement=bobs, reporter=alice, kind=Ticket.Kind.WRONG_TIME, emulator="e", description="d"
     )
     PlayerGame.objects.create(user=alice, game=game)
+    SetRequest.objects.create(user=alice, game=game)
     Friendship.objects.create(user=alice, friend=bob)
     Friendship.objects.create(user=bob, friend=alice)
     return alice, bob, alices, board
@@ -76,6 +78,7 @@ def test_deleting_removes_play_data_comments_tickets_and_follows(client, world):
     assert not LeaderboardEntry.objects.filter(user=alice).exists()
     assert not Comment.objects.filter(author=alice).exists()
     assert not Ticket.objects.filter(reporter=alice).exists()
+    assert not SetRequest.objects.filter(user=alice).exists()
     assert not PlayerGame.objects.filter(user=alice).exists()
     assert not Friendship.objects.exists()
 

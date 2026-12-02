@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     "apps.comments",
     "apps.notifications",
     "apps.tickets",
+    "apps.set_requests",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
