@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 12:05-0300\n"
+"POT-Creation-Date: 2026-12-02 12:25-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -1149,15 +1149,21 @@ msgid "No followers yet"
 msgstr ""
 
 #: templates/accounts/login.html:4 templates/accounts/login.html:8
-#: templates/accounts/login.html:12 templates/accounts/register.html:14
+#: templates/accounts/login.html:12
+#: templates/accounts/password-reset-complete.html:9
+#: templates/accounts/register.html:14
 msgid "Log in"
 msgstr ""
 
 #: templates/accounts/login.html:14
+msgid "Forgot your password?"
+msgstr ""
+
+#: templates/accounts/login.html:15
 msgid "No account yet?"
 msgstr ""
 
-#: templates/accounts/login.html:14 templates/accounts/register.html:4
+#: templates/accounts/login.html:15 templates/accounts/register.html:4
 #: templates/accounts/register.html:12 templates/components/site-menu.html:26
 msgid "Register"
 msgstr ""
@@ -1491,10 +1497,12 @@ msgid "since joining, hardcore points included"
 msgstr ""
 
 #: templates/accounts/password-change-done.html:4
+#: templates/accounts/password-reset-complete.html:4
 msgid "Password changed"
 msgstr ""
 
 #: templates/accounts/password-change-done.html:8
+#: templates/accounts/password-reset-complete.html:8
 msgid "Password changed successfully"
 msgstr ""
 
@@ -1505,8 +1513,68 @@ msgstr ""
 #: templates/accounts/password-change-form.html:4
 #: templates/accounts/password-change-form.html:8
 #: templates/accounts/password-change-form.html:12
+#: templates/accounts/password-reset-confirm.html:13
 #: templates/components/site-menu.html:19
 msgid "Change password"
+msgstr ""
+
+#: templates/accounts/password-reset-confirm.html:4
+#: templates/accounts/password-reset-confirm.html:8
+msgid "Choose a new password"
+msgstr ""
+
+#: templates/accounts/password-reset-confirm.html:16
+msgid "This link is invalid or was already used. Ask for a new one."
+msgstr ""
+
+#: templates/accounts/password-reset-confirm.html:17
+#: templates/accounts/password-reset-form.html:4
+#: templates/accounts/password-reset-form.html:8
+msgid "Reset password"
+msgstr ""
+
+#: templates/accounts/password-reset-done.html:4
+#: templates/accounts/password-reset-done.html:8
+msgid "Check your email"
+msgstr ""
+
+#: templates/accounts/password-reset-done.html:9
+msgid ""
+"If an account uses that email, a link to choose a new password is on its "
+"way. It can take a few minutes; check the spam folder too."
+msgstr ""
+
+#: templates/accounts/password-reset-done.html:10
+msgid "Back to log in"
+msgstr ""
+
+#: templates/accounts/password-reset-email.txt:1
+#, python-format
+msgid "Hello, %(username)s"
+msgstr ""
+
+#: templates/accounts/password-reset-email.txt:3
+msgid ""
+"Someone asked to reset the password of your RetroPlatinas account. If it was "
+"you, choose a new one here:"
+msgstr ""
+
+#: templates/accounts/password-reset-email.txt:7
+msgid "If it was not you, ignore this email: your password stays as it is."
+msgstr ""
+
+#: templates/accounts/password-reset-form.html:9
+msgid ""
+"Enter the email of your account and we will send you a link to choose a new "
+"password."
+msgstr ""
+
+#: templates/accounts/password-reset-form.html:13
+msgid "Send the link"
+msgstr ""
+
+#: templates/accounts/password-reset-subject.txt:1
+msgid "Reset your RetroPlatinas password"
 msgstr ""
 
 #: templates/accounts/profile-edit.html:12

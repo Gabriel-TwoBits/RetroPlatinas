@@ -1,12 +1,11 @@
 # RetroPlatinas Brazilian Portuguese translations.
 # Copyright (C) 2026 RetroPlatinas
 # This file is distributed under the same license as the RetroPlatinas package.
-#
 msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 12:05-0300\n"
+"POT-Creation-Date: 2026-12-02 12:25-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -22,7 +21,8 @@ msgstr "Já existe um usuário com esse email."
 
 #: apps/accounts/forms.py:29
 msgid "Too many failed sign-ins. Try again in a few minutes."
-msgstr "Muitas tentativas de entrar sem sucesso. Tente de novo em alguns minutos."
+msgstr ""
+"Muitas tentativas de entrar sem sucesso. Tente de novo em alguns minutos."
 
 #: apps/accounts/forms.py:58
 #, python-format
@@ -1188,15 +1188,21 @@ msgid "No followers yet"
 msgstr "Nenhum seguidor ainda"
 
 #: templates/accounts/login.html:4 templates/accounts/login.html:8
-#: templates/accounts/login.html:12 templates/accounts/register.html:14
+#: templates/accounts/login.html:12
+#: templates/accounts/password-reset-complete.html:9
+#: templates/accounts/register.html:14
 msgid "Log in"
 msgstr "Entrar"
 
 #: templates/accounts/login.html:14
+msgid "Forgot your password?"
+msgstr "Esqueceu a senha?"
+
+#: templates/accounts/login.html:15
 msgid "No account yet?"
 msgstr "Ainda não tem conta?"
 
-#: templates/accounts/login.html:14 templates/accounts/register.html:4
+#: templates/accounts/login.html:15 templates/accounts/register.html:4
 #: templates/accounts/register.html:12 templates/components/site-menu.html:26
 msgid "Register"
 msgstr "Cadastrar"
@@ -1532,10 +1538,12 @@ msgid "since joining, hardcore points included"
 msgstr "desde o cadastro, inclui os pontos hardcore"
 
 #: templates/accounts/password-change-done.html:4
+#: templates/accounts/password-reset-complete.html:4
 msgid "Password changed"
 msgstr "Senha alterada"
 
 #: templates/accounts/password-change-done.html:8
+#: templates/accounts/password-reset-complete.html:8
 msgid "Password changed successfully"
 msgstr "Senha alterada com sucesso"
 
@@ -1546,9 +1554,75 @@ msgstr "Voltar ao início"
 #: templates/accounts/password-change-form.html:4
 #: templates/accounts/password-change-form.html:8
 #: templates/accounts/password-change-form.html:12
+#: templates/accounts/password-reset-confirm.html:13
 #: templates/components/site-menu.html:19
 msgid "Change password"
 msgstr "Alterar senha"
+
+#: templates/accounts/password-reset-confirm.html:4
+#: templates/accounts/password-reset-confirm.html:8
+msgid "Choose a new password"
+msgstr "Escolha uma nova senha"
+
+#: templates/accounts/password-reset-confirm.html:16
+msgid "This link is invalid or was already used. Ask for a new one."
+msgstr "Este link é inválido ou já foi usado. Peça um novo."
+
+#: templates/accounts/password-reset-confirm.html:17
+#: templates/accounts/password-reset-form.html:4
+#: templates/accounts/password-reset-form.html:8
+msgid "Reset password"
+msgstr "Redefinir senha"
+
+#: templates/accounts/password-reset-done.html:4
+#: templates/accounts/password-reset-done.html:8
+msgid "Check your email"
+msgstr "Confira seu e-mail"
+
+#: templates/accounts/password-reset-done.html:9
+msgid ""
+"If an account uses that email, a link to choose a new password is on its "
+"way. It can take a few minutes; check the spam folder too."
+msgstr ""
+"Se alguma conta usa esse e-mail, um link para escolher uma nova senha está a "
+"caminho. Pode levar alguns minutos; confira também a caixa de spam."
+
+#: templates/accounts/password-reset-done.html:10
+msgid "Back to log in"
+msgstr "Voltar para o login"
+
+#: templates/accounts/password-reset-email.txt:1
+#, python-format
+msgid "Hello, %(username)s"
+msgstr "Olá, %(username)s"
+
+#: templates/accounts/password-reset-email.txt:3
+msgid ""
+"Someone asked to reset the password of your RetroPlatinas account. If it was "
+"you, choose a new one here:"
+msgstr ""
+"Alguém pediu para redefinir a senha da sua conta no RetroPlatinas. Se foi "
+"você, escolha uma nova aqui:"
+
+#: templates/accounts/password-reset-email.txt:7
+msgid "If it was not you, ignore this email: your password stays as it is."
+msgstr "Se não foi você, ignore este e-mail: sua senha continua a mesma."
+
+#: templates/accounts/password-reset-form.html:9
+msgid ""
+"Enter the email of your account and we will send you a link to choose a new "
+"password."
+msgstr ""
+"Informe o e-mail da sua conta e enviaremos um link para você escolher uma "
+"nova senha."
+
+#: templates/accounts/password-reset-form.html:13
+msgid "Send the link"
+msgstr "Enviar o link"
+
+#: templates/accounts/password-reset-subject.txt:1
+msgid "Reset your RetroPlatinas password"
+msgstr "Redefina sua senha do RetroPlatinas"
 
 #: templates/accounts/profile-edit.html:12
 msgid "Save profile"
@@ -3627,7 +3701,3 @@ msgstr[1] "%(unread)s notificações não lidas"
 #~ msgstr ""
 #~ "<a class=\"text-brand\" href=\"%(register_url)s\">Cadastrar</a> ou <a "
 #~ "class=\"text-brand\" href=\"%(login_url)s\">entrar</a> para começar."
-
-#, python-format
-#~ msgid "Hello, %(username)s"
-#~ msgstr "Olá, %(username)s"

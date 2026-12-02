@@ -110,6 +110,14 @@ LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/"
 
+# Mail (password reset) goes to the container's console until the deploy names a backend.
+EMAIL_BACKEND = os.environ.get(
+    "DJANGO_EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
+)
+DEFAULT_FROM_EMAIL = os.environ.get(
+    "DJANGO_DEFAULT_FROM_EMAIL", "RetroPlatinas <noreply@localhost>"
+)
+
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,

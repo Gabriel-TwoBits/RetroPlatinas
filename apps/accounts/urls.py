@@ -26,6 +26,34 @@ urlpatterns = [
         ),
         name="password_change_done",
     ),
+    path(
+        "password_reset/",
+        auth_views.PasswordResetView.as_view(
+            template_name="accounts/password-reset-form.html",
+            email_template_name="accounts/password-reset-email.txt",
+            subject_template_name="accounts/password-reset-subject.txt",
+        ),
+        name="password_reset",
+    ),
+    path(
+        "password_reset/done/",
+        auth_views.PasswordResetDoneView.as_view(template_name="accounts/password-reset-done.html"),
+        name="password_reset_done",
+    ),
+    path(
+        "reset/<uidb64>/<token>/",
+        auth_views.PasswordResetConfirmView.as_view(
+            template_name="accounts/password-reset-confirm.html"
+        ),
+        name="password_reset_confirm",
+    ),
+    path(
+        "reset/done/",
+        auth_views.PasswordResetCompleteView.as_view(
+            template_name="accounts/password-reset-complete.html"
+        ),
+        name="password_reset_complete",
+    ),
     path("ranking/", views.ranking, name="ranking"),
     path("users/<str:username>/", views.user_detail, name="user_detail"),
     path("users/<str:username>/edit/", views.edit_profile, name="edit_profile"),
