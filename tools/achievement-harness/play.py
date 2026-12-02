@@ -9,13 +9,17 @@ level leaves the start's level and RECORD_TAIL_FRAMES more have run, the plan is
 `done` when the level was won (game state 3, or the ending level loaded), else not. With
 `--until-bit ADDRESS:BIT` (a key: won in a bonus round, which is another level, with a save
 screen on the title level after it) the run goes on through other levels until that bit rises,
-`done`, or the run is lost (a game over, a quit, Stage Clear), not `done`. The Cortex bonus
-round's first frame becomes such a run's restart point: Backspace returns there, the inputs
-before it kept, and they are saved under CHECKPOINTS_DIR, for `--resume` to replay in a later
-session. A hard round is then retried without its stage's tokens, still as one real run.
+`done`, or the run is lost (a game over, a quit, Stage Clear), not `done`. With
+`--through-bonus` (a stage played through a Tawna or Brio bonus round) the run goes on through
+the round and back until the Stage Clear screen loads, `done`, or the run is lost (a game over, a
+quit), not `done`. The first frame of a key run's Cortex round, or of a bonus run's first bonus
+round, becomes the run's restart point:
+Backspace returns there, the inputs before it kept, and they are saved under CHECKPOINTS_DIR,
+for `--resume` to replay in a later session. A hard round is then retried without its stage's
+tokens, still as one real run.
 
-    python tools/achievement-harness/play.py STATE --out PLAN [--port PORT] [--until-bit A:B]
-        [--resume PLAN]
+    python tools/achievement-harness/play.py STATE --out PLAN [--port PORT]
+        [--until-bit A:B | --through-bonus] [--resume PLAN]
 
 Run in the container with the port published, e.g. `podman run -p 127.0.0.1:8765:8765 ...`.
 """
@@ -40,6 +44,7 @@ from probes import (
     LID_BONUS_CORTEX,
     LID_GAME_WON,
     LID_STAGE_CLEAR,
+    LID_TITLE,
 )
 from provision import CHECKPOINTS_DIR
 
@@ -97,6 +102,20 @@ class BitRecorder(Recorder):
         self.won = self.won or bit_set
         lost = game_state in LOST_GAME_STATES or level_id == LID_STAGE_CLEAR
         if self.left_at is None and (bit_set or lost):
+            self.left_at = len(self.masks)
+        else:
+            pass  # Still playing, or already in the tail.
+        return self.left_at is not None and len(self.masks) - self.left_at >= RECORD_TAIL_FRAMES
+
+
+class StageRecorder(Recorder):
+    """A stage played through its bonus rounds: won once the Stage Clear screen loads, or lost: a
+    game over or a quit. The save screen after a Tawna round, on the title level, goes on."""
+
+    def frame(self, mask, level_id, game_state, _bit_set=False):
+        self.masks.append(mask)
+        self.won = self.won or level_id == LID_STAGE_CLEAR
+        if self.left_at is None and (self.won or game_state in LOST_GAME_STATES):
             self.left_at = len(self.masks)
         else:
             pass  # Still playing, or already in the tail.
@@ -185,7 +204,7 @@ def masks_of(inputs):
     return [mask for frames, mask in inputs for _ in range(frames)]
 
 
-def play(emu, start, out, shared, until_bit=None, resumed=()):
+def play(emu, start, out, shared, until_bit=None, resumed=(), through_bonus=False):
     """Runs the emulator at 60 Hz on the page's buttons until a run ends; writes its plan.
 
     `resumed`: the masks already played on `emu`, a restart point saved by an earlier session.
@@ -195,8 +214,19 @@ def play(emu, start, out, shared, until_bit=None, resumed=()):
         return until_bit is not None and bool(emu.u8(until_bit[0]) >> until_bit[1] & 1)
 
     def new_recorder(masks):
-        kind = Recorder if until_bit is None else BitRecorder
-        return kind(start_level_id, masks)
+        if until_bit is not None:
+            return BitRecorder(start_level_id, masks)
+        elif through_bonus:
+            return StageRecorder(start_level_id, masks)
+        else:
+            return Recorder(start_level_id, masks)
+
+    def at_restart_point(level_id):
+        if until_bit is not None:
+            return level_id == LID_BONUS_CORTEX
+        else:
+            # The only levels a stage leads to besides the map, the save screen and Stage Clear.
+            return level_id not in (start_level_id, LID_TITLE, LID_STAGE_CLEAR)
 
     if bit_set():
         raise ValueError(f"{start} already has the bit {until_bit}: nothing to win")
@@ -205,7 +235,8 @@ def play(emu, start, out, shared, until_bit=None, resumed=()):
     with shared.lock:
         shared.sample_rate = emu.sample_rate
     restart_state, restart_masks = emu.snapshot(), list(resumed)
-    restart_moved = bool(resumed) or until_bit is None  # a plain run restarts from its start
+    # A plain run restarts from its start.
+    restart_moved = bool(resumed) or (until_bit is None and not through_bonus)
     recorder = new_recorder(restart_masks)
     next_frame = time.monotonic()
     while True:
@@ -219,7 +250,7 @@ def play(emu, start, out, shared, until_bit=None, resumed=()):
             pass  # The run goes on.
         emu.run(1, mask)
         over = recorder.frame(mask, emu.u8(LEVEL_ID), emu.u32(GAME_STATE), bit_set())
-        if not restart_moved and emu.u8(LEVEL_ID) == LID_BONUS_CORTEX:
+        if not restart_moved and at_restart_point(emu.u8(LEVEL_ID)):
             restart_moved = True
             restart_state, restart_masks = emu.snapshot(), list(recorder.masks)
             path = CHECKPOINTS_DIR / f"{Path(out).stem}{RESTART_PLAN_SUFFIX}"
@@ -251,10 +282,19 @@ def main():
     parser.add_argument("--out", required=True, help="plan to write")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
     parser.add_argument("--until-bit", type=parse_bit, help="ADDRESS:BIT that ends the run, won")
+    parser.add_argument(
+        "--through-bonus",
+        action="store_true",
+        help="play the stage through a bonus round until Stage Clear",
+    )
     parser.add_argument("--resume", help="a saved restart point: replayed, then the run goes on")
     args = parser.parse_args()
-    if args.resume and args.until_bit is None:
-        parser.error("--resume continues a key run: it needs --until-bit")
+    if args.until_bit is not None and args.through_bonus:
+        parser.error("--until-bit and --through-bonus end a run differently: give one")
+    elif args.resume and args.until_bit is None and not args.through_bonus:
+        parser.error(
+            "--resume continues a key or bonus run: it needs --until-bit or --through-bonus"
+        )
     else:
         pass  # Arguments that go together.
     emu = Emu().load()
@@ -275,7 +315,7 @@ def main():
     server = http.server.ThreadingHTTPServer((LISTEN_ADDRESS, args.port), handler(shared))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     print(f"open http://localhost:{args.port} and play; Backspace restarts", flush=True)
-    won = play(emu, args.state, args.out, shared, args.until_bit, resumed)
+    won = play(emu, args.state, args.out, shared, args.until_bit, resumed, args.through_bonus)
     server.shutdown()
     return 0 if won else 1
 

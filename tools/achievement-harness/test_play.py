@@ -15,6 +15,7 @@ from play import (
     BitRecorder,
     Recorder,
     Shared,
+    StageRecorder,
     handler,
     masks_of,
     parse_bit,
@@ -28,7 +29,9 @@ from probes import (
     GAME_STATE_PLAYING,
     LEVEL_ID,
     LID_GAME_WON,
+    LID_JUNGLE_ROLLERS,
     LID_NEO_CORTEX,
+    LID_STAGE_CLEAR,
     LID_SUNSET_VISTA,
     LID_TITLE,
 )
@@ -205,6 +208,71 @@ def test_a_resumed_key_run_keeps_the_saved_inputs_and_restarts_after_them(tmp_pa
 
     assert plans.load(out).frames == emu.KEY_FRAME + RECORD_TAIL_FRAMES
     assert not (tmp_path / f"key{play_module.RESTART_PLAN_SUFFIX}").exists()
+
+
+def test_a_bonus_run_goes_on_through_the_round_and_its_save_screen():
+    recorder = StageRecorder(LID_JUNGLE_ROLLERS)
+
+    assert play_out(recorder, 0, LID_BONUS_TAWNA, GAME_STATE_PLAYING) is None
+    assert play_out(recorder, 0, LID_TITLE, GAME_STATE_CUTSCENE) is None
+    assert play_out(recorder, 0, LID_JUNGLE_ROLLERS, GAME_STATE_PLAYING) is None
+
+
+def test_a_bonus_run_is_won_on_the_stage_clear_screen():
+    recorder = StageRecorder(LID_JUNGLE_ROLLERS)
+    recorder.frame(0, LID_BONUS_TAWNA, GAME_STATE_PLAYING)
+
+    frames = play_out(recorder, 0, LID_STAGE_CLEAR, GAME_STATE_PLAYING)
+
+    assert frames == RECORD_TAIL_FRAMES + 1
+    assert recorder.plan("jungle-rollers-start", EMU).done
+
+
+def test_a_game_over_ends_a_bonus_run_without_a_win():
+    recorder = StageRecorder(LID_JUNGLE_ROLLERS)
+
+    frames = play_out(recorder, 0, LID_TITLE, GAME_STATE_GAME_OVER)
+
+    assert frames == RECORD_TAIL_FRAMES + 1
+    assert not recorder.plan("jungle-rollers-start", EMU).done
+
+
+def test_a_bonus_run_restarts_from_a_tawna_round(tmp_path, monkeypatch):
+    monkeypatch.setattr(play_module, "CHECKPOINTS_DIR", tmp_path)
+    monkeypatch.setattr(play_module.time, "sleep", lambda _seconds: None)
+    monkeypatch.setattr(sys.modules[__name__], "LID_BONUS_ROUND", LID_BONUS_TAWNA)
+    shared = Shared()
+    emu = ScriptedEmu(shared)
+    emu.KEY_FRAME = RECORD_TAIL_FRAMES  # the run is cut by the test's bound, never by a key
+
+    with pytest.raises(StopIteration):
+        play(
+            BoundedEmu(emu, RECORD_TAIL_FRAMES),
+            "start",
+            tmp_path / "bonus.json",
+            shared,
+            through_bonus=True,
+        )
+
+    restart_point = plans.load(tmp_path / f"bonus{play_module.RESTART_PLAN_SUFFIX}")
+    assert restart_point.frames == emu.BONUS_FRAME
+
+
+class BoundedEmu:
+    """`emu`, stopping the endless loop of a run that never ends after `frames` frames."""
+
+    def __init__(self, emu, frames):
+        self._emu = emu
+        self._frames = frames
+
+    def __getattr__(self, name):
+        return getattr(self._emu, name)
+
+    def run(self, frames, mask):
+        if self._emu.frame >= self._frames:
+            raise StopIteration
+        else:
+            self._emu.run(frames, mask)
 
 
 def test_masks_of_expands_input_runs():
