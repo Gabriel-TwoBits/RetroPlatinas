@@ -26,6 +26,7 @@ def anonymize(user):
     user.unlocks.all().delete()
     LeaderboardEntry.objects.filter(user=user).delete()
     user.comments.all().delete()
+    user.tickets.all().delete()
     user.played_games.all().delete()
     user.set_preferences.all().delete()
     user.notifications.all().delete()

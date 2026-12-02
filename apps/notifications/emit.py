@@ -1,5 +1,6 @@
-"""Creates the notifications an achievement's author receives. Nobody is notified of what they
-did themselves, and an inactive account, which cannot log in to read them, is notified of nothing.
+"""Creates the notifications an achievement's author and a ticket's reporter receive. Nobody is
+notified of what they did themselves, and an inactive account, which cannot log in to read them,
+is notified of nothing.
 
 Imports nothing from the achievements app, which calls into it while recording revisions.
 """
@@ -111,3 +112,42 @@ def notify_status_changes(changes, editor):
             if change.author_is_active and (editor is None or editor.pk != change.author_id)
         ]
     )
+
+
+def notify_ticket(ticket):
+    """Tells the achievement's author that `ticket` was opened on it."""
+    achievement = ticket.achievement
+    if achievement.author_id == ticket.reporter_id:
+        return None
+    elif not achievement.author.is_active:
+        return None
+    else:
+        return Notification.objects.create(
+            user_id=achievement.author_id,
+            kind=Notification.KIND_TICKET,
+            params={
+                "actor": ticket.reporter.username,
+                **_achievement_params(achievement.title, _set_title(achievement.game)),
+            },
+            target_url=reverse("ticket_detail", args=[ticket.pk]),
+        )
+
+
+def notify_ticket_closed(ticket, resolver):
+    """Tells `ticket`'s reporter that `resolver` resolved it or closed it without a fix."""
+    achievement = ticket.achievement
+    if ticket.reporter_id == resolver.pk:
+        return None
+    elif not ticket.reporter.is_active:
+        return None
+    else:
+        return Notification.objects.create(
+            user_id=ticket.reporter_id,
+            kind=Notification.KIND_TICKET_CLOSED,
+            params={
+                "actor": resolver.username,
+                "state": ticket.state,
+                **_achievement_params(achievement.title, _set_title(achievement.game)),
+            },
+            target_url=reverse("ticket_detail", args=[ticket.pk]),
+        )

@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     "apps.anticheat",
     "apps.comments",
     "apps.notifications",
+    "apps.tickets",
 ]
 
 AUTH_USER_MODEL = "accounts.User"

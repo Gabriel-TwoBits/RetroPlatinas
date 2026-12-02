@@ -5,6 +5,7 @@ from django.utils.translation import gettext
 
 from apps.achievements.models import Achievement
 from apps.notifications.models import Notification
+from apps.tickets.models import Ticket
 
 # The bell's menu lists the latest notifications; the page lists them all.
 MENU_NOTIFICATIONS_SHOWN = 10
@@ -30,6 +31,22 @@ def _status_template(notification, in_subset):
         )
 
 
+def _ticket_closed_template(notification, in_subset):
+    params = notification.params
+    if params["state"] == Ticket.State.RESOLVED and in_subset:
+        return gettext("%(actor)s resolved your ticket on “%(achievement)s” in the %(set)s subset.")
+    elif params["state"] == Ticket.State.RESOLVED:
+        return gettext("%(actor)s resolved your ticket on “%(achievement)s”.")
+    elif params["state"] == Ticket.State.CLOSED and in_subset:
+        return gettext(
+            "%(actor)s closed your ticket on “%(achievement)s” in the %(set)s subset without a fix."
+        )
+    elif params["state"] == Ticket.State.CLOSED:
+        return gettext("%(actor)s closed your ticket on “%(achievement)s” without a fix.")
+    else:
+        raise ValueError(f"Notification {notification.pk} has unknown state {params['state']!r}")
+
+
 def _template(notification):
     """The message's translated template; an achievement of a subset carries the subset's
     title under `set`."""
@@ -48,6 +65,15 @@ def _template(notification):
         return gettext("%(actor)s unlocked your achievement “%(achievement)s”.")
     elif notification.kind == Notification.KIND_STATUS:
         return _status_template(notification, in_subset)
+    elif notification.kind == Notification.KIND_TICKET and in_subset:
+        return gettext(
+            "%(actor)s reported a problem with your achievement “%(achievement)s” in the "
+            "%(set)s subset."
+        )
+    elif notification.kind == Notification.KIND_TICKET:
+        return gettext("%(actor)s reported a problem with your achievement “%(achievement)s”.")
+    elif notification.kind == Notification.KIND_TICKET_CLOSED:
+        return _ticket_closed_template(notification, in_subset)
     else:
         raise ValueError(f"Notification {notification.pk} has unknown kind {notification.kind!r}")
 

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 13:05-0300\n"
+"POT-Creation-Date: 2026-12-02 13:23-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -65,7 +65,7 @@ msgstr "e-mail confirmado"
 #: apps/accounts/models.py:41 apps/achievements/models.py:369
 #: apps/anticheat/models.py:24 apps/games/models.py:289
 #: apps/games/models.py:358 apps/leaderboards/models.py:93
-#: apps/notifications/models.py:35
+#: apps/notifications/models.py:39
 msgid "user"
 msgstr "usuário"
 
@@ -77,7 +77,7 @@ msgstr "amigo"
 #: apps/achievements/models.py:190 apps/achievements/models.py:262
 #: apps/anticheat/models.py:28 apps/comments/models.py:43
 #: apps/games/models.py:94 apps/leaderboards/models.py:54
-#: apps/notifications/models.py:42
+#: apps/notifications/models.py:46 apps/tickets/models.py:59
 msgid "created at"
 msgstr "criado em"
 
@@ -366,6 +366,7 @@ msgstr "título"
 
 #: apps/achievements/models.py:168 apps/achievements/models.py:246
 #: apps/games/models.py:92 apps/leaderboards/models.py:40
+#: apps/tickets/models.py:51
 msgid "description"
 msgstr "descrição"
 
@@ -393,6 +394,7 @@ msgstr "atualizado em"
 
 #: apps/achievements/models.py:194 apps/achievements/models.py:232
 #: apps/achievements/models.py:374 apps/comments/models.py:59
+#: apps/tickets/models.py:40
 msgid "achievement"
 msgstr "conquista"
 
@@ -417,11 +419,12 @@ msgid "achievement revisions"
 msgstr "revisões de conquista"
 
 #: apps/achievements/models.py:376 apps/achievements/models.py:387
+#: apps/tickets/models.py:49
 #: templates/accounts/partials/identity-header.html:64
 #: templates/accounts/partials/sec-recent-unlocks.html:15
 #: templates/feed/partials/feed-list.html:14
 #: templates/games/partials/achievement-row.html:18 templates/home.html:75
-#: templates/home.html:149
+#: templates/home.html:149 templates/tickets/detail.html:16
 msgid "hardcore"
 msgstr "hardcore"
 
@@ -441,7 +444,7 @@ msgstr "desbloqueios de usuário"
 #: templates/accounts/partials/identity-header.html:64
 #: templates/accounts/partials/sec-recent-unlocks.html:15
 #: templates/games/partials/achievement-row.html:18 templates/home.html:76
-#: templates/home.html:149
+#: templates/home.html:149 templates/tickets/detail.html:16
 msgid "softcore"
 msgstr "softcore"
 
@@ -488,31 +491,31 @@ msgstr "A condição é longa demais: no máximo %(limit)s bytes."
 msgid "rcheevos cannot parse this condition: %(reason)s."
 msgstr "O rcheevos não consegue interpretar esta condição: %(reason)s."
 
-#: apps/achievements/views.py:57
+#: apps/achievements/views.py:58
 msgid "Achievement saved."
 msgstr "Conquista salva."
 
-#: apps/achievements/views.py:145
+#: apps/achievements/views.py:148
 msgid "Achievement reverted."
 msgstr "Conquista revertida."
 
-#: apps/achievements/views.py:204
+#: apps/achievements/views.py:207
 msgid "Invalid code note search"
 msgstr "Busca de anotações de código inválida"
 
-#: apps/achievements/views.py:240
+#: apps/achievements/views.py:243
 msgid "This game already has a note at this address: edit it."
 msgstr "Este jogo já tem uma anotação neste endereço: edite-a."
 
-#: apps/achievements/views.py:244
+#: apps/achievements/views.py:247
 msgid "Code note added."
 msgstr "Anotação de código adicionada."
 
-#: apps/achievements/views.py:262
+#: apps/achievements/views.py:265
 msgid "Code note saved."
 msgstr "Anotação de código salva."
 
-#: apps/achievements/views.py:274
+#: apps/achievements/views.py:277
 msgid "Code note deleted."
 msgstr "Anotação de código excluída."
 
@@ -563,7 +566,7 @@ msgstr "Legítimo"
 msgid "Cheater"
 msgstr "Trapaceiro"
 
-#: apps/anticheat/models.py:26 apps/notifications/models.py:37
+#: apps/anticheat/models.py:26 apps/notifications/models.py:41
 msgid "kind"
 msgstr "tipo"
 
@@ -1127,30 +1130,56 @@ msgstr "entrada de placar"
 msgid "leaderboard entries"
 msgstr "entradas de placar"
 
-#: apps/notifications/display.py:18
+#: apps/notifications/display.py:19
 #, python-format
 msgid ""
 "Your achievement “%(achievement)s” in the %(set)s subset is now official."
 msgstr "Sua conquista “%(achievement)s” do subset %(set)s agora é oficial."
 
-#: apps/notifications/display.py:20
+#: apps/notifications/display.py:21
 #, python-format
 msgid "Your achievement “%(achievement)s” is now official."
 msgstr "Sua conquista “%(achievement)s” agora é oficial."
 
-#: apps/notifications/display.py:23
+#: apps/notifications/display.py:24
 #, python-format
 msgid ""
 "Your achievement “%(achievement)s” in the %(set)s subset is now unofficial."
 msgstr ""
 "Sua conquista “%(achievement)s” do subset %(set)s deixou de ser oficial."
 
-#: apps/notifications/display.py:26
+#: apps/notifications/display.py:27
 #, python-format
 msgid "Your achievement “%(achievement)s” is now unofficial."
 msgstr "Sua conquista “%(achievement)s” deixou de ser oficial."
 
+#: apps/notifications/display.py:37
+#, python-format
+msgid ""
+"%(actor)s resolved your ticket on “%(achievement)s” in the %(set)s subset."
+msgstr ""
+"%(actor)s resolveu seu ticket sobre “%(achievement)s” no subset %(set)s."
+
 #: apps/notifications/display.py:39
+#, python-format
+msgid "%(actor)s resolved your ticket on “%(achievement)s”."
+msgstr "%(actor)s resolveu seu ticket sobre “%(achievement)s”."
+
+#: apps/notifications/display.py:42
+#, python-format
+msgid ""
+"%(actor)s closed your ticket on “%(achievement)s” in the %(set)s subset "
+"without a fix."
+msgstr ""
+"%(actor)s fechou sem correção seu ticket sobre “%(achievement)s” no subset "
+"%(set)s."
+
+#: apps/notifications/display.py:45
+#, python-format
+msgid "%(actor)s closed your ticket on “%(achievement)s” without a fix."
+msgstr "%(actor)s fechou sem correção seu ticket sobre “%(achievement)s”."
+
+#: apps/notifications/display.py:56
 #, python-format
 msgid ""
 "%(actor)s commented on your achievement “%(achievement)s” in the %(set)s "
@@ -1158,54 +1187,144 @@ msgid ""
 msgstr ""
 "%(actor)s comentou na sua conquista “%(achievement)s” do subset %(set)s."
 
-#: apps/notifications/display.py:42
+#: apps/notifications/display.py:59
 #, python-format
 msgid "%(actor)s commented on your achievement “%(achievement)s”."
 msgstr "%(actor)s comentou na sua conquista “%(achievement)s”."
 
-#: apps/notifications/display.py:45
+#: apps/notifications/display.py:62
 #, python-format
 msgid ""
 "%(actor)s unlocked your achievement “%(achievement)s” in the %(set)s subset."
 msgstr ""
 "%(actor)s desbloqueou a sua conquista “%(achievement)s” do subset %(set)s."
 
-#: apps/notifications/display.py:48
+#: apps/notifications/display.py:65
 #, python-format
 msgid "%(actor)s unlocked your achievement “%(achievement)s”."
 msgstr "%(actor)s desbloqueou a sua conquista “%(achievement)s”."
 
-#: apps/notifications/models.py:26
+#: apps/notifications/display.py:70
+#, python-format
+msgid ""
+"%(actor)s reported a problem with your achievement “%(achievement)s” in the "
+"%(set)s subset."
+msgstr ""
+"%(actor)s reportou um problema na sua conquista “%(achievement)s” no subset "
+"%(set)s."
+
+#: apps/notifications/display.py:74
+#, python-format
+msgid "%(actor)s reported a problem with your achievement “%(achievement)s”."
+msgstr "%(actor)s reportou um problema na sua conquista “%(achievement)s”."
+
+#: apps/notifications/models.py:28
 msgid "Comment on your achievement"
 msgstr "Comentário na sua conquista"
 
-#: apps/notifications/models.py:27
+#: apps/notifications/models.py:29
 msgid "Unlock of your achievement"
 msgstr "Desbloqueio da sua conquista"
 
-#: apps/notifications/models.py:28
+#: apps/notifications/models.py:30
 msgid "Status change of your achievement"
 msgstr "Mudança de status da sua conquista"
 
-#: apps/notifications/models.py:38
+#: apps/notifications/models.py:31
+msgid "Ticket on your achievement"
+msgstr "Ticket na sua conquista"
+
+#: apps/notifications/models.py:32
+msgid "Your ticket closed"
+msgstr "Seu ticket foi fechado"
+
+#: apps/notifications/models.py:42
 msgid "message parameters"
 msgstr "parâmetros da mensagem"
 
-#: apps/notifications/models.py:39
+#: apps/notifications/models.py:43
 msgid "target URL"
 msgstr "URL de destino"
 
-#: apps/notifications/models.py:40
+#: apps/notifications/models.py:44
 msgid "read"
 msgstr "lida"
 
-#: apps/notifications/models.py:48
+#: apps/notifications/models.py:52
 msgid "notification"
 msgstr "notificação"
 
-#: apps/notifications/models.py:49
+#: apps/notifications/models.py:53
 msgid "notifications"
 msgstr "notificações"
+
+#: apps/tickets/forms.py:15
+msgid "I was playing in hardcore mode"
+msgstr "Eu estava jogando no modo hardcore"
+
+#: apps/tickets/forms.py:17
+msgid "The emulator and its version, e.g. DuckStation 0.1-9226."
+msgstr "O emulador e a versão dele, por exemplo DuckStation 0.1-9226."
+
+#: apps/tickets/forms.py:19
+msgid ""
+"What you did, what you expected and what happened. Mention where in the "
+"game, so the author can reproduce it."
+msgstr ""
+"O que você fez, o que esperava e o que aconteceu. Diga em que ponto do jogo, "
+"para o autor conseguir reproduzir."
+
+#: apps/tickets/models.py:28
+msgid "Did not trigger"
+msgstr "Não disparou"
+
+#: apps/tickets/models.py:29
+msgid "Triggered at the wrong time"
+msgstr "Disparou na hora errada"
+
+#: apps/tickets/models.py:32
+msgid "Open"
+msgstr "Aberto"
+
+#: apps/tickets/models.py:33
+msgid "Resolved"
+msgstr "Resolvido"
+
+#: apps/tickets/models.py:34
+msgid "Closed without a fix"
+msgstr "Fechado sem correção"
+
+#: apps/tickets/models.py:46
+msgid "reporter"
+msgstr "quem reportou"
+
+#: apps/tickets/models.py:48
+msgid "problem"
+msgstr "problema"
+
+#: apps/tickets/models.py:50
+msgid "emulator"
+msgstr "emulador"
+
+#: apps/tickets/models.py:56
+msgid "state"
+msgstr "estado"
+
+#: apps/tickets/models.py:67
+msgid "resolved by"
+msgstr "resolvido por"
+
+#: apps/tickets/models.py:69
+msgid "resolved at"
+msgstr "resolvido em"
+
+#: apps/tickets/models.py:74
+msgid "ticket"
+msgstr "ticket"
+
+#: apps/tickets/models.py:75
+msgid "tickets"
+msgstr "tickets"
 
 #: templates/accounts/delete-account.html:4
 #: templates/accounts/delete-account.html:8
@@ -1216,12 +1335,12 @@ msgstr "Excluir minha conta"
 #: templates/accounts/delete-account.html:9
 msgid ""
 "This cannot be undone. Your unlocks, points, leaderboard entries, comments, "
-"follows and notifications are deleted, and your email, password and bio are "
-"wiped."
+"tickets, follows and notifications are deleted, and your email, password and "
+"bio are wiped."
 msgstr ""
 "Não dá para desfazer. Seus desbloqueios, pontos, entradas em leaderboards, "
-"comentários, pessoas seguidas e notificações são apagados, e seu e-mail, "
-"senha e bio são removidos."
+"comentários, tickets, pessoas seguidas e notificações são apagados, e seu "
+"e-mail, senha e bio são removidos."
 
 #: templates/accounts/delete-account.html:10
 msgid ""
@@ -2044,6 +2163,7 @@ msgid "Feed"
 msgstr "Feed"
 
 #: templates/base.html:68 templates/components/site-menu.html:12
+#: templates/tickets/not-played.html:11
 msgid "How to start"
 msgstr "Como começar"
 
@@ -2587,8 +2707,12 @@ msgstr ""
 
 #: templates/docs/faq.html:51
 msgid ""
-"It has a bug. Tell its author in the comments on the achievement's page."
-msgstr "Ela tem um bug. Avise o autor nos comentários da página da conquista."
+"It has a bug. Open a ticket with Report a problem on the achievement's page: "
+"its author is notified and you hear back when it is resolved."
+msgstr ""
+"Ela tem um bug. Abra um ticket em Reportar um problema, na página da "
+"conquista: o autor é avisado e você recebe uma notificação quando ele for "
+"resolvido."
 
 #: templates/docs/faq.html:56
 msgid "Hardcore or softcore?"
@@ -3066,11 +3190,12 @@ msgstr "Criando conquistas →"
 
 #: templates/docs/statuses-and-contributing.html:53
 msgid ""
-"Once it fires at the right moment, make it official. Players can leave "
-"feedback in the comments on its page."
+"Once it fires at the right moment, make it official. Players report a broken "
+"achievement with a ticket on its page, which you resolve or close there."
 msgstr ""
-"Quando ela disparar no momento certo, torne-a oficial. Os jogadores podem "
-"deixar opiniões nos comentários da página dela."
+"Quando ela disparar no momento certo, torne-a oficial. Os jogadores reportam "
+"uma conquista quebrada com um ticket na página dela, que você resolve ou "
+"fecha ali mesmo."
 
 #: templates/docs/statuses-and-contributing.html:56
 msgid "Share what you found"
@@ -3586,11 +3711,11 @@ msgstr ""
 
 #: templates/legal/privacy.html:16
 msgid ""
-"Contributions: the achievements, code notes, leaderboards and comments you "
-"write."
+"Contributions: the achievements, code notes, leaderboards, comments and "
+"tickets you write."
 msgstr ""
-"Contribuições: as conquistas, anotações de código, leaderboards e "
-"comentários que você escreve."
+"Contribuições: as conquistas, anotações de código, leaderboards, comentários "
+"e tickets que você escreve."
 
 #: templates/legal/privacy.html:17
 msgid ""
@@ -3664,16 +3789,16 @@ msgstr "Por quanto tempo guardamos"
 #: templates/legal/privacy.html:42
 msgid ""
 "As long as your account exists. When you delete it, your unlocks, points, "
-"leaderboard entries, comments, follows and notifications are deleted and "
-"your email, password and bio are wiped. The achievements, code notes and "
-"leaderboards you made stay on the site, credited to a deleted user (see the "
-"Terms of use)."
+"leaderboard entries, comments, tickets, follows and notifications are "
+"deleted and your email, password and bio are wiped. The achievements, code "
+"notes and leaderboards you made stay on the site, credited to a deleted user "
+"(see the Terms of use)."
 msgstr ""
 "Enquanto sua conta existir. Quando você a exclui, seus desbloqueios, pontos, "
-"entradas em leaderboards, comentários, pessoas seguidas e notificações são "
-"apagados, e seu e-mail, senha e bio são removidos. As conquistas, anotações "
-"de código e leaderboards que você criou continuam no site, creditadas a um "
-"usuário excluído (veja os Termos de uso)."
+"entradas em leaderboards, comentários, tickets, pessoas seguidas e "
+"notificações são apagados, e seu e-mail, senha e bio são removidos. As "
+"conquistas, anotações de código e leaderboards que você criou continuam no "
+"site, creditadas a um usuário excluído (veja os Termos de uso)."
 
 #: templates/legal/privacy.html:46
 msgid "Your rights"
@@ -3914,6 +4039,96 @@ msgid "%(unread)s unread notification"
 msgid_plural "%(unread)s unread notifications"
 msgstr[0] "%(unread)s notificação não lida"
 msgstr[1] "%(unread)s notificações não lidas"
+
+#: templates/tickets/detail.html:4 templates/tickets/detail.html:10
+#, python-format
+msgid "Ticket #%(number)s"
+msgstr "Ticket #%(number)s"
+
+#: templates/tickets/detail.html:15
+msgid "Problem"
+msgstr "Problema"
+
+#: templates/tickets/detail.html:16
+msgid "Mode"
+msgstr "Modo"
+
+#: templates/tickets/detail.html:17
+msgid "Emulator"
+msgstr "Emulador"
+
+#: templates/tickets/detail.html:18
+msgid "Reported by"
+msgstr "Reportado por"
+
+#: templates/tickets/detail.html:28
+#, python-format
+msgid "Resolved by %(name)s"
+msgstr "Resolvido por %(name)s"
+
+#: templates/tickets/detail.html:30
+#, python-format
+msgid "Closed without a fix by %(name)s"
+msgstr "Fechado sem correção por %(name)s"
+
+#: templates/tickets/detail.html:40
+msgid "Mark as resolved"
+msgstr "Marcar como resolvido"
+
+#: templates/tickets/detail.html:41
+msgid "Close without a fix"
+msgstr "Fechar sem correção"
+
+#: templates/tickets/detail.html:43
+msgid "Reopen"
+msgstr "Reabrir"
+
+#: templates/tickets/new.html:4 templates/tickets/new.html:9
+#: templates/tickets/not-played.html:4 templates/tickets/not-played.html:9
+#: templates/tickets/section.html:27
+msgid "Report a problem"
+msgstr "Reportar um problema"
+
+#: templates/tickets/new.html:10
+msgid ""
+"A ticket tells the achievement's author it is broken. Everyone can read it, "
+"and you are notified when it is resolved."
+msgstr ""
+"Um ticket avisa o autor da conquista de que ela está com problema. Qualquer "
+"pessoa pode lê-lo, e você recebe uma notificação quando ele for resolvido."
+
+#: templates/tickets/new.html:14
+msgid "Open ticket"
+msgstr "Abrir ticket"
+
+#: templates/tickets/not-played.html:10
+msgid ""
+"Only players who have played this game report its achievements. Load the "
+"game in your emulator while logged in, then come back."
+msgstr ""
+"Só quem já jogou este jogo pode reportar as conquistas dele. Abra o jogo no "
+"seu emulador com a sua conta logada e depois volte aqui."
+
+#: templates/tickets/section.html:7
+msgid "Tickets"
+msgstr "Tickets"
+
+#: templates/tickets/section.html:24
+msgid "No problems reported"
+msgstr "Nenhum problema reportado"
+
+#: templates/tickets/section.html:29
+msgid "Play this game to report a problem with its achievements."
+msgstr "Jogue este jogo para poder reportar problemas nas conquistas dele."
+
+#: templates/tickets/section.html:31
+msgid "Log in to report a problem"
+msgstr "Entre para reportar um problema"
+
+#~ msgid ""
+#~ "It has a bug. Tell its author in the comments on the achievement's page."
+#~ msgstr ""
+#~ "Ela tem um bug. Avise o autor nos comentários da página da conquista."
 
 #~ msgid ""
 #~ "Guides for playing on RetroPlatinas and for writing its achievements."

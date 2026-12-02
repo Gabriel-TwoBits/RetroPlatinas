@@ -11,6 +11,7 @@ from apps.games.models import Console, Game, PlayerGame
 from apps.leaderboards.models import Leaderboard, LeaderboardEntry
 from apps.notifications.emit import notify_unlock
 from apps.notifications.models import Notification
+from apps.tickets.models import Ticket
 
 User = get_user_model()
 PASSWORD = "pw-secret-123"
@@ -20,7 +21,8 @@ LEADERBOARD_SCORE = 1234
 
 @pytest.fixture
 def world(db):
-    """alice played, commented, followed and unlocked bob's achievement; bob follows alice."""
+    """alice played, commented, followed, and unlocked and reported bob's achievement; bob
+    follows alice."""
     alice = User.objects.create_user(
         username="alice", email="alice@example.com", password=PASSWORD, bio="hi"
     )
@@ -38,6 +40,9 @@ def world(db):
     board = Leaderboard.objects.create(game=game, title="Fast", mem_addr="0xH1=1", author=alice)
     LeaderboardEntry.objects.create(leaderboard=board, user=alice, score=LEADERBOARD_SCORE)
     Comment.objects.create(author=alice, game=game, content="Nice")
+    Ticket.objects.create(
+        achievement=bobs, reporter=alice, kind=Ticket.Kind.WRONG_TIME, emulator="e", description="d"
+    )
     PlayerGame.objects.create(user=alice, game=game)
     Friendship.objects.create(user=alice, friend=bob)
     Friendship.objects.create(user=bob, friend=alice)
@@ -62,7 +67,7 @@ def test_deleting_wipes_the_account_and_logs_out(client, world):
     assert not alice.has_usable_password()
 
 
-def test_deleting_removes_play_data_comments_and_follows(client, world):
+def test_deleting_removes_play_data_comments_tickets_and_follows(client, world):
     alice = world[0]
 
     delete(client)
@@ -70,6 +75,7 @@ def test_deleting_removes_play_data_comments_and_follows(client, world):
     assert not UserUnlock.objects.filter(user=alice).exists()
     assert not LeaderboardEntry.objects.filter(user=alice).exists()
     assert not Comment.objects.filter(author=alice).exists()
+    assert not Ticket.objects.filter(reporter=alice).exists()
     assert not PlayerGame.objects.filter(user=alice).exists()
     assert not Friendship.objects.exists()
 

@@ -1,0 +1,33 @@
+{% load i18n %}
+{% comment %}
+  An achievement's tickets, open first, and the way to report a new one. Args:
+    achievement, game, tickets, can_report
+{% endcomment %}
+<section id="tickets" class="mt-8">
+  {% include "components/section-heading.html" with title=_("Tickets") %}
+  {% if tickets %}
+  <ul>
+    {% for ticket in tickets %}
+      <li class="border-t border-line py-3 first:border-t-0">
+        <div class="flex flex-wrap items-baseline gap-x-2">
+          <a href="{{ ticket.get_absolute_url }}" class="font-display text-sm font-semibold text-txt hover:text-brand-hi">#{{ ticket.pk }} · {{ ticket.get_kind_display }}</a>
+          {% include "tickets/state-chip.html" %}
+        </div>
+        <div class="mt-1 font-data text-xs text-txt-faint">
+          <a href="{% url 'user_detail' ticket.reporter.username %}" class="text-brand">{{ ticket.reporter.username }}</a>
+          · <time datetime="{{ ticket.created_at|date:'c' }}">{{ ticket.created_at|date:"SHORT_DATETIME_FORMAT" }}</time>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+    {% include "components/empty-state.html" with title=_("No problems reported") %}
+  {% endif %}
+  {% if can_report %}
+    <a href="{% url 'ticket_new' game.pk achievement.pk %}" class="mt-4 inline-block rounded-card border border-line2 px-4 py-2 font-display text-sm font-semibold text-txt-muted no-underline hover:border-brand hover:text-brand-hi hover:no-underline">{% trans "Report a problem" %}</a>
+  {% elif user.is_authenticated %}
+    <p class="mt-4 font-data text-xs text-txt-faint">{% trans "Play this game to report a problem with its achievements." %}</p>
+  {% else %}
+    <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}%23tickets" class="mt-4 inline-block font-data text-xs text-brand">{% trans "Log in to report a problem" %}</a>
+  {% endif %}
+</section>

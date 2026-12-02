@@ -13,7 +13,7 @@ class NotificationQuerySet(models.QuerySet):
 
 
 class Notification(models.Model):
-    """Something that happened to one of `user`'s achievements.
+    """Something that happened to one of `user`'s achievements or tickets.
 
     Stores the kind and its parameters, never the sentence: the message is rendered in the
     reader's language when shown (`apps.notifications.display`).
@@ -22,10 +22,14 @@ class Notification(models.Model):
     KIND_COMMENT = "comment"
     KIND_UNLOCK = "unlock"
     KIND_STATUS = "status"
+    KIND_TICKET = "ticket"
+    KIND_TICKET_CLOSED = "ticket_closed"
     KIND_CHOICES = [
         (KIND_COMMENT, _("Comment on your achievement")),
         (KIND_UNLOCK, _("Unlock of your achievement")),
         (KIND_STATUS, _("Status change of your achievement")),
+        (KIND_TICKET, _("Ticket on your achievement")),
+        (KIND_TICKET_CLOSED, _("Your ticket closed")),
     ]
 
     user = models.ForeignKey(
