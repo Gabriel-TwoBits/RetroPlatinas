@@ -32,6 +32,10 @@
 #define AV_ENABLE_VIDEO 1
 #define AV_ENABLE_AUDIO 2
 
+/* Interleaved stereo frames queued for play.py: about 1.5 s at the PS1's 44.1 kHz. */
+#define MAX_AUDIO_FRAMES 65536
+#define AUDIO_CHANNELS 2
+
 /* Pixel unpacking: 5- and 6-bit channels are widened to 8 bits by shifting left. */
 #define XRGB8888_RED_SHIFT 16
 #define XRGB8888_GREEN_SHIFT 8
@@ -289,13 +293,28 @@ static void video_cb(const void *data, unsigned width, unsigned height, size_t p
     fb_height = height;
 }
 
+static int16_t audio_queue[MAX_AUDIO_FRAMES * AUDIO_CHANNELS];
+static size_t audio_frames = 0;
+static bool audio_capture = false;
+
+static void queue_audio(const int16_t *data, size_t frames) {
+    if (!audio_capture) {
+        return;
+    }
+    /* A full queue drops the newest frames: nobody is draining it. */
+    size_t room = MAX_AUDIO_FRAMES - audio_frames;
+    size_t n = frames < room ? frames : room;
+    memcpy(audio_queue + audio_frames * AUDIO_CHANNELS, data, n * AUDIO_CHANNELS * sizeof(int16_t));
+    audio_frames += n;
+}
+
 static void audio_sample_cb(int16_t left, int16_t right) {
-    (void)left;
-    (void)right;
+    int16_t frame[AUDIO_CHANNELS] = {left, right};
+    queue_audio(frame, 1);
 }
 
 static size_t audio_batch_cb(const int16_t *data, size_t frames) {
-    (void)data;
+    queue_audio(data, frames);
     return frames;
 }
 
@@ -406,6 +425,28 @@ double h_fps(void) {
     struct retro_system_av_info av = {0};
     core.get_system_av_info(&av);
     return av.timing.fps;
+}
+
+double h_sample_rate(void) {
+    struct retro_system_av_info av = {0};
+    core.get_system_av_info(&av);
+    return av.timing.sample_rate;
+}
+
+/* Starts queueing the core's audio for h_audio_take, from an empty queue. */
+void h_capture_audio(void) {
+    audio_capture = true;
+    audio_frames = 0;
+}
+
+/* Moves up to max_frames queued stereo frames into out, oldest first; returns how many. */
+int h_audio_take(int16_t *out, int max_frames) {
+    size_t n = audio_frames < (size_t)max_frames ? audio_frames : (size_t)max_frames;
+    size_t frame_bytes = AUDIO_CHANNELS * sizeof(int16_t);
+    memcpy(out, audio_queue, n * frame_bytes);
+    memmove(audio_queue, audio_queue + n * AUDIO_CHANNELS, (audio_frames - n) * frame_bytes);
+    audio_frames -= n;
+    return (int)n;
 }
 
 uint8_t *h_ram(void) { return core.get_memory_data(RETRO_MEMORY_SYSTEM_RAM); }

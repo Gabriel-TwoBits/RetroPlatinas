@@ -23,6 +23,7 @@
   <code>Shift</code> = select, <code>Backspace</code> = restart the recording,
   <code>F</code> = fullscreen.
   A gamepad works too (standard mapping; L2 restarts).
+  The browser starts the sound on the first key press or click.
 </p>
 <script>
 // libretro joypad bits, as harness.Btn.
@@ -39,6 +40,13 @@ const PAD_RESTART = 6;
 const STICK_DEADZONE = 0.5;
 const STICK_X_AXIS = 0;
 const STICK_Y_AXIS = 1;
+const AUDIO_CHANNELS = 2;
+const INT16_SCALE = 32768;
+// Audio scheduled this far ahead of the clock, so a late fetch does not gap the sound.
+const AUDIO_LEAD_SECONDS = 0.05;
+// TRADEOFF: the emulator paces 60 Hz on the wall clock against a 59.94 Hz PS1, so the queue
+// drifts ahead; past this lag it jumps back to the clock with one click. A resampler avoids it.
+const AUDIO_MAX_LAG_SECONDS = 0.25;
 const held = new Set();
 let sentMask = -1;
 let restart = false;
@@ -57,6 +65,10 @@ fullscreenButton.addEventListener("click", () => {
   toggleFullscreen();
   fullscreenButton.blur();
 });
+const audio = new AudioContext();
+let audioAt = 0;
+addEventListener("keydown", () => audio.resume());
+addEventListener("mousedown", () => audio.resume());
 addEventListener("keydown", (event) => {
   if (event.key === "Backspace") { restart = true; }
   else if (keyName(event) === "f") { if (!event.repeat) { toggleFullscreen(); } }
@@ -116,6 +128,27 @@ async function drawFrame() {
   context.putImageData(image, 0, 0);
 }
 
+async function playAudio() {
+  const response = await fetch("/audio");
+  const rate = Number(response.headers.get("X-Sample-Rate"));
+  const pcm = new Int16Array(await response.arrayBuffer());
+  if (!rate || pcm.length === 0 || audio.state !== "running") { return; }
+  const frames = pcm.length / AUDIO_CHANNELS;
+  const buffer = audio.createBuffer(AUDIO_CHANNELS, frames, rate);
+  for (let channel = 0; channel < AUDIO_CHANNELS; channel++) {
+    const samples = buffer.getChannelData(channel);
+    for (let i = 0; i < frames; i++) { samples[i] = pcm[i * AUDIO_CHANNELS + channel] / INT16_SCALE; }
+  }
+  const now = audio.currentTime;
+  if (audioAt < now || audioAt > now + AUDIO_MAX_LAG_SECONDS) { audioAt = now + AUDIO_LEAD_SECONDS; }
+  else { /* The queue is on time: append. */ }
+  const source = audio.createBufferSource();
+  source.buffer = buffer;
+  source.connect(audio.destination);
+  source.start(audioAt);
+  audioAt += buffer.duration;
+}
+
 async function showStatus() {
   const status = await (await fetch("/status")).json();
   const text = status.saved
@@ -130,6 +163,7 @@ async function loop() {
   try {
     await sendInput();
     await drawFrame();
+    await playAudio();
   } catch (error) {
     document.getElementById("status").textContent = `disconnected: ${error}`;
   }

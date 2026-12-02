@@ -22,6 +22,8 @@ PS1_RAM_BYTES = 2 * BYTES_PER_MIB
 MAX_FRAME_WIDTH = 1024
 MAX_FRAME_HEIGHT = 1024
 MAX_FRAMEBUFFER_BYTES = MAX_FRAME_WIDTH * MAX_FRAME_HEIGHT * BYTES_PER_PIXEL
+MAX_AUDIO_FRAMES = 65536  # the shim's queue, MAX_AUDIO_FRAMES in src/harness.c
+AUDIO_FRAME_BYTES = 4  # interleaved stereo, signed 16-bit little-endian
 HITS_BUFFER_BYTES = 8192
 RICH_PRESENCE_BUFFER_BYTES = 1024
 OPTIONS_BUFFER_BYTES = 65536
@@ -158,6 +160,7 @@ class Emu:
         self.buttons = 0
         self.pristine = True
         self._fb = ctypes.create_string_buffer(MAX_FRAMEBUFFER_BYTES)
+        self._audio = ctypes.create_string_buffer(MAX_AUDIO_FRAMES * AUDIO_FRAME_BYTES)
 
     def _declare(self):
         lib = self.lib
@@ -170,6 +173,8 @@ class Emu:
         lib.h_ram.restype = ctypes.c_void_p
         lib.h_ram_size.restype = ctypes.c_size_t
         lib.h_fps.restype = ctypes.c_double
+        lib.h_sample_rate.restype = ctypes.c_double
+        lib.h_audio_take.argtypes = [ctypes.c_char_p, ctypes.c_int]
         lib.h_frame.restype = ctypes.c_uint64
         lib.h_set_input.argtypes = [ctypes.c_uint32]
         lib.h_run.argtypes = [ctypes.c_int]
@@ -232,6 +237,19 @@ class Emu:
     @property
     def fps(self):
         return self.lib.h_fps()
+
+    @property
+    def sample_rate(self):
+        return self.lib.h_sample_rate()
+
+    def capture_audio(self):
+        """Starts queueing the core's audio for `audio`, from an empty queue."""
+        self.lib.h_capture_audio()
+
+    def audio(self):
+        """The PCM queued since the last call, in AUDIO_FRAME_BYTES frames; empty until captured."""
+        frames = self.lib.h_audio_take(self._audio, MAX_AUDIO_FRAMES)
+        return self._audio.raw[: frames * AUDIO_FRAME_BYTES]
 
     @property
     def frame(self):

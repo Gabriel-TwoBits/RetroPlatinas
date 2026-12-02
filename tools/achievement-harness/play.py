@@ -2,7 +2,8 @@
 
 For a fight the search cannot win (Neo Cortex): a person plays it, and the plan replays it frame
 by frame like a searched one, from the same derivable start. The emulator runs here at 60 Hz;
-the page at http://localhost:PORT shows each frame and sends the keyboard or a gamepad's buttons.
+the page at http://localhost:PORT shows each frame, plays the sound and sends the keyboard or a
+gamepad's buttons.
 The run is recorded from the start state; Backspace (or the gamepad's L2) restarts it. Once the
 level leaves the start's level and RECORD_TAIL_FRAMES more have run, the plan is written:
 `done` when the level was won (game state 3, or the ending level loaded), else not. With
@@ -29,7 +30,7 @@ from pathlib import Path
 import plan as plans
 import states
 from explore import runs_of
-from harness import FRAMES_PER_SECOND, Btn, Emu
+from harness import AUDIO_FRAME_BYTES, FRAMES_PER_SECOND, Btn, Emu
 from probes import (
     GAME_STATE,
     GAME_STATE_GAME_OVER,
@@ -51,6 +52,7 @@ RESTART_PLAN_SUFFIX = "-restart.json"
 ALL_BUTTONS = (1 << (Btn.R2 + 1)) - 1  # every pad button bit; Btn.R2 is the highest
 LOST_GAME_STATES = (GAME_STATE_GAME_OVER, GAME_STATE_QUIT)
 MAX_INPUT_BYTES = 256  # {"mask": n, "restart": true} with room to spare
+MAX_PENDING_AUDIO_SECONDS = 1  # kept for the page; older audio is dropped while nobody listens
 
 
 class Recorder:
@@ -110,6 +112,8 @@ class Shared:
         self.restart = False
         self.frame = b""
         self.size = (0, 0)
+        self.audio = bytearray()
+        self.sample_rate = 0
         self.status = {"frames": 0, "restart": 0, "saved": None}
 
 
@@ -122,6 +126,11 @@ def handler(shared):
                 with shared.lock:
                     body, (width, height) = shared.frame, shared.size
                 self._send(body, "application/octet-stream", {"X-Size": f"{width}x{height}"})
+            elif self.path == "/audio":
+                with shared.lock:
+                    body, rate = bytes(shared.audio), shared.sample_rate
+                    shared.audio.clear()
+                self._send(body, "application/octet-stream", {"X-Sample-Rate": f"{rate:g}"})
             elif self.path == "/status":
                 with shared.lock:
                     body = json.dumps(shared.status).encode()
@@ -192,6 +201,9 @@ def play(emu, start, out, shared, until_bit=None, resumed=()):
     if bit_set():
         raise ValueError(f"{start} already has the bit {until_bit}: nothing to win")
     start_level_id = emu.u8(LEVEL_ID)
+    max_pending_audio = int(emu.sample_rate * MAX_PENDING_AUDIO_SECONDS) * AUDIO_FRAME_BYTES
+    with shared.lock:
+        shared.sample_rate = emu.sample_rate
     restart_state, restart_masks = emu.snapshot(), list(resumed)
     restart_moved = bool(resumed) or until_bit is None  # a plain run restarts from its start
     recorder = new_recorder(restart_masks)
@@ -216,8 +228,11 @@ def play(emu, start, out, shared, until_bit=None, resumed=()):
         else:
             pass  # The restart point stands.
         rgb, width, height = emu.framebuffer()
+        pcm = emu.audio()
         with shared.lock:
             shared.frame, shared.size = rgb, (width, height)
+            shared.audio += pcm
+            del shared.audio[:-max_pending_audio]
             shared.status["frames"] = len(recorder.masks)
             shared.status["restart"] = len(restart_masks)
         if over:
@@ -255,6 +270,7 @@ def main():
         resumed = masks_of(restart_point.inputs)
     else:
         pass  # A run from the start.
+    emu.capture_audio()
     shared = Shared()
     server = http.server.ThreadingHTTPServer((LISTEN_ADDRESS, args.port), handler(shared))
     threading.Thread(target=server.serve_forever, daemon=True).start()

@@ -38,6 +38,7 @@ LID_BONUS_ROUND = 0x34
 LID_BONUS_TAWNA = 0x24
 LOOPBACK = "127.0.0.1"
 HTTP_OK = 200
+SAMPLE_RATE = 44100.0
 HTTP_BAD_REQUEST = 400
 EMU = SimpleNamespace(core_name="pcsx_rearmed", core_version="PCSX-ReARMed r26 ff81ed1")
 
@@ -122,6 +123,7 @@ class ScriptedEmu:
     KEY_FRAME = 7
     KEY_ADDRESS, KEY_BIT = 0x619AE, 4
     core_name, core_version = EMU.core_name, EMU.core_version
+    sample_rate = SAMPLE_RATE
 
     def __init__(self, shared):
         self.frame = 0
@@ -144,6 +146,9 @@ class ScriptedEmu:
 
     def framebuffer(self):
         return b"", 0, 0
+
+    def audio(self):
+        return b""
 
     def u8(self, address):
         if address == LEVEL_ID:
@@ -248,3 +253,15 @@ def test_input_takes_a_button_mask_and_a_restart(server):
 
     assert post(port, b'{"mask": 17, "restart": true}') == HTTP_OK
     assert (shared.mask, shared.restart) == (UP | CROSS, True)
+
+
+def test_audio_hands_out_the_pending_pcm_once_with_its_sample_rate(server):
+    shared, port = server
+    pcm = b"\x01\x00\x02\x00"
+    shared.audio += pcm
+    shared.sample_rate = SAMPLE_RATE
+
+    with urllib.request.urlopen(f"http://{LOOPBACK}:{port}/audio") as response:
+        assert (response.read(), response.headers["X-Sample-Rate"]) == (pcm, "44100")
+    with urllib.request.urlopen(f"http://{LOOPBACK}:{port}/audio") as response:
+        assert response.read() == b""
