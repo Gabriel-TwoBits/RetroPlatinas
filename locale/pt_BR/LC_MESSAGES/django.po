@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 12:25-0300\n"
+"POT-Creation-Date: 2026-12-02 12:33-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -15,16 +15,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: apps/accounts/forms.py:20 apps/accounts/models.py:29
+#: apps/accounts/forms.py:21 apps/accounts/models.py:32
 msgid "A user with that email already exists."
 msgstr "Já existe um usuário com esse email."
 
-#: apps/accounts/forms.py:29
+#: apps/accounts/forms.py:30
 msgid "Too many failed sign-ins. Try again in a few minutes."
 msgstr ""
 "Muitas tentativas de entrar sem sucesso. Tente de novo em alguns minutos."
 
-#: apps/accounts/forms.py:58
+#: apps/accounts/forms.py:31
+msgid "Confirm your email to log in: open the link we sent you."
+msgstr "Confirme seu e-mail para entrar: abra o link que enviamos para você."
+
+#: apps/accounts/forms.py:50
+msgid "Email"
+msgstr "E-mail"
+
+#: apps/accounts/forms.py:70
 #, python-format
 msgid "Shown on your profile, up to %(limit)s characters."
 msgstr "Aparece no seu perfil, com até %(limit)s caracteres."
@@ -33,18 +41,22 @@ msgstr "Aparece no seu perfil, com até %(limit)s caracteres."
 msgid "bio"
 msgstr "bio"
 
-#: apps/accounts/models.py:38 apps/achievements/models.py:369
+#: apps/accounts/models.py:23
+msgid "email verified"
+msgstr "e-mail confirmado"
+
+#: apps/accounts/models.py:41 apps/achievements/models.py:369
 #: apps/anticheat/models.py:24 apps/games/models.py:289
 #: apps/games/models.py:358 apps/leaderboards/models.py:93
 #: apps/notifications/models.py:35
 msgid "user"
 msgstr "usuário"
 
-#: apps/accounts/models.py:41
+#: apps/accounts/models.py:44
 msgid "friend"
 msgstr "amigo"
 
-#: apps/accounts/models.py:43 apps/achievements/models.py:113
+#: apps/accounts/models.py:46 apps/achievements/models.py:113
 #: apps/achievements/models.py:190 apps/achievements/models.py:262
 #: apps/anticheat/models.py:28 apps/comments/models.py:43
 #: apps/games/models.py:94 apps/leaderboards/models.py:54
@@ -52,11 +64,11 @@ msgstr "amigo"
 msgid "created at"
 msgstr "criado em"
 
-#: apps/accounts/models.py:46
+#: apps/accounts/models.py:49
 msgid "friendship"
 msgstr "amizade"
 
-#: apps/accounts/models.py:47
+#: apps/accounts/models.py:50
 msgid "friendships"
 msgstr "amizades"
 
@@ -110,11 +122,15 @@ msgstr "Hardcore"
 msgid "Softcore"
 msgstr "Softcore"
 
-#: apps/accounts/views.py:72
+#: apps/accounts/views.py:52
+msgid "Email confirmed. Welcome to RetroPlatinas!"
+msgstr "E-mail confirmado. Boas-vindas ao RetroPlatinas!"
+
+#: apps/accounts/views.py:114
 msgid "You cannot follow yourself."
 msgstr "Você não pode seguir a si mesmo."
 
-#: apps/accounts/views.py:116
+#: apps/accounts/views.py:158
 msgid "Unknown ranking mode"
 msgstr "Modo de ranking desconhecido"
 
@@ -1191,6 +1207,7 @@ msgstr "Nenhum seguidor ainda"
 #: templates/accounts/login.html:12
 #: templates/accounts/password-reset-complete.html:9
 #: templates/accounts/register.html:14
+#: templates/accounts/verify-email-invalid.html:10
 msgid "Log in"
 msgstr "Entrar"
 
@@ -1199,10 +1216,15 @@ msgid "Forgot your password?"
 msgstr "Esqueceu a senha?"
 
 #: templates/accounts/login.html:15
+#: templates/accounts/verify-email-sent.html:10
+msgid "Didn't get the confirmation email?"
+msgstr "Não recebeu o e-mail de confirmação?"
+
+#: templates/accounts/login.html:16
 msgid "No account yet?"
 msgstr "Ainda não tem conta?"
 
-#: templates/accounts/login.html:15 templates/accounts/register.html:4
+#: templates/accounts/login.html:16 templates/accounts/register.html:4
 #: templates/accounts/register.html:12 templates/components/site-menu.html:26
 msgid "Register"
 msgstr "Cadastrar"
@@ -1576,6 +1598,8 @@ msgstr "Redefinir senha"
 
 #: templates/accounts/password-reset-done.html:4
 #: templates/accounts/password-reset-done.html:8
+#: templates/accounts/verify-email-sent.html:4
+#: templates/accounts/verify-email-sent.html:8
 msgid "Check your email"
 msgstr "Confira seu e-mail"
 
@@ -1592,6 +1616,7 @@ msgid "Back to log in"
 msgstr "Voltar para o login"
 
 #: templates/accounts/password-reset-email.txt:1
+#: templates/accounts/verify-email-email.txt:1
 #, python-format
 msgid "Hello, %(username)s"
 msgstr "Olá, %(username)s"
@@ -1676,6 +1701,59 @@ msgstr "Criar conta"
 #: templates/accounts/register.html:14
 msgid "Already have an account?"
 msgstr "Já tem uma conta?"
+
+#: templates/accounts/verify-email-email.txt:3
+msgid "Confirm your email to activate your RetroPlatinas account:"
+msgstr "Confirme seu e-mail para ativar sua conta no RetroPlatinas:"
+
+#: templates/accounts/verify-email-email.txt:7
+msgid ""
+"If you did not sign up, ignore this email: no account is activated without "
+"this link."
+msgstr ""
+"Se você não se cadastrou, ignore este e-mail: nenhuma conta é ativada sem "
+"este link."
+
+#: templates/accounts/verify-email-invalid.html:4
+#: templates/accounts/verify-email-invalid.html:8
+#: templates/accounts/verify-email-resend.html:4
+#: templates/accounts/verify-email-resend.html:8
+msgid "Confirm your email"
+msgstr "Confirme seu e-mail"
+
+#: templates/accounts/verify-email-invalid.html:9
+msgid ""
+"This link is invalid, expired or was already used. If your email is already "
+"confirmed, just log in."
+msgstr ""
+"Este link é inválido, expirou ou já foi usado. Se seu e-mail já está "
+"confirmado, é só entrar."
+
+#: templates/accounts/verify-email-invalid.html:11
+#: templates/accounts/verify-email-resend.html:13
+msgid "Send a new link"
+msgstr "Enviar um novo link"
+
+#: templates/accounts/verify-email-resend.html:9
+msgid ""
+"Enter the email you signed up with and we will send a new confirmation link."
+msgstr ""
+"Informe o e-mail com que você se cadastrou e enviaremos um novo link de "
+"confirmação."
+
+#: templates/accounts/verify-email-sent.html:9
+msgid ""
+"We sent a link to confirm your email. Open it to activate your account; "
+"until then you cannot log in. It can take a few minutes; check the spam "
+"folder too."
+msgstr ""
+"Enviamos um link para confirmar seu e-mail. Abra-o para ativar sua conta; "
+"até lá, não dá para entrar. Pode levar alguns minutos; confira também a "
+"caixa de spam."
+
+#: templates/accounts/verify-email-subject.txt:1
+msgid "Confirm your RetroPlatinas email"
+msgstr "Confirme seu e-mail do RetroPlatinas"
 
 #: templates/achievements/code-note-edit.html:4
 #: templates/achievements/code-note-edit.html:9
@@ -3479,9 +3557,6 @@ msgstr[1] "%(unread)s notificações não lidas"
 
 #~ msgid "Draft"
 #~ msgstr "Rascunho"
-
-#~ msgid "Verified"
-#~ msgstr "Verificado"
 
 #~ msgid "Verified only"
 #~ msgstr "Somente verificadas"

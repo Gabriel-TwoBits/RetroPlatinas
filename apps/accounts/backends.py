@@ -22,3 +22,7 @@ class ThrottledModelBackend(ModelBackend):
         else:
             clear_login_failures(request, username)
         return user
+
+    def user_can_authenticate(self, user):
+        """Refuses an account signed up on the site until its email is confirmed."""
+        return super().user_can_authenticate(user) and user.email_verified

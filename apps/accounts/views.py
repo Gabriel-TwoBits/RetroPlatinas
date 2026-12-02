@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth import get_user_model, login
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
@@ -7,11 +8,16 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
-from apps.accounts.forms import ProfileForm, RegistrationForm
+from apps.accounts.forms import ProfileForm, RegistrationForm, ResendVerificationForm
 from apps.accounts.friends import follow_context, friends_context
 from apps.accounts.models import Friendship
 from apps.accounts.profile import VALID_TABS, profile_context
 from apps.accounts.ranking import BOARD_CACHE_MINUTES, MODE_HARDCORE, VALID_MODES, board_html
+from apps.accounts.verification import (
+    email_verification_token,
+    send_verification_email,
+    user_from_uid,
+)
 from apps.core import htmx
 
 User = get_user_model()
@@ -21,12 +27,48 @@ def register(request):
     if request.method == "POST":
         form = RegistrationForm(request.POST)
         if form.is_valid():
-            user = form.save()
-            login(request, user)
-            return redirect("/")
+            user = form.save(commit=False)
+            user.email_verified = False
+            user.save()
+            send_verification_email(request, user)
+            return redirect("verify_email_sent")
     else:
         form = RegistrationForm()
     return render(request, "accounts/register.html", {"form": form})
+
+
+@require_safe
+def verify_email_sent(request):
+    return render(request, "accounts/verify-email-sent.html")
+
+
+@require_safe
+def verify_email(request, uidb64, token):
+    user = user_from_uid(uidb64)
+    if user is not None and email_verification_token.check_token(user, token):
+        user.email_verified = True
+        user.save(update_fields=["email_verified"])
+        login(request, user)
+        messages.success(request, gettext("Email confirmed. Welcome to RetroPlatinas!"))
+        return redirect("/")
+    else:
+        return render(request, "accounts/verify-email-invalid.html")
+
+
+@require_http_methods(["GET", "POST"])
+def resend_verification(request):
+    form = ResendVerificationForm(request.POST or None)
+    if form.is_valid():
+        user = User.objects.filter(
+            email__iexact=form.cleaned_data["email"], email_verified=False, is_active=True
+        ).first()
+        if user is not None:
+            send_verification_email(request, user)
+        else:
+            pass  # The same answer either way: the page must not tell which emails have accounts.
+        return redirect("verify_email_sent")
+    else:
+        return render(request, "accounts/verify-email-resend.html", {"form": form})
 
 
 def user_detail(request, username):

@@ -18,6 +18,9 @@ class User(AbstractUser):
     hardcore_points = models.IntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     bio = models.CharField(max_length=BIO_MAX_LENGTH, blank=True, verbose_name=_("bio"))
+    # Accounts made by staff, commands or the admin are trusted; only sign-up on the site sets it
+    # False until the emailed link is followed.
+    email_verified = models.BooleanField(default=True, verbose_name=_("email verified"))
 
     class Meta(AbstractUser.Meta):
         constraints = [

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Confirm your email" %} — RetroPlatinas{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-sm px-4 py-10">
+  <h1 class="border-b border-line2 pb-3 font-display text-2xl font-bold text-txt">{% trans "Confirm your email" %}</h1>
+  <p class="mt-6 text-sm leading-relaxed text-txt-muted">{% trans "This link is invalid, expired or was already used. If your email is already confirmed, just log in." %}</p>
+  <p class="mt-6 text-sm"><a href="{% url 'login' %}" class="text-brand">{% trans "Log in" %}</a></p>
+  <p class="mt-2 text-sm"><a href="{% url 'verify_email_resend' %}" class="text-brand">{% trans "Send a new link" %}</a></p>
+</div>
+{% endblock %}

@@ -5,6 +5,7 @@ from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import BIO_MAX_LENGTH, User
 from apps.accounts.throttling import login_locked
+from apps.accounts.verification import unverified_login
 
 
 class RegistrationForm(UserCreationForm):
@@ -27,6 +28,7 @@ class LoginForm(AuthenticationForm):
     error_messages = {
         **AuthenticationForm.error_messages,
         "throttled": _("Too many failed sign-ins. Try again in a few minutes."),
+        "unverified": _("Confirm your email to log in: open the link we sent you."),
     }
 
     def clean(self):
@@ -36,6 +38,16 @@ class LoginForm(AuthenticationForm):
         else:
             pass  # The password check decides.
         return super().clean()
+
+    def get_invalid_login_error(self):
+        if unverified_login(self.cleaned_data.get("username"), self.cleaned_data.get("password")):
+            return ValidationError(self.error_messages["unverified"], code="unverified")
+        else:
+            return super().get_invalid_login_error()
+
+
+class ResendVerificationForm(forms.Form):
+    email = forms.EmailField(label=_("Email"))
 
 
 class MultilineCharField(forms.CharField):

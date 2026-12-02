@@ -12,6 +12,7 @@ from django.utils import timezone
 
 from apps.accounts.models import API_TOKEN_BYTES, Friendship
 from apps.accounts.throttling import login_locked
+from apps.accounts.verification import unverified_login
 from apps.achievements.models import Achievement, UserUnlock
 from apps.anticheat.detection import (
     award_rate_exceeded,
@@ -72,6 +73,10 @@ _INVALID_CREDENTIALS = {
 _LOGIN_THROTTLED = {
     **_INVALID_CREDENTIALS,
     "Error": "Too many failed logins. Try again in a few minutes.",
+}
+_EMAIL_UNVERIFIED = {
+    **_INVALID_CREDENTIALS,
+    "Error": "Confirm your email on the site before logging in.",
 }
 _EXPIRED_TOKEN = {
     "Success": False,
@@ -212,6 +217,8 @@ def handle_login2(request):
         user = authenticate(request, username=username, password=password)
         if user is None and login_locked(request, username):
             return _LOGIN_THROTTLED
+        elif user is None and unverified_login(username, password):
+            return _EMAIL_UNVERIFIED
         elif user is None:
             return _INVALID_CREDENTIALS
         else:

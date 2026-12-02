@@ -18,7 +18,7 @@ LONG_BIO_LENGTH = 300
 
 
 @pytest.mark.django_db
-def test_register_creates_user_and_logs_in(client):
+def test_register_creates_an_unverified_user_without_logging_in(client):
     resp = client.post(
         "/register/",
         {
@@ -29,9 +29,9 @@ def test_register_creates_user_and_logs_in(client):
         },
     )
     assert resp.status_code == 302
-    assert resp.url == "/"
-    assert User.objects.filter(username="alice").exists()
-    assert "_auth_user_id" in client.session
+    assert resp.url == "/verify-email/sent/"
+    assert not User.objects.get(username="alice").email_verified
+    assert "_auth_user_id" not in client.session
 
 
 @pytest.mark.django_db
