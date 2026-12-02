@@ -48,12 +48,24 @@ NO_WUMPA_STAGE = "N. Sanity Beach"
 WUMPA_POINTS = 5
 CHALLENGE_POINTS = 10
 
+# Three Tawna or Brio tokens in a stage open its bonus round, a level of its own. Winning it turns
+# the game state from playing to won on that level; a fall leaves for the stage still playing
+# (measured on hand-played Jungle Rollers and Rolling Stones rounds). Tawna rounds load one of
+# two levels (c1 `LID_BONUSTAWNA1`, `LID_BONUSTAWNA2`), Brio's one (`LID_BONUSBRIO`).
+TAWNA_ROUND_LEVEL_IDS = (0x24, 0x33)
+BRIO_ROUND_LEVEL_IDS = (0x25,)
+TAWNA_ROUND_POINTS = 5
+BRIO_ROUND_POINTS = 10
+
 WUMPA_TITLE = "Fruit Into Life"
 AKU_TITLE = "Mask Stack"
 LIVES_TITLE = "Bandicoot Reserve"
 NO_WUMPA_TITLE = "Beach Diet"
-# Challenges beyond the game's own 100%: they go to the opt-in bonus subset, the rest to core.
-BONUS_SUBSET_TITLES = (NO_WUMPA_TITLE, LIVES_TITLE)
+TAWNA_ROUND_TITLE = "Heart of the Bonus"
+BRIO_ROUND_TITLE = "Beaker Bounce"
+# Beyond the game's own 100% (bonus-round boxes count for no gem): the opt-in bonus subset holds
+# these, core the rest.
+BONUS_SUBSET_TITLES = (NO_WUMPA_TITLE, LIVES_TITLE, TAWNA_ROUND_TITLE, BRIO_ROUND_TITLE)
 
 
 def player_value(offset):
@@ -137,6 +149,17 @@ def build_no_wumpa_mem_addr(level_id):
     )
 
 
+def build_bonus_round_mem_addr(level_ids):
+    """Fires on the frame a bonus round on one of `level_ids` is won; each level is an alt group,
+    held on the previous frame too, so a level load or a state load cannot fire it."""
+    won = f"d{GAME_STATE_ADDRESS}={GAME_STATE_PLAYING}_{GAME_STATE_ADDRESS}={GAME_STATE_LEVEL_WON}"
+    rounds = [
+        f"d{LEVEL_ID_ADDRESS}={rcheevos_hex(level_id)}_{LEVEL_ID_ADDRESS}={rcheevos_hex(level_id)}"
+        for level_id in level_ids
+    ]
+    return "S".join([won, *rounds])
+
+
 def collectible_achievements():
     """`(title, description, mem_addr, points, type)` of every collectible achievement."""
     no_wumpa_level_id = dict(LEVEL_ACHIEVEMENTS)[NO_WUMPA_STAGE]
@@ -169,6 +192,20 @@ def collectible_achievements():
             CHALLENGE_POINTS,
             Achievement.TYPE_NONE,
         ),
+        (
+            TAWNA_ROUND_TITLE,
+            "Collect three Tawna tokens in a stage and win the bonus round they open.",
+            build_bonus_round_mem_addr(TAWNA_ROUND_LEVEL_IDS),
+            TAWNA_ROUND_POINTS,
+            Achievement.TYPE_NONE,
+        ),
+        (
+            BRIO_ROUND_TITLE,
+            "Collect three Nitrus Brio tokens in a stage and win the bonus round they open.",
+            build_bonus_round_mem_addr(BRIO_ROUND_LEVEL_IDS),
+            BRIO_ROUND_POINTS,
+            Achievement.TYPE_NONE,
+        ),
     ]
 
 
@@ -186,10 +223,10 @@ def split_by_set(rows):
 
 class Command(BaseCommand):
     help = (
-        "Seed the Crash Bandicoot 1 Wumpa, lives and Aku Aku achievements and the bonus subset "
-        "the lives and no-Wumpa challenges belong to (idempotent); existing rows, matched by "
-        "title in the core set or the bonus subset, move to their set and get the current "
-        "condition, description and type."
+        "Seed the Crash Bandicoot 1 Wumpa, lives, Aku Aku and bonus round achievements and the "
+        "bonus subset the lives, no-Wumpa and bonus round ones belong to (idempotent); existing "
+        "rows, matched by title in the core set or the bonus subset, move to their set and get "
+        "the current condition, description and type."
     )
 
     @transaction.atomic

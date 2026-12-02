@@ -46,6 +46,7 @@ from probes import (
     ITEM_POOL2,
     LID_BONUS_CORTEX,
     LID_GAME_WON,
+    LID_ROLLING_STONES,
     LID_STAGE_CLEAR,
     LID_SUNSET_VISTA,
     LID_THE_GREAT_HALL,
@@ -140,6 +141,8 @@ GAME_OVER = "Game Over"
 ENDING = "Watching the ending"
 NEO_CORTEX = "Dr. Neo Cortex"
 CORTEX_BONUS_ROUND = r"In a Cortex bonus round · \d+ li(fe|ves) · \d+ Wumpa"
+TAWNA_BONUS_ROUND = r"In a Tawna bonus round · \d+ li(fe|ves) · \d+ Wumpa"
+BRIO_BONUS_ROUND = r"In a Brio bonus round · \d+ li(fe|ves) · \d+ Wumpa"
 ANY_COUNT = r"\d+"
 LOW_LIVES = "[0-3]"  # a new game's 4 lives after a death, extra lives picked up on the way aside
 NEW_GAME_LIVES = "4"
@@ -622,12 +625,13 @@ def key_won(key, plan_path):
 
 
 def leave_the_bonus_round(s):
-    """Random play until the Cortex bonus round's level is left. Pause -> SELECT does not quit
-    a bonus round (measured)."""
+    """Random play until the bonus round Crash is in is left. Pause -> SELECT does not quit a
+    bonus round (measured)."""
     rng = random.Random(DEATH_SEED)
     names = plans.HEADINGS["right"]
+    round_level_id = navigation.level_id(s.emu)
     for _ in range(ROUND_LEFT_TIMEOUT_SEGMENTS):
-        if navigation.level_id(s.emu) != LID_BONUS_CORTEX:
+        if navigation.level_id(s.emu) != round_level_id:
             break
         for frames, buttons in plans.MACROS[rng.choice(names)]:
             s.step(frames, buttons)
@@ -646,6 +650,20 @@ def key_round_lost(plan_path):
         if not replay_until(s, route, lambda e: navigation.level_id(e) == LID_BONUS_CORTEX):
             raise RuntimeError(f"{plan_path.name} never entered the bonus round")
         s.note("in the Cortex bonus round; playing at random until it is lost")
+        leave_the_bonus_round(s)
+
+    return play
+
+
+def bonus_round_lost(plan_path, round_level_ids):
+    """Replays the plan into its first bonus round, then random play until Crash falls out of
+    it: entering a round is not winning it."""
+
+    def play(s):
+        route = plans.load(plan_path).inputs
+        if not replay_until(s, route, lambda e: navigation.level_id(e) in round_level_ids):
+            raise RuntimeError(f"{plan_path.name} never entered a bonus round")
+        s.note(f"in the bonus round on lid {navigation.level_id(s.emu):#x}; playing at random")
         leave_the_bonus_round(s)
 
     return play
@@ -1268,6 +1286,56 @@ for _key in _advanced.KEY_ACHIEVEMENTS:
         )
     else:
         pass  # No played key: the key stays for the in-game check.
+_collectibles = achievements.collectible_seed()
+_TAWNA_LIDS = _collectibles.TAWNA_ROUND_LEVEL_IDS
+_BRIO_LIDS = _collectibles.BRIO_ROUND_LEVEL_IDS
+# Stage -> what its hand-played bonus-rounds plan (play.py --through-bonus) wins: each round's
+# achievement on the round's level; what the run also fires before its first round; the rich
+# presence of each round.
+BONUS_ROUND_RUNS = {
+    "jungle-rollers": (
+        {_collectibles.TAWNA_ROUND_TITLE: _TAWNA_LIDS[0]},
+        NOTHING_FIRES,
+        (TAWNA_BONUS_ROUND,),
+    ),
+    "rolling-stones": (
+        {
+            _collectibles.TAWNA_ROUND_TITLE: _TAWNA_LIDS[1],
+            _collectibles.BRIO_ROUND_TITLE: _BRIO_LIDS[0],
+        },
+        # Three Aku Aku masks stacked on the way to the Tawna round.
+        {_collectibles.AKU_TITLE: LID_ROLLING_STONES},
+        (TAWNA_BONUS_ROUND, BRIO_BONUS_ROUND),
+    ),
+}
+for _stage in STAGES:
+    _rounds_plan = _stage.goal_plan_path("bonus-rounds")
+    if _stage.name in BONUS_ROUND_RUNS and _rounds_plan.is_file():
+        _name = achievements.level_title(_stage.level_id)
+        _won, _before_rounds, _round_presence = BONUS_ROUND_RUNS[_stage.name]
+        SCENARIOS[f"{_stage.name}-bonus-rounds"] = Scenario(
+            _stage.start,
+            {**_before_rounds, **_won, _name: LID_STAGE_CLEAR},
+            f"{_stage.name} cleared through its bonus rounds by a hand-played plan (play.py), "
+            "then the next stage quit",
+            clear(_stage, _rounds_plan),
+            (in_stage(_name), *_round_presence, STAGE_CLEAR, ISLAND_MAP),
+            never=(NO_LIVES,),
+            leaderboards=merged(
+                opening_attempt(_stage, SUBMITTED), attempts_in(next_stage(_stage), CANCELED)
+            ),
+        )
+        SCENARIOS[f"{_stage.name}-bonus-round-lost"] = Scenario(
+            _stage.start,
+            _before_rounds,
+            f"the first bonus round of {_stage.name} entered and fallen out of",
+            bonus_round_lost(_rounds_plan, (*_TAWNA_LIDS, *_BRIO_LIDS)),
+            (in_stage(_name), _round_presence[0]),
+            never=(NO_LIVES,),
+            leaderboards=opening_attempt(_stage, RUNNING),
+        )
+    else:
+        pass  # No played bonus rounds: they stay for the in-game check.
 _cortex_plan = _cortex.goal_plan_path("boss")
 if _cortex_plan.is_file():
     SCENARIOS[f"{_cortex.name}-boss"] = Scenario(

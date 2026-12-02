@@ -38,12 +38,17 @@ from apps.achievements.management.commands.seed_crash1_code_notes import load_co
 from apps.achievements.management.commands.seed_crash1_collectible_achievements import (
     AKU_TITLE,
     BONUS_SUBSET_TITLES,
+    BRIO_ROUND_POINTS,
+    BRIO_ROUND_TITLE,
     CHALLENGE_POINTS,
     LIVES_TITLE,
     NO_WUMPA_TITLE,
+    TAWNA_ROUND_POINTS,
+    TAWNA_ROUND_TITLE,
     WUMPA_POINTS,
     WUMPA_TITLE,
     build_aku_mem_addr,
+    build_bonus_round_mem_addr,
     build_lives_mem_addr,
     build_no_wumpa_mem_addr,
     build_wumpa_mem_addr,
@@ -110,6 +115,8 @@ COLLECTIBLE_POINTS = {
     AKU_TITLE: CHALLENGE_POINTS,
     LIVES_TITLE: CHALLENGE_POINTS,
     NO_WUMPA_TITLE: CHALLENGE_POINTS,
+    TAWNA_ROUND_TITLE: TAWNA_ROUND_POINTS,
+    BRIO_ROUND_TITLE: BRIO_ROUND_POINTS,
 }
 EDITED_COLLECTIBLE_POINTS = 15  # no collectible achievement is seeded with this value
 ADVANCED_COUNT = len(advanced_achievements())
@@ -959,6 +966,14 @@ def test_in_play_guard_excludes_demos_menus_stage_clear_and_level_loads():
     assert "0xH6188d=0xH6188d.60." in guard
 
 
+def test_bonus_round_mem_addr_fires_when_the_game_state_turns_won_on_a_round_level():
+    tawna_round, other_tawna_round = 0x24, 0x33
+
+    assert build_bonus_round_mem_addr((tawna_round, other_tawna_round)) == (
+        "d0xH618d1=1_0xH618d1=3Sd0xH6188d=h24_0xH6188d=h24Sd0xH6188d=h33_0xH6188d=h33"
+    )
+
+
 def test_no_wumpa_mem_addr_compares_the_committed_count_on_the_clear_frame():
     assert build_no_wumpa_mem_addr(NSANITY_BEACH_LEVEL_ID) == (
         "0xH61a30=0_0xH6188d=h09_d0xH618d1=1_0xH618f5=d0xH618f5S0xH618d1=5S0xH618d1=3"
@@ -1039,7 +1054,16 @@ def test_seed_collectible_achievements_puts_the_challenges_in_the_bonus_subset(
     bonus_titles = set(bonus_subset.achievements.values_list("title", flat=True))
 
     assert core_titles == {WUMPA_TITLE, AKU_TITLE}
-    assert bonus_titles == set(BONUS_SUBSET_TITLES) == {NO_WUMPA_TITLE, LIVES_TITLE}
+    assert (
+        bonus_titles
+        == set(BONUS_SUBSET_TITLES)
+        == {
+            NO_WUMPA_TITLE,
+            LIVES_TITLE,
+            TAWNA_ROUND_TITLE,
+            BRIO_ROUND_TITLE,
+        }
+    )
 
 
 @pytest.mark.django_db
