@@ -192,6 +192,7 @@ pause-screen counter:
   one anyway (`invalid_state`), so no `UserUnlock` and no points.
 
 **Make it official to see the full cycle**: its author or staff set the status in the web editor
+(on a game another developer claimed, only that developer, their collaborators and staff can)
 (`/games/<id>/achievements/<aid>/edit/`); staff also use the admin bulk actions (make official,
 make unofficial). Every player then receives it as core, without UnofficialTestMode: the unlock is
 sent, recorded and scored, and `AchievementsRemaining` (official achievements not yet unlocked in

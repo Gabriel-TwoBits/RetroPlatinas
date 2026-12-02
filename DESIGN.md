@@ -358,6 +358,14 @@ answers 404. Every game title on the home, the profile and the games list links 
   their points side by side split by a vertical hairline, and the description (escaped, line
   breaks kept). Unofficial achievements never count. Outlined buttons under it: *New achievement*
   for a logged-in viewer (the achievement editor), *Code notes*, and *New subset* for staff.
+- **Claim** — `claims/partials/claim.html` (`#claim`) under the set request: a `font-data` line,
+  "Claimed by *developer* until *date*" with the accepted collaborators, and outlined *Renew
+  claim* / *Release claim* for the developer and staff or *Ask to collaborate* for another
+  developer; unclaimed, a developer sees "Nobody has claimed this game." and an outlined *Claim
+  this game*. The developer and staff get the pending collaboration requests as hairline rows
+  (who asked, which acceptance is still due, *Accept* in `brand`, *Reject* in `danger`). Refusals
+  come back as site messages. *New achievement* (and *New achievement in this subset*) shows only
+  to those who may add to a claimed game.
 - **Set request** — only while the core set has no official achievement, a `font-data` line under
   the numbers: how many players asked for a set, an outlined *Request a set* (or *Withdraw my
   request*) swapped in place by HTMX (`set_requests/partials/request-control.html`), the

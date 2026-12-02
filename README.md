@@ -81,9 +81,9 @@ http://localhost:8000/admin/ → log in with the superuser created above.
   without it; never commit a real address.
 - **Deleting an account:** *Delete my account* on the profile's edit page asks for the password,
   then deletes the player's unlocks, leaderboard entries, comments, tickets, set requests,
-  developer applications, follows, notifications and play records and wipes the account, which
-  stays inactive as `deleted-user-<id>` so the achievements, code notes and leaderboards it
-  authored keep an author. Sign-up refuses that prefix.
+  developer applications, game claims, follows, notifications and play records and wipes the
+  account, which stays inactive as `deleted-user-<id>` so the achievements, code notes and
+  leaderboards it authored keep an author. Sign-up refuses that prefix.
 
 ## PlayStation catalog
 
@@ -338,6 +338,20 @@ application at a time, and every active staff member is notified. Staff approve 
 the actions of *Developer applications* in the admin, which grant the role on approval and notify
 the applicant; a rejected player may apply again. A developer shows a *Developer* chip on their
 profile. Staff revoke the role by unticking *developer* on the user in the admin.
+
+## Game claims
+
+A developer (or staff) announces they are building a core game's sets with *Claim this game*
+under the game page's header (`POST /games/<id>/claim/`). A claim lasts 90 days from when it was
+made or last renewed; its developer or staff renew it (another 90 days from then) or release it.
+A developer owns one claim at a time, staff any number, and a game has one claim; a lapsed claim
+frees the game and its developer without any scheduled job. Another developer asks to
+collaborate on the game page; both the claim's developer and a staff member accept (a staff
+developer's own acceptance counts as both), and each side is notified. While a claim is active,
+only its developer, its accepted collaborators and staff create achievements in the game's sets
+(web editor and RAIntegration's `uploadachievement`), make one official (editor or revert), and
+see *New achievement*; everyone else keeps editing their existing achievements as unofficial.
+Staff also release claims in the admin.
 
 ## Tickets
 
