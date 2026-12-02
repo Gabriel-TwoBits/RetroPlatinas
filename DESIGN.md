@@ -32,7 +32,7 @@ The one layout rule every screen follows:
 6. **No top-right descriptions** — a section heading carries no caption, count or legend to
    its right. Only an actionable link that goes somewhere real may sit there.
 7. **No sections without a concept** — a block ships only when the roadmap defines what it
-   means. Event awards, the user wall, forum posts, sets requested, RetroRatio, weighted
+   means. Event awards, the user wall, forum posts, RetroRatio, weighted
    points, the retail/hack split, "suggest the next game" and "NEW" badges are hidden until
    they exist.
 
@@ -55,7 +55,7 @@ indigo/orange) and *Violeta Troféu* — and archives both. Neither ships.
 | `brand` (`dim`/`ink`/`hi`) | `#34dcc4` (`#1c5e56`/`#06201b`/`#7fe9db`) | teal accent; `dim` is the procedural left rule, `hi` is link hover |
 | `brand2` | `#b09cff` | violet secondary highlight; subsets (heading strip, chip, completion seal) |
 | `gold` (`dim`) | `#f2b84b` (`#8a6a2c`) | points, unlocked achievements |
-| `danger` | `#e0552f` | form errors |
+| `danger` | `#e0552f` | form errors and destructive actions (*Delete* on a comment, account deletion) |
 
 ## Radii
 
@@ -183,7 +183,7 @@ inside its core game:
 - **Notification bell** — for a logged-in user, at the right of the header on every width,
   beside *Menu* below `lg` (see *Notifications*).
 - At 380px nothing overflows horizontally; the language select lives in the menu there.
-- **Footer** — Games, Ranking, Feed, How to start and Docs.
+- **Footer** — Games, Ranking, Feed, How to start, Docs, Privacy and Terms.
 
 ## Docs
 
@@ -280,6 +280,12 @@ is one-way: following someone does not make them follow back.
   softcore points in their state colours; the most recent follow first, active users only,
   unpaginated. Each list falls back to `empty-state.html`.
 
+### Delete account
+
+`/users/<username>/delete/`, the owner only, linked in `danger` under a hairline at the bottom of
+*Edit profile*. The auth-page shape: two muted lines on what goes and what stays, the password
+field, a full-width `danger` *Delete my account for good*, and *Keep my account* under a hairline.
+
 ## Home landing page
 
 `templates/home.html`, built by `apps/core/home.py` from the shared `apps/core/stats.py`
@@ -352,6 +358,11 @@ answers 404. Every game title on the home, the profile and the games list links 
   their points side by side split by a vertical hairline, and the description (escaped, line
   breaks kept). Unofficial achievements never count. Outlined buttons under it: *New achievement*
   for a logged-in viewer (the achievement editor), *Code notes*, and *New subset* for staff.
+- **Set request** — only while the core set has no official achievement, a `font-data` line under
+  the numbers: how many players asked for a set, an outlined *Request a set* (or *Withdraw my
+  request*) swapped in place by HTMX (`set_requests/partials/request-control.html`), the
+  viewer's requests left, and a *Most requested* link. A visitor gets *Log in to request a set*;
+  a player out of requests gets a faint line saying how to get more.
 - **Tabs** — underline tabs (`.rp-tab`): *Achievements*, *Leaderboards*, *Recent players*.
   Each loads through HTMX from `/games/<id>/panel/<tab>/`, which answers the tab bar with its
   tab active plus the panel, swapped into `#game-tabs`; the active state is rendered by the
@@ -427,7 +438,50 @@ column; every achievement, official or unofficial, has a page anyone opens.
   the active users who played the game it is recorded on (the core game for a core, bonus or
   challenge achievement; the subset's own disc for a specialty or exclusive one). An unofficial achievement shows one muted line
   instead: it is never awarded.
+- **Tickets** — a ruled section (`tickets/section.html`, `#tickets`) above the comments: one row
+  per ticket, open first, newest first — `#id · problem` linking the ticket and its state chip
+  (`tickets/state-chip.html`: *Open* in `txt`, *Resolved* in `brand`, *Closed without a fix*
+  faint), the reporter and the date on a `font-data` line. Under it an outlined *Report a
+  problem* for a player with a session of the game, a faint line for any other logged-in user, or
+  *Log in to report a problem*.
 - **Comments** — the shared comments section (see *Comments*).
+
+## Tickets
+
+- **New ticket** — `/games/<id>/achievements/<aid>/tickets/new/`, in the editor's auth shape
+  (`max-w-2xl`): the achievement linked above the title, one muted line on what a ticket does,
+  then the problem, the mode, the emulator and the description. A player with no session of the
+  game gets the same column with a line saying why and a link to the getting-started guide (403).
+- **Ticket page** — `/tickets/<id>/` in a `max-w-3xl` column: the achievement linked above
+  `Ticket #id` and its state chip over a `border-line2` rule, then the editor's hairline-split
+  `font-data` rows (problem, mode, emulator, reporter and date), the description (escaped, line
+  breaks kept) and, once closed, who closed it and when. The achievement's author and staff get
+  the actions under a `border-line2` rule: a filled *Mark as resolved* and an outlined *Close
+  without a fix* while open, an outlined *Reopen* afterwards.
+
+## Set requests
+
+`/games/requested/` (`templates/set_requests/most-requested.html`), linked from the games list
+header and every set request control: a ruled header (back to the games, title, one line on what
+is listed), then the 100 most requested core games still without an official set as hairline
+rows — title linking the game page, console in `font-data`, the request count in `txt-muted`
+(points are the only `gold` numbers). Empty, the empty state.
+
+## Developer application
+
+`/developers/apply/` (`templates/developers/apply.html`), logged-in only, in the editor's auth
+shape (`max-w-2xl`): the title, one muted line on what the role is for, the viewer's status in
+the site's message style (`border-l-2 border-brand-dim`: a developer, an application awaiting
+review, or a rejected one with the invitation to apply again), then the message form and a
+full-width *Send application* while the viewer may apply. Linked from the contributing docs. A
+developer's profile shows an outlined *Developer* chip in `brand` beside the username.
+
+## Legal pages
+
+`/privacy/` and `/terms/` (`templates/legal/`), sharing `legal/layout.html`: a `max-w-2xl`
+column with the title, the last-updated date in `font-data`, then ruled sections whose facts are
+hairline-split rows, as in the docs. The data-request address is `PRIVACY_CONTACT_EMAIL`, never
+written in the markup.
 
 ## Comments
 
