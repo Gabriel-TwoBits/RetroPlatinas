@@ -115,10 +115,11 @@ and red gems; this inventory is the USA layout.
 | Jaws of Darkness key | Jaws of Darkness' Cortex bonus round | Fumbling in the Dark (UP from Lights Out) | `0xO619ad` (bit 2) |
 
 - **Measured:** the 8-symbol password `SSSOTXXO` loads both keys and no gem: `0x619AC` = `0x00100400`, key count
-  `0x61A14` = 2. So the key bits are `0x619AD` bit 2 and `0x619AE` bit 4; which key is which comes from the code
-  notes. The secret stages' entry points were measured on the map (above).
-- **Measured** (`sunset-vista-key`): the round is level `34`, bonus id `0x6197C` = 9, and the key's bit rises inside
-  it when Crash reaches the key. c1's Cortex counter `0x618F8` stayed 0 through the three tokens: it is not the
+  `0x61A14` = 2. So the key bits are `0x619AD` bit 2 and `0x619AE` bit 4. The secret stages' entry points were
+  measured on the map (above).
+- **Measured** (`sunset-vista-key`, `jaws-of-darkness-key`): the round is level `34`, bonus id `0x6197C` = `0x09` in
+  Sunset Vista and `0x0F` in Jaws of Darkness, and each key's bit rises inside its round when Crash reaches the
+  key, which tells the keys apart. c1's Cortex counter `0x618F8` stayed 0 through the three tokens: it is not the
   count a harness can read.
 - **Community:** three Cortex tokens in a stage open its Cortex bonus round; the game offers a "key save" there.
 
