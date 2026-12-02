@@ -1,8 +1,10 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import BIO_MAX_LENGTH, User
+from apps.accounts.throttling import login_locked
 
 
 class RegistrationForm(UserCreationForm):
@@ -17,6 +19,23 @@ class RegistrationForm(UserCreationForm):
         if User.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError(_("A user with that email already exists."))
         return email
+
+
+class LoginForm(AuthenticationForm):
+    """The site's login, which names the lockout instead of calling the password wrong."""
+
+    error_messages = {
+        **AuthenticationForm.error_messages,
+        "throttled": _("Too many failed sign-ins. Try again in a few minutes."),
+    }
+
+    def clean(self):
+        username = self.cleaned_data.get("username")
+        if username and login_locked(self.request, username):
+            raise ValidationError(self.error_messages["throttled"], code="throttled")
+        else:
+            pass  # The password check decides.
+        return super().clean()
 
 
 class MultilineCharField(forms.CharField):

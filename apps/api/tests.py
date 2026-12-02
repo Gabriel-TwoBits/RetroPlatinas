@@ -13,6 +13,7 @@ from django.utils import timezone
 from PIL import Image
 
 from apps.accounts.models import API_TOKEN_HEX_LENGTH
+from apps.accounts.throttling import LOGIN_FAILURE_LIMIT
 from apps.achievements.models import PLACEHOLDER_BADGE_NAME, Achievement, Badge, UserUnlock
 from apps.anticheat.detection import award_validation_hash, leaderboard_validation_hash
 from apps.api.auth import is_expired_token, user_from_token
@@ -233,6 +234,22 @@ def test_login2_wrong_password(client):
     response = client.post("/dorequest.php", {"r": "login2", "u": "alice", "p": "wrong"})
     assert response.status_code == HTTPStatus.OK
     assert response.json() == INVALID_CREDENTIALS
+
+
+@pytest.mark.django_db
+def test_login2_refuses_a_locked_login_with_its_reason_even_with_the_right_password(client):
+    User.objects.create_user(username="alice", password="correct-pw-123")
+    for _ in range(LOGIN_FAILURE_LIMIT):
+        client.post("/dorequest.php", {"r": "login2", "u": "alice", "p": "wrong"})
+
+    response = client.post("/dorequest.php", {"r": "login2", "u": "alice", "p": "correct-pw-123"})
+
+    # Not a 429: rc_client would retry it on its own.
+    assert response.status_code == HTTPStatus.OK
+    assert response.json() == {
+        **INVALID_CREDENTIALS,
+        "Error": "Too many failed logins. Try again in a few minutes.",
+    }
 
 
 @pytest.mark.django_db

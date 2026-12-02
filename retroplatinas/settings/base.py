@@ -26,6 +26,7 @@ INSTALLED_APPS = [
 ]
 
 AUTH_USER_MODEL = "accounts.User"
+AUTHENTICATION_BACKENDS = ["apps.accounts.backends.ThrottledModelBackend"]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

@@ -11,6 +11,7 @@ from django.db.models.functions import Coalesce
 from django.utils import timezone
 
 from apps.accounts.models import API_TOKEN_BYTES, Friendship
+from apps.accounts.throttling import login_locked
 from apps.achievements.models import Achievement, UserUnlock
 from apps.anticheat.detection import (
     award_rate_exceeded,
@@ -66,6 +67,11 @@ _INVALID_CREDENTIALS = {
     "Error": "Credentials invalid.",
     "Status": HTTPStatus.UNAUTHORIZED,
     "Code": "invalid_credentials",
+}
+# rc_client retries a 429 on its own, so a lockout answers as bad credentials with its reason.
+_LOGIN_THROTTLED = {
+    **_INVALID_CREDENTIALS,
+    "Error": "Too many failed logins. Try again in a few minutes.",
 }
 _EXPIRED_TOKEN = {
     "Success": False,
@@ -203,9 +209,13 @@ def handle_login2(request):
     if not username:
         return _INVALID_CREDENTIALS
     elif password:
-        user = authenticate(username=username, password=password)
-        if user is None:
+        user = authenticate(request, username=username, password=password)
+        if user is None and login_locked(request, username):
+            return _LOGIN_THROTTLED
+        elif user is None:
             return _INVALID_CREDENTIALS
+        else:
+            pass  # Signed in.
     elif request.POST.get("t"):
         user, error = _authenticate(request)
         if error is not None:
