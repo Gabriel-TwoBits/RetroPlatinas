@@ -20,7 +20,7 @@ def _answer(request, game):
     if htmx.is_htmx(request):
         return render(
             request,
-            "set_requests/partials/request-control.html",
+            "set-requests/partials/request-control.html",
             {"set_request": request_context(game, request.user)},
         )
     else:
@@ -49,4 +49,4 @@ def withdraw_set_request(request, game_id):
 
 @require_safe
 def most_requested_games(request):
-    return render(request, "set_requests/most-requested.html", {"games": most_requested()})
+    return render(request, "set-requests/most-requested.html", {"games": most_requested()})

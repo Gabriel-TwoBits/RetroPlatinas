@@ -368,7 +368,7 @@ answers 404. Every game title on the home, the profile and the games list links 
   to those who may add to a claimed game.
 - **Set request** — only while the core set has no official achievement, a `font-data` line under
   the numbers: how many players asked for a set, an outlined *Request a set* (or *Withdraw my
-  request*) swapped in place by HTMX (`set_requests/partials/request-control.html`), the
+  request*) swapped in place by HTMX (`set-requests/partials/request-control.html`), the
   viewer's requests left, and a *Most requested* link. A visitor gets *Log in to request a set*;
   a player out of requests gets a faint line saying how to get more.
 - **Tabs** — underline tabs (`.rp-tab`): *Achievements*, *Leaderboards*, *Recent players*.
@@ -469,7 +469,7 @@ column; every achievement, official or unofficial, has a page anyone opens.
 
 ## Set requests
 
-`/games/requested/` (`templates/set_requests/most-requested.html`), linked from the games list
+`/games/requested/` (`templates/set-requests/most-requested.html`), linked from the games list
 header and every set request control: a ruled header (back to the games, title, one line on what
 is listed), then the 100 most requested core games still without an official set as hairline
 rows — title linking the game page, console in `font-data`, the request count in `txt-muted`
