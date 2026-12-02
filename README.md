@@ -64,6 +64,15 @@ podman-compose exec web uv add package-name
 
 http://localhost:8000/admin/ → log in with the superuser created above.
 
+## Accounts and email
+
+- **Failed logins:** five wrong passwords for one username from one address lock that pair out
+  for 15 minutes, on the site, the admin and the emulator's `login2` alike.
+- **Forgotten passwords:** *Forgot your password?* on the login page mails a one-time link. In
+  development every email is printed to the `web` container's console
+  (`podman-compose logs web`) instead of being sent. A deploy sets `DJANGO_EMAIL_BACKEND` and
+  `DJANGO_DEFAULT_FROM_EMAIL` (plus the backend's own settings) to send them for real.
+
 ## Playing with DuckStation
 
 The official DuckStation build works as is: it sends its achievement requests to the host set in
