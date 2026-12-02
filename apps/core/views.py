@@ -1,3 +1,6 @@
+from datetime import date
+
+from django.conf import settings
 from django.http import Http404, HttpResponseBadRequest
 from django.shortcuts import render
 from django.utils.translation import gettext
@@ -15,6 +18,29 @@ from .feed import (
 )
 from .home import home_context
 from .htmx import login_redirect
+
+# The date the privacy policy and the terms of use last changed in substance.
+LEGAL_UPDATED = date(2026, 12, 2)
+
+
+@require_safe
+def privacy(request):
+    context = {
+        "page_title": gettext("Privacy policy"),
+        "contact_email": settings.PRIVACY_CONTACT_EMAIL,
+        "updated": LEGAL_UPDATED,
+    }
+    return render(request, "legal/privacy.html", context)
+
+
+@require_safe
+def terms(request):
+    context = {
+        "page_title": gettext("Terms of use"),
+        "contact_email": settings.PRIVACY_CONTACT_EMAIL,
+        "updated": LEGAL_UPDATED,
+    }
+    return render(request, "legal/terms.html", context)
 
 
 def home(request):

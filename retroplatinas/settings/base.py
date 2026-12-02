@@ -114,6 +114,9 @@ LOGOUT_REDIRECT_URL = "/"
 EMAIL_BACKEND = os.environ.get(
     "DJANGO_EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
 )
+# Where players send data requests (LGPD), shown on the privacy policy. Never a real address in
+# the repository: the deploy sets it.
+PRIVACY_CONTACT_EMAIL = os.environ.get("PRIVACY_CONTACT_EMAIL", "privacy@localhost")
 DEFAULT_FROM_EMAIL = os.environ.get(
     "DJANGO_DEFAULT_FROM_EMAIL", "RetroPlatinas <noreply@localhost>"
 )

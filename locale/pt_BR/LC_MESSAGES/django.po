@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 12:34-0300\n"
+"POT-Creation-Date: 2026-12-02 13:05-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -15,24 +15,41 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: apps/accounts/forms.py:21 apps/accounts/models.py:32
+#: apps/accounts/forms.py:16
+msgid "I am 13 or older and accept the Terms of use and the Privacy policy."
+msgstr ""
+"Tenho 13 anos ou mais e aceito os Termos de uso e a Política de privacidade."
+
+#: apps/accounts/forms.py:27
+msgid "This username is reserved."
+msgstr "Este nome de usuário é reservado."
+
+#: apps/accounts/forms.py:34 apps/accounts/models.py:32
 msgid "A user with that email already exists."
 msgstr "Já existe um usuário com esse email."
 
-#: apps/accounts/forms.py:30
+#: apps/accounts/forms.py:43
 msgid "Too many failed sign-ins. Try again in a few minutes."
 msgstr ""
 "Muitas tentativas de entrar sem sucesso. Tente de novo em alguns minutos."
 
-#: apps/accounts/forms.py:31
+#: apps/accounts/forms.py:44
 msgid "Confirm your email to log in: open the link we sent you."
 msgstr "Confirme seu e-mail para entrar: abra o link que enviamos para você."
 
-#: apps/accounts/forms.py:50
+#: apps/accounts/forms.py:64
+msgid "Your password"
+msgstr "Sua senha"
+
+#: apps/accounts/forms.py:74
+msgid "The password is not right."
+msgstr "A senha não está correta."
+
+#: apps/accounts/forms.py:80
 msgid "Email"
 msgstr "E-mail"
 
-#: apps/accounts/forms.py:70
+#: apps/accounts/forms.py:100
 #, python-format
 msgid "Shown on your profile, up to %(limit)s characters."
 msgstr "Aparece no seu perfil, com até %(limit)s caracteres."
@@ -122,15 +139,19 @@ msgstr "Hardcore"
 msgid "Softcore"
 msgstr "Softcore"
 
-#: apps/accounts/views.py:52
+#: apps/accounts/views.py:58
 msgid "Email confirmed. Welcome to RetroPlatinas!"
 msgstr "E-mail confirmado. Boas-vindas ao RetroPlatinas!"
 
-#: apps/accounts/views.py:114
+#: apps/accounts/views.py:120
 msgid "You cannot follow yourself."
 msgstr "Você não pode seguir a si mesmo."
 
-#: apps/accounts/views.py:158
+#: apps/accounts/views.py:163
+msgid "Your account was deleted."
+msgstr "Sua conta foi excluída."
+
+#: apps/accounts/views.py:184
 msgid "Unknown ranking mode"
 msgstr "Modo de ranking desconhecido"
 
@@ -655,6 +676,14 @@ msgid "Friends"
 msgstr "Amigos"
 
 #: apps/core/views.py:29
+msgid "Privacy policy"
+msgstr "Política de privacidade"
+
+#: apps/core/views.py:39
+msgid "Terms of use"
+msgstr "Termos de uso"
+
+#: apps/core/views.py:55
 msgid "Unknown feed filter"
 msgstr "Filtro de feed desconhecido"
 
@@ -1178,6 +1207,39 @@ msgstr "notificação"
 msgid "notifications"
 msgstr "notificações"
 
+#: templates/accounts/delete-account.html:4
+#: templates/accounts/delete-account.html:8
+#: templates/accounts/profile-edit.html:18
+msgid "Delete my account"
+msgstr "Excluir minha conta"
+
+#: templates/accounts/delete-account.html:9
+msgid ""
+"This cannot be undone. Your unlocks, points, leaderboard entries, comments, "
+"follows and notifications are deleted, and your email, password and bio are "
+"wiped."
+msgstr ""
+"Não dá para desfazer. Seus desbloqueios, pontos, entradas em leaderboards, "
+"comentários, pessoas seguidas e notificações são apagados, e seu e-mail, "
+"senha e bio são removidos."
+
+#: templates/accounts/delete-account.html:10
+msgid ""
+"The achievements, code notes and leaderboards you made stay on the site for "
+"the players who use them, credited to a deleted user instead of your name."
+msgstr ""
+"As conquistas, anotações de código e leaderboards que você criou continuam "
+"no site para os jogadores que as usam, creditadas a um usuário excluído em "
+"vez do seu nome."
+
+#: templates/accounts/delete-account.html:14
+msgid "Delete my account for good"
+msgstr "Excluir minha conta de vez"
+
+#: templates/accounts/delete-account.html:17
+msgid "Keep my account"
+msgstr "Manter minha conta"
+
 #: templates/accounts/friends.html:4 templates/accounts/friends.html:9
 #, python-format
 msgid "%(username)s's friends"
@@ -1206,7 +1268,7 @@ msgstr "Nenhum seguidor ainda"
 #: templates/accounts/login.html:4 templates/accounts/login.html:8
 #: templates/accounts/login.html:12
 #: templates/accounts/password-reset-complete.html:9
-#: templates/accounts/register.html:14
+#: templates/accounts/register.html:16
 #: templates/accounts/verify-email-invalid.html:10
 msgid "Log in"
 msgstr "Entrar"
@@ -1225,7 +1287,7 @@ msgid "No account yet?"
 msgstr "Ainda não tem conta?"
 
 #: templates/accounts/login.html:16 templates/accounts/register.html:4
-#: templates/accounts/register.html:12 templates/components/site-menu.html:26
+#: templates/accounts/register.html:14 templates/components/site-menu.html:26
 msgid "Register"
 msgstr "Cadastrar"
 
@@ -1668,6 +1730,7 @@ msgstr "Prêmios"
 #: templates/accounts/profile.html:31 templates/base.html:65
 #: templates/components/site-menu.html:8 templates/games/list.html:4
 #: templates/games/list.html:9 templates/home.html:7
+#: templates/legal/terms.html:37
 msgid "Games"
 msgstr "Jogos"
 
@@ -1698,7 +1761,16 @@ msgstr[1] ""
 msgid "Create account"
 msgstr "Criar conta"
 
-#: templates/accounts/register.html:14
+#: templates/accounts/register.html:13
+#, python-format
+msgid ""
+"Read the <a href=\"%(terms_url)s\" class=\"text-brand\">Terms of use</a> and "
+"the <a href=\"%(privacy_url)s\" class=\"text-brand\">Privacy policy</a>."
+msgstr ""
+"Leia os <a href=\"%(terms_url)s\" class=\"text-brand\">Termos de uso</a> e a "
+"<a href=\"%(privacy_url)s\" class=\"text-brand\">Política de privacidade</a>."
+
+#: templates/accounts/register.html:16
 msgid "Already have an account?"
 msgstr "Já tem uma conta?"
 
@@ -1978,6 +2050,14 @@ msgstr "Como começar"
 #: templates/base.html:69 templates/components/site-menu.html:13
 msgid "Docs"
 msgstr "Documentação"
+
+#: templates/base.html:70
+msgid "Privacy"
+msgstr "Privacidade"
+
+#: templates/base.html:71
+msgid "Terms"
+msgstr "Termos"
 
 #: templates/comments/partials/thread.html:7
 #, python-format
@@ -3454,6 +3534,345 @@ msgstr "Páginas do placar"
 msgid "you"
 msgstr "você"
 
+#: templates/legal/layout.html:13
+#, python-format
+msgid "Last updated on <time datetime=\"%(iso)s\">%(date)s</time>."
+msgstr "Atualizado em <time datetime=\"%(iso)s\">%(date)s</time>."
+
+#: templates/legal/privacy.html:6
+msgid "Who we are"
+msgstr "Quem somos"
+
+#: templates/legal/privacy.html:7
+msgid ""
+"RetroPlatinas is a community site of retro game achievements. Its operator "
+"is the controller of the personal data described here, under Brazil's "
+"General Data Protection Law (LGPD, Law 13.709/2018)."
+msgstr ""
+"O RetroPlatinas é um site comunitário de conquistas de jogos retrô. Quem o "
+"opera é o controlador dos dados pessoais descritos aqui, nos termos da Lei "
+"Geral de Proteção de Dados (LGPD, Lei 13.709/2018)."
+
+#: templates/legal/privacy.html:8
+#, python-format
+msgid ""
+"For any request about your data, write to <a href=\"mailto:"
+"%(contact_email)s\" class=\"text-brand\">%(contact_email)s</a>."
+msgstr ""
+"Para qualquer pedido sobre seus dados, escreva para <a href=\"mailto:"
+"%(contact_email)s\" class=\"text-brand\">%(contact_email)s</a>."
+
+#: templates/legal/privacy.html:12
+msgid "What we collect"
+msgstr "O que coletamos"
+
+#: templates/legal/privacy.html:14
+msgid ""
+"Account: your username, email address and password (stored only as a hash), "
+"and the bio you write."
+msgstr ""
+"Conta: seu nome de usuário, e-mail e senha (guardada só como hash), e a bio "
+"que você escreve."
+
+#: templates/legal/privacy.html:15
+msgid ""
+"Play: what the emulator reports while you play — the achievements you unlock "
+"and in which mode, leaderboard entries, the games you play, your play time "
+"and the rich presence line."
+msgstr ""
+"Jogo: o que o emulador informa enquanto você joga — as conquistas que você "
+"desbloqueia e em qual modo, entradas em leaderboards, os jogos que você "
+"joga, seu tempo de jogo e a linha de rich presence."
+
+#: templates/legal/privacy.html:16
+msgid ""
+"Contributions: the achievements, code notes, leaderboards and comments you "
+"write."
+msgstr ""
+"Contribuições: as conquistas, anotações de código, leaderboards e "
+"comentários que você escreve."
+
+#: templates/legal/privacy.html:17
+msgid ""
+"Security: the network address of a failed login, kept for 15 minutes to "
+"block password guessing, and the records the anti-cheat checks flag."
+msgstr ""
+"Segurança: o endereço de rede de uma tentativa de login que falhou, guardado "
+"por 15 minutos para barrar quem tenta adivinhar senhas, e os registros que "
+"as verificações anti-cheat sinalizam."
+
+#: templates/legal/privacy.html:22
+msgid "Why we use it"
+msgstr "Para que usamos"
+
+#: templates/legal/privacy.html:24
+msgid ""
+"To run the service you signed up for: your account, your progress, the "
+"rankings and the sets (LGPD art. 7, V)."
+msgstr ""
+"Para prestar o serviço em que você se cadastrou: sua conta, seu progresso, "
+"os rankings e os sets (LGPD, art. 7º, V)."
+
+#: templates/legal/privacy.html:25
+msgid ""
+"To keep the site safe and the rankings fair: login limits and the anti-cheat "
+"checks (legitimate interest, LGPD art. 7, IX)."
+msgstr ""
+"Para manter o site seguro e os rankings justos: limites de login e "
+"verificações anti-cheat (legítimo interesse, LGPD, art. 7º, IX)."
+
+#: templates/legal/privacy.html:26
+msgid ""
+"Your email only confirms your account and resets your password. We send no "
+"newsletters or advertising."
+msgstr ""
+"Seu e-mail só serve para confirmar sua conta e redefinir sua senha. Não "
+"enviamos newsletters nem publicidade."
+
+#: templates/legal/privacy.html:31
+msgid "What is public"
+msgstr "O que é público"
+
+#: templates/legal/privacy.html:32
+msgid ""
+"Your profile is public: your username, bio, avatar, points, rank, unlocks, "
+"recent games and the players you follow, as are your comments and "
+"contributions. Your email address and password are never shown."
+msgstr ""
+"Seu perfil é público: nome de usuário, bio, avatar, pontos, posição no "
+"ranking, desbloqueios, jogos recentes e quem você segue, assim como seus "
+"comentários e contribuições. Seu e-mail e sua senha nunca aparecem."
+
+#: templates/legal/privacy.html:36
+msgid "Who else sees it"
+msgstr "Com quem compartilhamos"
+
+#: templates/legal/privacy.html:37
+msgid ""
+"We do not sell or rent personal data. Only the providers the site needs to "
+"work handle it on our behalf: the server hosting and the service that sends "
+"our emails."
+msgstr ""
+"Não vendemos nem alugamos dados pessoais. Só os fornecedores de que o site "
+"precisa para funcionar os tratam em nosso nome: a hospedagem do servidor e o "
+"serviço que envia nossos e-mails."
+
+#: templates/legal/privacy.html:41
+msgid "How long we keep it"
+msgstr "Por quanto tempo guardamos"
+
+#: templates/legal/privacy.html:42
+msgid ""
+"As long as your account exists. When you delete it, your unlocks, points, "
+"leaderboard entries, comments, follows and notifications are deleted and "
+"your email, password and bio are wiped. The achievements, code notes and "
+"leaderboards you made stay on the site, credited to a deleted user (see the "
+"Terms of use)."
+msgstr ""
+"Enquanto sua conta existir. Quando você a exclui, seus desbloqueios, pontos, "
+"entradas em leaderboards, comentários, pessoas seguidas e notificações são "
+"apagados, e seu e-mail, senha e bio são removidos. As conquistas, anotações "
+"de código e leaderboards que você criou continuam no site, creditadas a um "
+"usuário excluído (veja os Termos de uso)."
+
+#: templates/legal/privacy.html:46
+msgid "Your rights"
+msgstr "Seus direitos"
+
+#: templates/legal/privacy.html:47
+msgid ""
+"The LGPD (art. 18) gives you the right to confirm we process your data, to "
+"access, correct, delete and port it, and to know who it is shared with."
+msgstr ""
+"A LGPD (art. 18) garante a você o direito de confirmar que tratamos seus "
+"dados, de acessá-los, corrigi-los, excluí-los e levá-los para outro serviço, "
+"e de saber com quem eles são compartilhados."
+
+#: templates/legal/privacy.html:49
+msgid ""
+"Your profile shows your data, and its edit page corrects your bio; staff "
+"correct anything else on request."
+msgstr ""
+"Seu perfil mostra seus dados, e a página de edição corrige sua bio; a equipe "
+"corrige o resto quando você pedir."
+
+#: templates/legal/privacy.html:50
+msgid "Delete your account yourself from your profile's edit page."
+msgstr "Exclua sua conta você mesmo, pela página de edição do seu perfil."
+
+#: templates/legal/privacy.html:51
+#, python-format
+msgid ""
+"For a copy of your data or any other request, write to <a href=\"mailto:"
+"%(contact_email)s\" class=\"text-brand\">%(contact_email)s</a>."
+msgstr ""
+"Para receber uma cópia dos seus dados ou fazer qualquer outro pedido, "
+"escreva para <a href=\"mailto:%(contact_email)s\" class=\"text-"
+"brand\">%(contact_email)s</a>."
+
+#: templates/legal/privacy.html:56
+msgid "Cookies"
+msgstr "Cookies"
+
+#: templates/legal/privacy.html:57
+msgid ""
+"Only the cookies the site needs: one that keeps you logged in, one that "
+"protects forms against forgery and one that remembers the language you "
+"chose. No analytics, no advertising, no tracking."
+msgstr ""
+"Só os cookies de que o site precisa: um que mantém você logado, um que "
+"protege os formulários contra falsificação e um que lembra o idioma "
+"escolhido. Nada de analytics, publicidade ou rastreamento."
+
+#: templates/legal/privacy.html:61
+msgid "Children"
+msgstr "Crianças"
+
+#: templates/legal/privacy.html:62
+msgid ""
+"Accounts are for people aged 13 or older; from 13 to 17, with the knowledge "
+"of a parent or guardian. If we learn an account belongs to someone under 13, "
+"we delete it."
+msgstr ""
+"As contas são para pessoas com 13 anos ou mais; dos 13 aos 17, com o "
+"conhecimento de um dos pais ou responsável. Se soubermos que uma conta é de "
+"alguém com menos de 13 anos, nós a excluímos."
+
+#: templates/legal/privacy.html:66
+msgid "Changes"
+msgstr "Mudanças"
+
+#: templates/legal/privacy.html:67
+msgid ""
+"When this policy changes in substance, the date at the top of this page "
+"changes."
+msgstr ""
+"Quando esta política mudar de forma relevante, a data no topo desta página "
+"muda."
+
+#: templates/legal/terms.html:6
+msgid "Using RetroPlatinas"
+msgstr "Usando o RetroPlatinas"
+
+#: templates/legal/terms.html:7
+msgid ""
+"By creating an account you accept these terms and the Privacy policy. "
+"RetroPlatinas is a free community project: it can change, pause or end "
+"features at any time, and it comes without guarantees."
+msgstr ""
+"Ao criar uma conta, você aceita estes termos e a Política de privacidade. O "
+"RetroPlatinas é um projeto comunitário e gratuito: pode mudar, pausar ou "
+"encerrar funcionalidades a qualquer momento, e não oferece garantias."
+
+#: templates/legal/terms.html:11
+msgid "Your account"
+msgstr "Sua conta"
+
+#: templates/legal/terms.html:13
+msgid ""
+"You must be 13 or older; from 13 to 17, with the knowledge of a parent or "
+"guardian."
+msgstr ""
+"Você precisa ter 13 anos ou mais; dos 13 aos 17, com o conhecimento de um "
+"dos pais ou responsável."
+
+#: templates/legal/terms.html:14
+msgid ""
+"Keep your password to yourself: what is done with your account is your "
+"responsibility."
+msgstr ""
+"Não compartilhe sua senha: o que for feito com a sua conta é "
+"responsabilidade sua."
+
+#: templates/legal/terms.html:15
+msgid "You can delete your account at any time from your profile's edit page."
+msgstr ""
+"Você pode excluir sua conta a qualquer momento pela página de edição do seu "
+"perfil."
+
+#: templates/legal/terms.html:20
+msgid "Fair play"
+msgstr "Jogo limpo"
+
+#: templates/legal/terms.html:21
+msgid ""
+"Achievements count only when earned by playing. Do not unlock them with "
+"memory editors, cheat codes in hardcore mode, forged requests or anything "
+"else that skips the game."
+msgstr ""
+"Conquistas só valem quando conquistadas jogando. Não as desbloqueie com "
+"editores de memória, códigos de trapaça no modo hardcore, requisições "
+"forjadas ou qualquer outra coisa que pule o jogo."
+
+#: templates/legal/terms.html:22
+msgid ""
+"The anti-cheat checks flag suspicious activity for staff review. Staff may "
+"remove unlocks and leaderboard entries that were not earned, and suspend "
+"accounts that keep cheating."
+msgstr ""
+"As verificações anti-cheat sinalizam atividades suspeitas para a equipe "
+"revisar. A equipe pode remover desbloqueios e entradas em leaderboards que "
+"não foram conquistados, e suspender contas que insistirem em trapacear."
+
+#: templates/legal/terms.html:26
+msgid "What you create"
+msgstr "O que você cria"
+
+#: templates/legal/terms.html:27
+msgid ""
+"The achievements, code notes, leaderboards and rich presence you write stay "
+"yours. By publishing them you grant RetroPlatinas a free, non-exclusive and "
+"perpetual license to show, adapt and keep them on the site, also after you "
+"delete your account, so the players who earned them keep their progress."
+msgstr ""
+"As conquistas, anotações de código, leaderboards e rich presence que você "
+"escreve continuam sendo suas. Ao publicá-las, você concede ao RetroPlatinas "
+"uma licença gratuita, não exclusiva e perpétua para exibi-las, adaptá-las e "
+"mantê-las no site, inclusive depois que você excluir sua conta, para que os "
+"jogadores que as conquistaram não percam o progresso."
+
+#: templates/legal/terms.html:28
+msgid ""
+"Publish only what you wrote or may share, and nothing that breaks the law."
+msgstr ""
+"Publique só o que você escreveu ou tem permissão para compartilhar, e nada "
+"que viole a lei."
+
+#: templates/legal/terms.html:32
+msgid "Conduct"
+msgstr "Conduta"
+
+#: templates/legal/terms.html:33
+msgid ""
+"Be respectful in comments, usernames, bios and achievement texts: no "
+"harassment, hate, spam or illegal content. Staff may remove such content and "
+"suspend accounts that post it."
+msgstr ""
+"Seja respeitoso em comentários, nomes de usuário, bios e textos de "
+"conquistas: nada de assédio, discurso de ódio, spam ou conteúdo ilegal. A "
+"equipe pode remover esse conteúdo e suspender as contas que o publicarem."
+
+#: templates/legal/terms.html:38
+msgid ""
+"RetroPlatinas does not host or distribute games, discs or BIOS files. Play "
+"your own copies."
+msgstr ""
+"O RetroPlatinas não hospeda nem distribui jogos, discos ou arquivos de BIOS. "
+"Jogue suas próprias cópias."
+
+#: templates/legal/terms.html:42
+msgid "Contact"
+msgstr "Contato"
+
+#: templates/legal/terms.html:43
+#, python-format
+msgid ""
+"Questions about these terms: <a href=\"mailto:%(contact_email)s\" "
+"class=\"text-brand\">%(contact_email)s</a>."
+msgstr ""
+"Dúvidas sobre estes termos: <a href=\"mailto:%(contact_email)s\" "
+"class=\"text-brand\">%(contact_email)s</a>."
+
 #: templates/notifications/list.html:4 templates/notifications/list.html:9
 #: templates/notifications/partials/bell.html:14
 #: templates/notifications/partials/bell.html:18
@@ -3584,9 +4003,6 @@ msgstr[1] "%(unread)s notificações não lidas"
 #~ msgctxt "achievement section"
 #~ msgid "Verified"
 #~ msgstr "Verificadas"
-
-#~ msgid "Your drafts"
-#~ msgstr "Seus rascunhos"
 
 #~ msgid "Unknown achievement status choice"
 #~ msgstr "Escolha de status de conquista desconhecida"

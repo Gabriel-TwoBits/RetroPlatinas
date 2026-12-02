@@ -3,6 +3,7 @@ from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
+from apps.accounts.deletion import DELETED_USERNAME_PREFIX
 from apps.accounts.models import BIO_MAX_LENGTH, User
 from apps.accounts.throttling import login_locked
 from apps.accounts.verification import unverified_login
@@ -10,10 +11,22 @@ from apps.accounts.verification import unverified_login
 
 class RegistrationForm(UserCreationForm):
     email = forms.EmailField(required=True)
+    accept_terms = forms.BooleanField(
+        required=True,
+        label=_("I am 13 or older and accept the Terms of use and the Privacy policy."),
+    )
 
     class Meta:
         model = User
         fields = ("username", "email", "password1", "password2")
+
+    def clean_username(self):
+        # None once Django has refused the name as taken.
+        username = super().clean_username()
+        if username and username.lower().startswith(DELETED_USERNAME_PREFIX):
+            raise forms.ValidationError(_("This username is reserved."))
+        else:
+            return username
 
     def clean_email(self):
         email = self.cleaned_data["email"]
@@ -44,6 +57,23 @@ class LoginForm(AuthenticationForm):
             return ValidationError(self.error_messages["unverified"], code="unverified")
         else:
             return super().get_invalid_login_error()
+
+
+class DeleteAccountForm(forms.Form):
+    password = forms.CharField(
+        label=_("Your password"), strip=False, widget=forms.PasswordInput(render_value=False)
+    )
+
+    def __init__(self, user, *args, **kwargs):
+        self.user = user
+        super().__init__(*args, **kwargs)
+
+    def clean_password(self):
+        password = self.cleaned_data["password"]
+        if not self.user.check_password(password):
+            raise forms.ValidationError(_("The password is not right."))
+        else:
+            return password
 
 
 class ResendVerificationForm(forms.Form):

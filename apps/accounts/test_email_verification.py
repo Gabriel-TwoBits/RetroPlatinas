@@ -10,6 +10,7 @@ User = get_user_model()
 PASSWORD = "very-strong-pw-1"
 VERIFY_LINK = re.compile(r"https?://[^/\s]+(/verify-email/[^/\s]+/[^/\s]+/)")
 SIGN_UP = {
+    "accept_terms": "on",
     "username": "alice",
     "email": "alice@example.com",
     "password1": PASSWORD,

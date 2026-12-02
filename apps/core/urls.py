@@ -7,6 +7,8 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("feed/", views.feed, name="feed"),
     path("feed/list/", views.feed_list, name="feed_list"),
+    path("privacy/", views.privacy, name="privacy"),
+    path("terms/", views.terms, name="terms"),
     path("docs/", views.docs_index, name="docs"),
     # Named on its own: the home, the feed and the profile link the guide.
     path(

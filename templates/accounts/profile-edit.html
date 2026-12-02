@@ -14,5 +14,8 @@
   <div class="mt-6 border-t border-line pt-4 text-sm text-txt-muted">
     <a href="{% url 'user_detail' profile_user.username %}" class="text-brand">{% trans "Back to your profile" %}</a>
   </div>
+  <div class="mt-6 border-t border-line pt-4 text-sm">
+    <a href="{% url 'delete_account' profile_user.username %}" class="text-danger">{% trans "Delete my account" %}</a>
+  </div>
 </div>
 {% endblock %}

@@ -1,5 +1,5 @@
 from django.contrib import messages
-from django.contrib.auth import get_user_model, login
+from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import InvalidPage
@@ -8,7 +8,13 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
-from apps.accounts.forms import ProfileForm, RegistrationForm, ResendVerificationForm
+from apps.accounts.deletion import anonymize
+from apps.accounts.forms import (
+    DeleteAccountForm,
+    ProfileForm,
+    RegistrationForm,
+    ResendVerificationForm,
+)
 from apps.accounts.friends import follow_context, friends_context
 from apps.accounts.models import Friendship
 from apps.accounts.profile import VALID_TABS, profile_context
@@ -142,6 +148,26 @@ def edit_profile(request, username):
     return render(
         request, "accounts/profile-edit.html", {"form": form, "profile_user": profile_user}
     )
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def delete_account(request, username):
+    profile_user = get_object_or_404(User, username=username)
+    if request.user.pk != profile_user.pk:
+        raise PermissionDenied("Only the owner deletes an account.")
+    form = DeleteAccountForm(profile_user, request.POST or None)
+    if form.is_valid():
+        anonymize(profile_user)
+        logout(request)
+        messages.success(request, gettext("Your account was deleted."))
+        return redirect("/")
+    else:
+        return render(
+            request,
+            "accounts/delete-account.html",
+            {"form": form, "profile_user": profile_user},
+        )
 
 
 def _ranking_page_number(request):

@@ -26,6 +26,7 @@ def test_register_creates_an_unverified_user_without_logging_in(client):
             "email": "alice@example.com",
             "password1": "very-strong-pw-1",
             "password2": "very-strong-pw-1",
+            "accept_terms": "on",
         },
     )
     assert resp.status_code == 302
