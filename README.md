@@ -68,6 +68,10 @@ http://localhost:8000/admin/ → log in with the superuser created above.
 
 - **Failed logins:** five wrong passwords for one username from one address lock that pair out
   for 15 minutes, on the site, the admin and the emulator's `login2` alike.
+- **Email confirmation:** an account signed up on the site cannot log in (site or emulator)
+  until its owner follows the link mailed at sign-up; *Didn't get the confirmation email?* on
+  the login page mails a new one. Accounts made by `createsuperuser`, the admin or a command
+  start confirmed, and staff can tick *email verified* in the admin.
 - **Forgotten passwords:** *Forgot your password?* on the login page mails a one-time link. In
   development every email is printed to the `web` container's console
   (`podman-compose logs web`) instead of being sent. A deploy sets `DJANGO_EMAIL_BACKEND` and
