@@ -80,8 +80,8 @@ http://localhost:8000/admin/ → log in with the superuser created above.
   name `PRIVACY_CONTACT_EMAIL` as the address for data requests. Production refuses to start
   without it; never commit a real address.
 - **Deleting an account:** *Delete my account* on the profile's edit page asks for the password,
-  then deletes the player's unlocks, leaderboard entries, comments, tickets, follows,
-  notifications and play records and wipes the account, which stays inactive as
+  then deletes the player's unlocks, leaderboard entries, comments, tickets, set requests,
+  follows, notifications and play records and wipes the account, which stays inactive as
   `deleted-user-<id>` so the achievements, code notes and leaderboards it authored keep an
   author. Sign-up refuses that prefix.
 
@@ -321,6 +321,14 @@ page (`/games/<id>/achievements/<aid>/`). Logged-in users add one with
 characters); only its author or staff delete it with `POST /comments/<id>/delete/`, and another
 user gets 403. Official and unofficial achievements take comments alike; staff also moderate
 every comment in the admin.
+
+## Set requests
+
+A core game whose set has no official achievement yet shows *Request a set* in its header
+(`POST /games/<id>/request-set/`, withdrawn with `POST /games/<id>/withdraw-set-request/`). Each
+player holds 5 pending requests plus one per 2,500 points; a request stops counting once its game
+gets an official achievement. `/games/requested/` lists the 100 most requested games still
+without a set, linked from the games list.
 
 ## Tickets
 
