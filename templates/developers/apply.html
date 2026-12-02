@@ -6,7 +6,7 @@
 {% block content %}
 <div class="mx-auto max-w-2xl px-4 py-10">
   <h1 class="border-b border-line2 pb-3 font-display text-2xl font-bold text-txt">{% trans "Become a developer" %}</h1>
-  <p class="mt-4 text-sm leading-relaxed text-txt-muted">{% trans "Anyone logged in writes unofficial achievements. Developers also claim a game, so the community knows who is building its set. Staff review each application." %}</p>
+  <p class="mt-4 text-sm leading-relaxed text-txt-muted">{% trans "Anyone logged in writes unofficial achievements for a game nobody claimed. A developer claims a game for three months: while the claim lasts, only they, their collaborators and staff add achievements to it. Staff review each application." %}</p>
 
   {% if user.is_developer %}
     <p class="mt-6 border-l-2 border-brand-dim py-1 pl-3 text-sm text-txt-muted">{% trans "You are a developer." %}</p>
