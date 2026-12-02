@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 14:59-0300\n"
+"POT-Creation-Date: 2026-12-02 15:04-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -512,27 +512,27 @@ msgstr "O rcheevos não consegue interpretar esta condição: %(reason)s."
 msgid "Achievement saved."
 msgstr "Conquista salva."
 
-#: apps/achievements/views.py:154
+#: apps/achievements/views.py:155
 msgid "Achievement reverted."
 msgstr "Conquista revertida."
 
-#: apps/achievements/views.py:213
+#: apps/achievements/views.py:214
 msgid "Invalid code note search"
 msgstr "Busca de anotações de código inválida"
 
-#: apps/achievements/views.py:249
+#: apps/achievements/views.py:250
 msgid "This game already has a note at this address: edit it."
 msgstr "Este jogo já tem uma anotação neste endereço: edite-a."
 
-#: apps/achievements/views.py:253
+#: apps/achievements/views.py:254
 msgid "Code note added."
 msgstr "Anotação de código adicionada."
 
-#: apps/achievements/views.py:271
+#: apps/achievements/views.py:272
 msgid "Code note saved."
 msgstr "Anotação de código salva."
 
-#: apps/achievements/views.py:283
+#: apps/achievements/views.py:284
 msgid "Code note deleted."
 msgstr "Anotação de código excluída."
 
@@ -1548,6 +1548,10 @@ msgstr "ticket"
 msgid "tickets"
 msgstr "tickets"
 
+#: apps/tickets/views.py:76
+msgid "Unknown ticket state"
+msgstr "Estado de ticket desconhecido"
+
 #: templates/accounts/delete-account.html:4
 #: templates/accounts/delete-account.html:8
 #: templates/accounts/profile-edit.html:18
@@ -2076,7 +2080,7 @@ msgstr "Prêmios"
 #: templates/accounts/profile.html:31 templates/base.html:65
 #: templates/components/site-menu.html:8 templates/games/list.html:4
 #: templates/games/list.html:9 templates/home.html:7
-#: templates/legal/terms.html:37 templates/set_requests/most-requested.html:9
+#: templates/legal/terms.html:37 templates/set-requests/most-requested.html:9
 msgid "Games"
 msgstr "Jogos"
 
@@ -3665,8 +3669,8 @@ msgstr ""
 "todos os jogos. Busque pelo título ou filtre a lista por console e tamanho "
 "do set."
 
-#: templates/games/list.html:11 templates/set_requests/most-requested.html:4
-#: templates/set_requests/most-requested.html:10
+#: templates/games/list.html:11 templates/set-requests/most-requested.html:4
+#: templates/set-requests/most-requested.html:10
 msgid "Most requested sets"
 msgstr "Sets mais pedidos"
 
@@ -4403,7 +4407,7 @@ msgid_plural "%(unread)s unread notifications"
 msgstr[0] "%(unread)s notificação não lida"
 msgstr[1] "%(unread)s notificações não lidas"
 
-#: templates/set_requests/most-requested.html:11
+#: templates/set-requests/most-requested.html:11
 msgid ""
 "The games players most want achievements for. Ask for a set on a game's "
 "page; each player holds a few requests, more as they earn points."
@@ -4412,51 +4416,51 @@ msgstr ""
 "página do jogo; cada jogador tem alguns pedidos, e ganha mais conforme soma "
 "pontos."
 
-#: templates/set_requests/most-requested.html:21
+#: templates/set-requests/most-requested.html:21
 #, python-format
 msgid "%(shown)s request"
 msgid_plural "%(shown)s requests"
 msgstr[0] "%(shown)s pedido"
 msgstr[1] "%(shown)s pedidos"
 
-#: templates/set_requests/most-requested.html:26
+#: templates/set-requests/most-requested.html:26
 msgid "No set requested yet"
 msgstr "Nenhum set pedido ainda"
 
-#: templates/set_requests/partials/request-control.html:9
+#: templates/set-requests/partials/request-control.html:9
 msgid "No set yet. Nobody has asked for one."
 msgstr "Ainda sem set. Ninguém pediu um ainda."
 
-#: templates/set_requests/partials/request-control.html:9
+#: templates/set-requests/partials/request-control.html:9
 #, python-format
 msgid "No set yet. %(shown)s player asked for one."
 msgid_plural "No set yet. %(shown)s players asked for one."
 msgstr[0] "Ainda sem set. %(shown)s jogador pediu um."
 msgstr[1] "Ainda sem set. %(shown)s jogadores pediram um."
 
-#: templates/set_requests/partials/request-control.html:14
+#: templates/set-requests/partials/request-control.html:14
 msgid "Request a set"
 msgstr "Pedir um set"
 
-#: templates/set_requests/partials/request-control.html:19
+#: templates/set-requests/partials/request-control.html:19
 msgid "Withdraw my request"
 msgstr "Retirar meu pedido"
 
-#: templates/set_requests/partials/request-control.html:22
+#: templates/set-requests/partials/request-control.html:22
 msgid "You have no set requests left: withdraw one, or earn points for more."
 msgstr ""
 "Você não tem mais pedidos de set: retire um ou ganhe pontos para ter mais."
 
-#: templates/set_requests/partials/request-control.html:24
+#: templates/set-requests/partials/request-control.html:24
 msgid "Log in to request a set"
 msgstr "Entre para pedir um set"
 
-#: templates/set_requests/partials/request-control.html:27
+#: templates/set-requests/partials/request-control.html:27
 #, python-format
 msgid "%(remaining)s of %(allowance)s requests left"
 msgstr "%(remaining)s de %(allowance)s pedidos disponíveis"
 
-#: templates/set_requests/partials/request-control.html:29
+#: templates/set-requests/partials/request-control.html:29
 msgid "Most requested"
 msgstr "Mais pedidos"
 
@@ -4638,9 +4642,6 @@ msgstr "Entre para reportar um problema"
 #~ msgctxt "achievement section"
 #~ msgid "Verified"
 #~ msgstr "Verificadas"
-
-#~ msgid "Unknown achievement status choice"
-#~ msgstr "Escolha de status de conquista desconhecida"
 
 #~ msgid "From draft to published"
 #~ msgstr "Do rascunho à publicação"

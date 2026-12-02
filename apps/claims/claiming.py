@@ -75,8 +75,13 @@ def _close_lapsed(claims):
 
 @transaction.atomic
 def claim_game(user, game):
-    if not may_claim(user):
+    if may_claim(user):
+        return _claim_free_game(user, game)
+    else:
         raise ClaimRefused(REFUSED_NOT_DEVELOPER)
+
+
+def _claim_free_game(user, game):
     # The game's and the user's rows are locked: two claims cannot both take the game, nor a
     # developer's last free claim.
     list(Game.objects.select_for_update().filter(pk=game.pk).values_list("pk"))

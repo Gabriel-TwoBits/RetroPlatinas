@@ -48,7 +48,8 @@ def unverified_login(username, password):
     """Whether `username` and `password` are right but the account still awaits its email."""
     if not username or not password:
         return False
-    user = User._default_manager.filter(
-        username=username, email_verified=False, is_active=True
-    ).first()
-    return user is not None and user.check_password(password)
+    else:
+        user = User._default_manager.filter(
+            username=username, email_verified=False, is_active=True
+        ).first()
+        return user is not None and user.check_password(password)

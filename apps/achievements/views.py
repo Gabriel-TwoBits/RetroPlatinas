@@ -95,6 +95,7 @@ def achievement_detail(request, game_id, achievement_id):
             "players": stats.game_players(session_game(achievement.game)).count(),
             "editable": can_edit(request.user, achievement.author_id),
             "thread": thread(achievement, request.user),
+            # TRADEOFF: every ticket on the page; paginate if an achievement gathers hundreds.
             "tickets": achievement.tickets.open_first().select_related("reporter"),
             "can_report": can_report(request.user, achievement),
         },

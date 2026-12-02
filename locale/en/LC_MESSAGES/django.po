@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 14:59-0300\n"
+"POT-Creation-Date: 2026-12-02 15:04-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -496,27 +496,27 @@ msgstr ""
 msgid "Achievement saved."
 msgstr ""
 
-#: apps/achievements/views.py:154
+#: apps/achievements/views.py:155
 msgid "Achievement reverted."
 msgstr ""
 
-#: apps/achievements/views.py:213
+#: apps/achievements/views.py:214
 msgid "Invalid code note search"
 msgstr ""
 
-#: apps/achievements/views.py:249
+#: apps/achievements/views.py:250
 msgid "This game already has a note at this address: edit it."
 msgstr ""
 
-#: apps/achievements/views.py:253
+#: apps/achievements/views.py:254
 msgid "Code note added."
 msgstr ""
 
-#: apps/achievements/views.py:271
+#: apps/achievements/views.py:272
 msgid "Code note saved."
 msgstr ""
 
-#: apps/achievements/views.py:283
+#: apps/achievements/views.py:284
 msgid "Code note deleted."
 msgstr ""
 
@@ -1493,6 +1493,10 @@ msgstr ""
 msgid "tickets"
 msgstr ""
 
+#: apps/tickets/views.py:76
+msgid "Unknown ticket state"
+msgstr ""
+
 #: templates/accounts/delete-account.html:4
 #: templates/accounts/delete-account.html:8
 #: templates/accounts/profile-edit.html:18
@@ -2006,7 +2010,7 @@ msgstr ""
 #: templates/accounts/profile.html:31 templates/base.html:65
 #: templates/components/site-menu.html:8 templates/games/list.html:4
 #: templates/games/list.html:9 templates/home.html:7
-#: templates/legal/terms.html:37 templates/set_requests/most-requested.html:9
+#: templates/legal/terms.html:37 templates/set-requests/most-requested.html:9
 msgid "Games"
 msgstr ""
 
@@ -3317,8 +3321,8 @@ msgid ""
 "size."
 msgstr ""
 
-#: templates/games/list.html:11 templates/set_requests/most-requested.html:4
-#: templates/set_requests/most-requested.html:10
+#: templates/games/list.html:11 templates/set-requests/most-requested.html:4
+#: templates/set-requests/most-requested.html:10
 msgid "Most requested sets"
 msgstr ""
 
@@ -3958,56 +3962,56 @@ msgid_plural "%(unread)s unread notifications"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/set_requests/most-requested.html:11
+#: templates/set-requests/most-requested.html:11
 msgid ""
 "The games players most want achievements for. Ask for a set on a game's "
 "page; each player holds a few requests, more as they earn points."
 msgstr ""
 
-#: templates/set_requests/most-requested.html:21
+#: templates/set-requests/most-requested.html:21
 #, python-format
 msgid "%(shown)s request"
 msgid_plural "%(shown)s requests"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/set_requests/most-requested.html:26
+#: templates/set-requests/most-requested.html:26
 msgid "No set requested yet"
 msgstr ""
 
-#: templates/set_requests/partials/request-control.html:9
+#: templates/set-requests/partials/request-control.html:9
 msgid "No set yet. Nobody has asked for one."
 msgstr ""
 
-#: templates/set_requests/partials/request-control.html:9
+#: templates/set-requests/partials/request-control.html:9
 #, python-format
 msgid "No set yet. %(shown)s player asked for one."
 msgid_plural "No set yet. %(shown)s players asked for one."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/set_requests/partials/request-control.html:14
+#: templates/set-requests/partials/request-control.html:14
 msgid "Request a set"
 msgstr ""
 
-#: templates/set_requests/partials/request-control.html:19
+#: templates/set-requests/partials/request-control.html:19
 msgid "Withdraw my request"
 msgstr ""
 
-#: templates/set_requests/partials/request-control.html:22
+#: templates/set-requests/partials/request-control.html:22
 msgid "You have no set requests left: withdraw one, or earn points for more."
 msgstr ""
 
-#: templates/set_requests/partials/request-control.html:24
+#: templates/set-requests/partials/request-control.html:24
 msgid "Log in to request a set"
 msgstr ""
 
-#: templates/set_requests/partials/request-control.html:27
+#: templates/set-requests/partials/request-control.html:27
 #, python-format
 msgid "%(remaining)s of %(allowance)s requests left"
 msgstr ""
 
-#: templates/set_requests/partials/request-control.html:29
+#: templates/set-requests/partials/request-control.html:29
 msgid "Most requested"
 msgstr ""
 

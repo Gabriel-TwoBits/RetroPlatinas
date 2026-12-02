@@ -1,9 +1,12 @@
+from http import HTTPStatus
+
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.http import HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.utils.translation import gettext
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from apps.achievements.editing import can_edit
@@ -25,7 +28,7 @@ def new_ticket(request, game_id, achievement_id):
     context = {"achievement": achievement, "game": achievement.game}
     form = TicketForm(request.POST or None)
     if not can_report(request.user, achievement):
-        return render(request, "tickets/not-played.html", context, status=403)
+        return render(request, "tickets/not-played.html", context, status=HTTPStatus.FORBIDDEN)
     elif form.is_valid():
         with transaction.atomic():
             ticket = form.save(commit=False)
@@ -70,7 +73,7 @@ def set_ticket_state(request, ticket_id):
     if not can_edit(request.user, ticket.achievement.author_id):
         raise PermissionDenied("Only the achievement's author or staff manage its tickets.")
     elif not form.is_valid():
-        return HttpResponseBadRequest("Unknown ticket state")
+        return HttpResponseBadRequest(gettext("Unknown ticket state"))
     else:
         _change_state(ticket, form.cleaned_data["state"], request.user)
         return redirect(ticket)

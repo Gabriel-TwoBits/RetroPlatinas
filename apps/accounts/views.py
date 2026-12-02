@@ -154,10 +154,10 @@ def edit_profile(request, username):
 @require_http_methods(["GET", "POST"])
 def delete_account(request, username):
     profile_user = get_object_or_404(User, username=username)
+    form = DeleteAccountForm(profile_user, request.POST or None)
     if request.user.pk != profile_user.pk:
         raise PermissionDenied("Only the owner deletes an account.")
-    form = DeleteAccountForm(profile_user, request.POST or None)
-    if form.is_valid():
+    elif form.is_valid():
         anonymize(profile_user)
         logout(request)
         messages.success(request, gettext("Your account was deleted."))
