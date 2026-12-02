@@ -9,7 +9,7 @@
     <ol class="mt-4 flex flex-col gap-6 border-l-2 border-brand-dim pl-4">
       <li>
         <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">1</span>{% trans "Create an account" %}</h3>
-        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Pick a username and a password. They are the same ones you will type into the emulator." %}</p>
+        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Pick a username and a password: they are the same ones you will type into the emulator. Then open the link we email you to confirm the address; until then the account cannot log in." %}</p>
         {% if user.is_authenticated %}
           <p class="mt-1 font-data text-xs text-txt-faint">{% blocktrans with username=user.username %}You're already logged in as {{ username }}.{% endblocktrans %}</p>
         {% else %}

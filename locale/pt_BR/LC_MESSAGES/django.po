@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 12:33-0300\n"
+"POT-Creation-Date: 2026-12-02 12:34-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -2570,11 +2570,13 @@ msgstr "Crie uma conta"
 
 #: templates/docs/getting-started.html:12
 msgid ""
-"Pick a username and a password. They are the same ones you will type into "
-"the emulator."
+"Pick a username and a password: they are the same ones you will type into "
+"the emulator. Then open the link we email you to confirm the address; until "
+"then the account cannot log in."
 msgstr ""
-"Escolha um nome de usuário e uma senha. São os mesmos que você vai digitar "
-"no emulador."
+"Escolha um nome de usuário e uma senha: são os mesmos que você vai digitar "
+"no emulador. Depois, abra o link que enviamos por e-mail para confirmar o "
+"endereço; até lá, a conta não consegue entrar."
 
 #: templates/docs/getting-started.html:14
 #, python-format
