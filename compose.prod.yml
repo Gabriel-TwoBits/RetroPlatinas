@@ -83,11 +83,15 @@ services:
       - -c
       - |
         set -o pipefail
+        # Dumps hold password hashes and emulator tokens: readable by their owner only.
+        umask 077
         while true; do
           until pg_isready -h db -U retroplatinas -q; do sleep 5; done
           dump="/backups/retroplatinas-$$(date +%Y%m%d-%H%M%S).sql.gz"
           # Named as a dump only once pg_dump succeeds, so a failure leaves no empty file behind.
-          if pg_dump -h db -U retroplatinas retroplatinas | gzip > "$$dump.partial"; then
+          # Sessions stay out: a restore signs everyone out instead of reviving stolen cookies.
+          if pg_dump -h db -U retroplatinas --exclude-table-data=django_session retroplatinas \
+            | gzip > "$$dump.partial"; then
             mv "$$dump.partial" "$$dump"
           else
             rm -f "$$dump.partial"
