@@ -338,7 +338,7 @@ every comment in the admin.
 
 A core game whose set has no official achievement yet shows *Request a set* in its header
 (`POST /games/<id>/request-set/`, withdrawn with `POST /games/<id>/withdraw-set-request/`). Each
-player holds 5 pending requests plus one per 2,500 points; a request stops counting once its game
+player holds 1 pending request plus one per 2,500 points; a request stops counting once its game
 gets an official achievement. `/games/requested/` lists the 100 most requested games still
 without a set, linked from the games list.
 

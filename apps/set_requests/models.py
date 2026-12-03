@@ -7,7 +7,7 @@ from apps.achievements.models import Achievement
 from apps.games.models import Game
 
 # Every player may hold this many pending requests, plus one per `POINTS_PER_EXTRA_SET_REQUEST`.
-BASE_SET_REQUESTS = 5
+BASE_SET_REQUESTS = 1
 POINTS_PER_EXTRA_SET_REQUEST = 2500
 
 

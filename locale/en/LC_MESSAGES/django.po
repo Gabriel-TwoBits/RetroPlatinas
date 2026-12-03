@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 18:37-0300\n"
+"POT-Creation-Date: 2026-12-03 19:22-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -4242,7 +4242,7 @@ msgstr[1] ""
 #: templates/set-requests/most-requested.html:11
 msgid ""
 "The games players most want achievements for. Ask for a set on a game's "
-"page. Each player holds a few requests, and gets more as they earn points."
+"page. Each player starts with one request and gets more as they earn points."
 msgstr ""
 
 #: templates/set-requests/most-requested.html:21

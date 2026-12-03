@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 18:37-0300\n"
+"POT-Creation-Date: 2026-12-03 19:22-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -4743,10 +4743,8 @@ msgstr[1] "%(unread)s notificações não lidas"
 #: templates/set-requests/most-requested.html:11
 msgid ""
 "The games players most want achievements for. Ask for a set on a game's "
-"page. Each player holds a few requests, and gets more as they earn points."
-msgstr ""
-"Os jogos que os jogadores mais querem com conquistas. Peça um set na página "
-"do jogo. Cada jogador tem alguns pedidos e ganha mais conforme soma pontos."
+"page. Each player starts with one request and gets more as they earn points."
+msgstr "Os jogos que os jogadores mais querem com conquistas. Peça um set na página do jogo. Cada jogador começa com um pedido e ganha mais conforme soma pontos."
 
 #: templates/set-requests/most-requested.html:21
 #, python-format
