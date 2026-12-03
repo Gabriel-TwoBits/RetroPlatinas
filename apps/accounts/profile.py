@@ -8,10 +8,11 @@ from django.utils import timezone
 from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
+from apps.achievements.models import Achievement
 from apps.core import stats
 from apps.games.models import PlayerGame
 from apps.games.page import SUBSET_ACCENT, SUBSET_SEAL
-from apps.images.catalog import avatar_path, badge_path
+from apps.images.catalog import avatar_path, badge_path, versioned_game_icon_path
 
 VALID_TABS = ["overview", "awards", "games", "progress"]
 
@@ -20,7 +21,6 @@ RECENT_GAMES_SHOWN = 5
 AWARDS_SHOWN = 24
 DESKTOP_ICON_CELLS = 40
 MOBILE_ICON_CELLS = 14
-INITIALS_LETTERS = 2
 TOTAL_TAG = "∑"
 SECONDS_PER_MINUTE = int(timedelta(minutes=1).total_seconds())
 SECONDS_PER_HOUR = int(timedelta(hours=1).total_seconds())
@@ -46,11 +46,6 @@ STATE_LABELS = {
     STATE_BEATEN: _("Beaten"),
     STATE_PROGRESS: _("In progress"),
 }
-
-
-def _initials(title):
-    words = title.split()
-    return "".join(word[0] for word in words[:INITIALS_LETTERS]).upper()
 
 
 def _css_percent(part, whole):
@@ -95,12 +90,45 @@ def _meta(progress):
     }
 
 
-def _icons(unlocked, total, cap):
-    cells = min(total, cap)
+def _badge_cell(achievement, unlocked):
     return {
-        "cells": [{"unlocked": index < unlocked} for index in range(cells)],
-        "more": total - cells,
+        "title": achievement.display_title,
+        "unlocked": unlocked,
+        "badge_url": badge_path(achievement.badge_name, locked=not unlocked),
     }
+
+
+def _badge_strip(cells, cap):
+    return {"cells": cells[:cap], "more": max(len(cells) - cap, 0)}
+
+
+def _with_badges(user, games):
+    """`games` with the badges of each one's official achievements, unlocked in any mode first,
+    each group in the order the emulator receives them."""
+    game_ids = [game["game"].pk for game in games]
+    unlocked_ids = set(
+        stats.official_unlocks()
+        .filter(user=user, achievement__game_id__in=game_ids)
+        .values_list("achievement_id", flat=True)
+    )
+    cells_by_game = {game_id: [] for game_id in game_ids}
+    for achievement in Achievement.objects.filter(
+        game_id__in=game_ids, status=Achievement.STATUS_OFFICIAL
+    ).order_by("id"):
+        cells_by_game[achievement.game_id].append(
+            _badge_cell(achievement, achievement.pk in unlocked_ids)
+        )
+    with_badges = []
+    for game in games:
+        cells = sorted(cells_by_game[game["game"].pk], key=lambda cell: not cell["unlocked"])
+        with_badges.append(
+            {
+                **game,
+                "grid": _badge_strip(cells, DESKTOP_ICON_CELLS),
+                "grid_mobile": _badge_strip(cells, MOBILE_ICON_CELLS),
+            }
+        )
+    return with_badges
 
 
 def _subset(progress):
@@ -120,7 +148,7 @@ def _game(progress):
         "game": game,
         "subsets": [_subset(subset) for subset in progress.subsets],
         "played": progress.played,
-        "initials": _initials(game.title),
+        "icon_url": versioned_game_icon_path(game),
         "tag": game.console.short_name,
         "achievements": progress.achievements,
         "points": progress.points,
@@ -131,8 +159,6 @@ def _game(progress):
         "beaten": progress.beaten,
         "state": state,
         "state_label": STATE_LABELS[state],
-        "grid": _icons(progress.unlocked.softcore, progress.achievements, DESKTOP_ICON_CELLS),
-        "grid_mobile": _icons(progress.unlocked.softcore, progress.achievements, MOBILE_ICON_CELLS),
     }
 
 
@@ -168,18 +194,18 @@ def _consoles(games):
         ]
 
 
-def _award(game, label, state_label, tone, initials):
+def _award(game, label, state_label, tone, icon_url):
     return {
         "game": game,
         "label": label,
         "state_label": state_label,
         "tone": tone,
-        "initials": initials,
+        "icon_url": icon_url,
     }
 
 
 def _game_award(game, tone):
-    return _award(game["game"], game["game"].title, game["state_label"], tone, game["initials"])
+    return _award(game["game"], game["game"].title, game["state_label"], tone, game["icon_url"])
 
 
 def _subset_seals(games):
@@ -191,7 +217,7 @@ def _subset_seals(games):
             % {"game": game["game"].title, "set": subset["game"].set_title},
             SUBSET_SEAL,
             SUBSET_ACCENT,
-            game["initials"],
+            game["icon_url"],
         )
         for game in games
         for subset in game["subsets"]
@@ -294,9 +320,13 @@ def _current_game(user, games):
         .first()
     )
     if live is not None:
-        return {"played": live, "initials": _initials(live.game.title), "live": True}
+        return {
+            "played": live,
+            "icon_url": versioned_game_icon_path(live.game),
+            "live": True,
+        }
     elif games:
-        return {"played": games[0]["played"], "initials": games[0]["initials"], "live": False}
+        return {"played": games[0]["played"], "icon_url": games[0]["icon_url"], "live": False}
     else:
         return None
 
@@ -340,7 +370,7 @@ def profile_context(profile_user, viewer):
         "heat_oldest_days_ago": HEAT_DAYS - 1,
         "heat_points": heat_points,
         "recent_unlocks": _recent_unlocks(profile_user),
-        "recent_games": games[:RECENT_GAMES_SHOWN],
+        "recent_games": _with_badges(profile_user, games[:RECENT_GAMES_SHOWN]),
         # TRADEOFF: every played game, unpaginated; page it if players reach hundreds of games.
         "completion": games,
         "consoles": _consoles(games),

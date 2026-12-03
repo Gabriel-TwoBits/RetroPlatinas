@@ -339,6 +339,22 @@ def test_recently_played_lists_the_latest_games_first(client, playstation, playe
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize("path", ["/users/teste/", "/users/teste/panel/games/"])
+def test_recently_played_shows_the_game_icon_and_its_badges_unlocked_first(
+    client, crash, player, path
+):
+    first, second, third = (_achievement(crash, title) for title in ("First", "Second", "Third"))
+    _unlock(player, second, hardcore=False)
+    _play(player, crash)
+
+    body = _get(client, path).content.decode()
+
+    assert re.search(r'<img src="/Images/[0-9]+\.png\?v=[0-9a-f]+"', body)
+    badges = re.findall(r'<img src="/Badge/[0-9]+(_lock)?\.png\?v=[0-9a-f]+" alt="([^"]+)"', body)
+    assert badges == [("", second.title), ("_lock", first.title), ("_lock", third.title)]
+
+
+@pytest.mark.django_db
 def test_console_progression_counts_states_per_console(client, playstation, crash, player):
     nintendo = Console.objects.create(ra_id=NINTENDO_64_RA_ID, name="Nintendo 64", short_name="N64")
     kart = Game.objects.create(title="Kart", console=nintendo)
@@ -370,7 +386,7 @@ def test_awards_list_platinums_before_beaten_games(client, playstation, player):
 
     body = _get(client, "/users/teste/panel/awards/").content.decode()
 
-    tones = re.findall(r'class="text-(state-platinum|state-beaten) rp-hatch', body)
+    tones = re.findall(r'class="text-(state-platinum|state-beaten) block', body)
     assert tones == ["state-platinum", "state-beaten"]
 
 

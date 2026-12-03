@@ -50,7 +50,7 @@
   {% if current_game %}
     {% with played=current_game.played %}
       <div class="mt-5 flex items-center gap-3 border-t border-line pt-4">
-        <div class="rp-hatch flex h-11 w-11 shrink-0 items-center justify-center rounded-tile font-display font-bold text-brand">{{ current_game.initials }}</div>
+        <img src="{{ current_game.icon_url }}" alt="" width="44" height="44" class="h-11 w-11 shrink-0 rounded-tile">
         <div class="min-w-0 flex-1">
           <div class="font-data text-xs uppercase tracking-wide text-txt-faint">
             {% if current_game.live %}{% trans "Playing now" %}{% else %}{% trans "Last played" %}{% endif %}
