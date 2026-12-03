@@ -5,6 +5,7 @@ from apps.core.docs import GETTING_STARTED
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("health/", views.health, name="health"),
     path("feed/", views.feed, name="feed"),
     path("feed/list/", views.feed_list, name="feed_list"),
     path("privacy/", views.privacy, name="privacy"),

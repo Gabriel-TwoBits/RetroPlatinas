@@ -14,7 +14,7 @@ LOGIN_FAILURES_KEY = "accounts:login-failures:{username}:{address}"
 def _key(request, username):
     # TRADEOFF: keyed by username and address, so nobody can lock a player out from elsewhere,
     # but every address gets its own budget; add a per-username cap if guessing spreads out.
-    # Behind a reverse proxy REMOTE_ADDR is the proxy's: the deploy must pass the client's.
+    # Behind a proxy, apps.core.middleware.ClientAddressMiddleware puts the client's address here.
     address = request.META.get("REMOTE_ADDR", "") if request is not None else ""
     return LOGIN_FAILURES_KEY.format(username=username.lower(), address=address)
 

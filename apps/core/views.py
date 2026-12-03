@@ -1,10 +1,14 @@
 from datetime import date
+from http import HTTPStatus
 
 from django.conf import settings
-from django.http import Http404, HttpResponseBadRequest
+from django.core.cache import cache
+from django.db import DatabaseError, connection
+from django.http import Http404, HttpResponse, HttpResponseBadRequest
 from django.shortcuts import render
 from django.utils.translation import gettext
 from django.views.decorators.http import require_safe
+from redis import RedisError
 
 from .docs import DOC_PAGES, DOC_PAGES_BY_SLUG
 from .duckstation import setup_script_response
@@ -22,6 +26,23 @@ from .htmx import login_redirect
 
 # The date the privacy policy and the terms of use last changed in substance.
 LEGAL_UPDATED = date(2026, 12, 2)
+
+HEALTH_PROBE_KEY = "core:health-probe"
+
+
+@require_safe
+def health(request):
+    """For the container's health check: up only while the database and the cache answer."""
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+        cache.get(HEALTH_PROBE_KEY)
+    except (DatabaseError, RedisError):
+        return HttpResponse(
+            "unavailable", content_type="text/plain", status=HTTPStatus.SERVICE_UNAVAILABLE
+        )
+    else:
+        return HttpResponse("ok", content_type="text/plain")
 
 
 @require_safe
