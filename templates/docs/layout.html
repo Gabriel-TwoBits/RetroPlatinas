@@ -5,7 +5,7 @@
   under its title) and `doc_body`; the index fills `doc_body` and sets no `doc_page`.
 {% endcomment %}
 
-{% block title %}{% if doc_page %}{{ doc_page.title }}{% else %}{% trans "Documentation" %}{% endif %} — RetroPlatinas{% endblock %}
+{% block title %}{% if doc_page %}{{ doc_page.title }}{% else %}{% trans "Documentation" %}{% endif %} · RetroPlatinas{% endblock %}
 {% block meta_description %}{% if doc_page %}{{ doc_page.summary }}{% else %}{% trans "How to play on RetroPlatinas and how to write its achievements: the core set holds a game's normal 100%, and subsets hold the challenges." %}{% endif %}{% endblock %}
 
 {% block content %}
