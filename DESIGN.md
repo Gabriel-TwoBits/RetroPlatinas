@@ -326,14 +326,14 @@ links to the full guide.
 `apps/core/stats.py` queries; linked from the nav and the footer as *Games*, from the nav as
 *Search* (to the search field, `#game-search`) and from the home hero's *See the games*.
 
-- **Header** — a ruled section: the title and one line saying what is listed by default and
-  how to list every game.
+- **Header** — a ruled section: the title and one line saying what is listed and that a title
+  search finds every game.
 - **Filters** — a plain GET form inside `.rp-form`: title search (case-insensitive substring),
-  console select, minimum official achievements (a number field, default `1`) and order
-  (*Alphabetical*, the default; *Most achievements*; *Most players*, the active users with a
-  `PlayerGame` for it). A game with no official achievement has no set to play, so it is
-  listed only once the minimum is set to `0`. Unofficial achievements never count. A filter the form rejects
-  (unknown console or order, negative or non-numeric minimum, an over-long search) answers 400.
+  console select and order (*Alphabetical*, the default; *Most achievements*; *Most players*,
+  the active users with a `PlayerGame` for it). Without a search, only games with an official
+  achievement are listed; a title search lists every matching game, those with an official set
+  first, so a game still without one can be found and requested. Unofficial achievements never
+  count. A filter the form rejects (unknown console or order, an over-long search) answers 400.
 - **Live search** — HTMX upgrades the form: any input (`input changed delay:300ms`) or a submit
   fetches `/games/results/`, the bare results block (`templates/games/partials/results.html`),
   and swaps `#games-results`. The fragment answers with `HX-Replace-Url` set to the matching

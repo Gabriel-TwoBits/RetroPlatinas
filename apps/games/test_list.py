@@ -111,20 +111,21 @@ def test_list_shows_games_with_an_official_set_by_title(client, catalog, path):
 
 
 @pytest.mark.django_db
-def test_minimum_of_zero_lists_games_without_an_official_set(client, catalog):
-    resp = _get(client, LIST_PATH, {"min_achievements": 0})
+@pytest.mark.parametrize("path", PATHS)
+def test_a_title_search_finds_games_without_a_set_after_those_with_one(client, catalog, path):
+    resp = _get(client, path, {"q": "a"})
 
-    assert "Ape Escape" in _titles(resp)
+    assert _titles(resp) == ["Crash Bandicoot", "Spyro the Dragon", "Super Mario 64", "Ape Escape"]
     assert "0 achievements" in resp.content.decode()
 
 
 @pytest.mark.django_db
-def test_minimum_achievements_counts_only_official_ones(client, catalog):
-    _achievements(catalog["crash"], SPYRO_ACHIEVEMENTS, status=Achievement.STATUS_UNOFFICIAL)
+def test_a_console_filter_without_a_search_lists_only_games_with_a_set(
+    client, catalog, playstation
+):
+    resp = _get(client, LIST_PATH, {"console": playstation.pk})
 
-    resp = _get(client, LIST_PATH, {"min_achievements": SPYRO_ACHIEVEMENTS})
-
-    assert _titles(resp) == ["Spyro the Dragon"]
+    assert _titles(resp) == ["Crash Bandicoot", "Spyro the Dragon"]
 
 
 # --- Search and filters ---
@@ -139,35 +140,6 @@ def test_searching_crash_finds_crash_bandicoot(client, catalog, path):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("path", PATHS)
-def test_a_title_search_links_the_games_it_hides_for_having_no_set(client, catalog, path):
-    resp = _get(client, path, {"q": "ape"})
-
-    body = resp.content.decode()
-    assert _titles(resp) == []
-    assert "1 game without a set has “ape” in its title." in body
-    assert 'href="/games/?q=ape&amp;min_achievements=0&amp;order=title"' in body
-
-
-@pytest.mark.django_db
-def test_the_hidden_games_link_keeps_the_console(client, catalog, playstation):
-    resp = _get(client, LIST_PATH, {"q": "ape", "console": playstation.pk})
-
-    link = f"min_achievements=0&amp;order=title&amp;console={playstation.pk}"
-    assert link in resp.content.decode()
-
-
-@pytest.mark.django_db
-@pytest.mark.parametrize(
-    "params", [{}, {"q": "crash"}, {"q": "ape", "min_achievements": 0}], ids=str
-)
-def test_no_hidden_games_link_without_hidden_games(client, catalog, params):
-    resp = _get(client, LIST_PATH, params)
-
-    assert "without a set" not in resp.content.decode()
-
-
-@pytest.mark.django_db
 def test_console_filter_keeps_only_that_consoles_games(client, catalog, nintendo_64):
     resp = _get(client, LIST_PATH, {"console": nintendo_64.pk})
 
@@ -176,9 +148,9 @@ def test_console_filter_keeps_only_that_consoles_games(client, catalog, nintendo
 
 @pytest.mark.django_db
 def test_search_and_filters_combine(client, catalog, playstation):
-    params = {"q": "o", "console": playstation.pk, "min_achievements": SPYRO_ACHIEVEMENTS}
+    params = {"q": "o", "console": playstation.pk, "order": "achievements"}
 
-    assert _titles(_get(client, LIST_PATH, params)) == ["Spyro the Dragon"]
+    assert _titles(_get(client, LIST_PATH, params)) == ["Spyro the Dragon", "Crash Bandicoot"]
 
 
 @pytest.mark.django_db
@@ -202,8 +174,6 @@ def test_without_official_sets_the_list_says_so(client, playstation):
     "params",
     [
         {"console": UNKNOWN_CONSOLE_ID},
-        {"min_achievements": -1},
-        {"min_achievements": "many"},
         {"order": "rating"},
         {"q": "x" * (TITLE_SEARCH_MAX_LENGTH + 1)},
     ],
@@ -354,5 +324,5 @@ def test_list_is_translated_to_brazilian_portuguese(client, catalog):
 
     assert f"{OFFICIAL_CATALOG_GAMES} jogos" in body
     assert f"{CRASH_ACHIEVEMENTS} conquistas" in body
-    assert "Mínimo de conquistas" in body
+    assert "Busque pelo título para achar qualquer jogo" in body
     assert "Ordem alfabética" in body

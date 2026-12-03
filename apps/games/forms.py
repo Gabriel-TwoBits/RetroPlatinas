@@ -13,8 +13,6 @@ ORDERINGS = [
     (ORDER_PLAYERS, _("Most players")),
 ]
 DEFAULT_ORDER = ORDER_TITLE
-# A game without an official achievement has no set to play, so it is listed only on request.
-DEFAULT_MIN_ACHIEVEMENTS = 1
 TITLE_SEARCH_MAX_LENGTH = Game._meta.get_field("title").max_length
 
 
@@ -28,17 +26,7 @@ class GameFilterForm(forms.Form):
         empty_label=_("All consoles"),
         label=_("Console"),
     )
-    min_achievements = forms.IntegerField(
-        required=False, min_value=0, label=_("Minimum achievements")
-    )
     order = forms.ChoiceField(choices=ORDERINGS, required=False, label=_("Order by"))
-
-    def clean_min_achievements(self):
-        minimum = self.cleaned_data["min_achievements"]
-        if minimum is None:
-            return DEFAULT_MIN_ACHIEVEMENTS
-        else:
-            return minimum
 
     def clean_order(self):
         return self.cleaned_data["order"] or DEFAULT_ORDER

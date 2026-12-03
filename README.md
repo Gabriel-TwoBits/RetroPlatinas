@@ -110,8 +110,8 @@ Only the *Games* category is imported (no demos, betas or applications), one gam
 region, language, revision and disc tags are dropped, so "Crash Bandicoot (USA)" and
 "Crash Bandicoot (Europe, Australia)" are one game. A title already on the site, such as the
 seeded Crash Bandicoot, is kept as it is, so the import can run again after each new DAT. The
-imported games have no hash and no achievements; the games list hides them unless *Minimum
-achievements* is 0.
+imported games have no hash and no achievements; the games list shows them only in a title
+search, after the games with an official set.
 
 ## Playing with DuckStation
 

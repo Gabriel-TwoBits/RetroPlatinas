@@ -7,13 +7,13 @@
 <div class="mx-auto max-w-6xl px-4 py-6 sm:py-8">
   <section class="border-b border-line2 pb-6">
     <h1 class="font-display text-2xl font-bold leading-tight text-txt sm:text-3xl">{% trans "Games" %}</h1>
-    <p class="mt-2 text-sm leading-relaxed text-txt-muted">{% trans "By default, the list shows games with an official achievement. A minimum of 0 achievements lists every game. Search by title, or narrow the list by console and set size." %}</p>
+    <p class="mt-2 text-sm leading-relaxed text-txt-muted">{% trans "The list shows the games with an official set. Search by title to find any game, including those still without a set, and request one on its page." %}</p>
     <a href="{% url 'most_requested_games' %}" class="mt-3 inline-block font-data text-xs text-brand">{% trans "Most requested sets" %}</a>
   </section>
 
   {# A plain GET form that HTMX upgrades: typing or changing a filter swaps the results after 300 ms. #}
   <form action="{% url 'games_list' %}" method="get" role="search"
-        class="rp-form mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        class="rp-form mt-6 grid gap-4 sm:grid-cols-3"
         hx-get="{% url 'games_results' %}" hx-trigger="input changed delay:300ms, submit" hx-target="#games-results" hx-swap="outerHTML">
     <div>
       <label for="game-search" class="mb-1 block font-display text-sm font-semibold text-txt">{{ form.q.label }}</label>
@@ -22,10 +22,6 @@
     <div>
       <label for="{{ form.console.id_for_label }}" class="mb-1 block font-display text-sm font-semibold text-txt">{{ form.console.label }}</label>
       {{ form.console }}
-    </div>
-    <div>
-      <label for="game-min-achievements" class="mb-1 block font-display text-sm font-semibold text-txt">{{ form.min_achievements.label }}</label>
-      <input id="game-min-achievements" type="number" name="min_achievements" value="{{ filters.min_achievements }}" min="0" inputmode="numeric">
     </div>
     <div>
       <label for="{{ form.order.id_for_label }}" class="mb-1 block font-display text-sm font-semibold text-txt">{{ form.order.label }}</label>

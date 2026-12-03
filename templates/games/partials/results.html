@@ -7,10 +7,6 @@
   <section>
     {% blocktrans count games=page.paginator.count with shown=page.paginator.count|intcomma asvar heading %}{{ shown }} game{% plural %}{{ shown }} games{% endblocktrans %}
     {% include "components/section-heading.html" with title=heading %}
-    {% if without_set_count %}
-      {% comment %}A full page load, so the filter form shows the minimum the link sets.{% endcomment %}
-      <a href="{% url 'games_list' %}?{{ without_set_query }}" class="mt-3 inline-block font-data text-xs text-brand hover:text-brand-hi">{% blocktrans count games=without_set_count with shown=without_set_count|intcomma title=filters.q %}{{ shown }} game without a set has “{{ title }}” in its title. See it and request a set →{% plural %}{{ shown }} games without a set have “{{ title }}” in their title. See them and request a set →{% endblocktrans %}</a>
-    {% endif %}
     {% if cards %}
       <ul class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {% for card in cards %}
