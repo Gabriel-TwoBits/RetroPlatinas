@@ -6,6 +6,7 @@ from django.db import IntegrityError, transaction
 from django.db.models import F
 from django.utils import timezone
 
+from apps.achievements.editing import is_builder
 from apps.claims.models import CLAIM_DURATION, MAX_OPEN_CLAIMS, ClaimCollaboration, GameClaim
 from apps.games.models import Game
 from apps.notifications.emit import notify_collaboration_decided, notify_collaboration_request
@@ -46,12 +47,10 @@ def build_refusal(user, game):
     Only approved developers and staff build; while a claim is active, only its owner, accepted
     collaborators and staff.
     """
-    if not user.is_authenticated:
+    if not is_builder(user):
         return REFUSED_NOT_DEVELOPER
     elif user.is_staff:
         return None
-    elif not user.is_developer:
-        return REFUSED_NOT_DEVELOPER
     else:
         claim = active_claim(game)
         if claim is None or claim.user_id == user.pk:
@@ -69,7 +68,7 @@ def may_build(user, game):
 
 
 def may_claim(user):
-    return user.is_authenticated and (user.is_developer or user.is_staff)
+    return is_builder(user)
 
 
 def manages(user, claim):
