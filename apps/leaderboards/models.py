@@ -2,10 +2,11 @@ from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from apps.core.translations import TranslatedText
 from apps.games.models import Game
 
 
-class Leaderboard(models.Model):
+class Leaderboard(TranslatedText, models.Model):
     class Format(models.TextChoices):
         """The leaderboard formats rcheevos' `rc_parse_format` recognises, by canonical name."""
 
@@ -38,6 +39,17 @@ class Leaderboard(models.Model):
     )
     title = models.CharField(max_length=255, verbose_name=_("title"))
     description = models.TextField(blank=True, verbose_name=_("description"))
+    title_pt_br = models.CharField(
+        max_length=title.max_length,
+        blank=True,
+        verbose_name=_("title in Portuguese"),
+        help_text=_("Leave empty to show the English title to Portuguese readers too."),
+    )
+    description_pt_br = models.TextField(
+        blank=True,
+        verbose_name=_("description in Portuguese"),
+        help_text=_("Leave empty to show the English description to Portuguese readers too."),
+    )
     mem_addr = models.TextField(verbose_name=_("memory address expression"))
     format = models.CharField(
         max_length=16, choices=Format.choices, default=Format.VALUE, verbose_name=_("format")

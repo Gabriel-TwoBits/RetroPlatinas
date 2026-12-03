@@ -36,6 +36,7 @@ from apps.api.handlers import (
     _uint_param,
 )
 from apps.claims.claiming import may_build
+from apps.core.translations import write_text
 from apps.games.models import (
     LOWERCASE_HEX,
     MD5_HEX_DIGITS,
@@ -314,8 +315,8 @@ def _update_achievement(user, achievement_id, game_id, fields):
             return _invalid_points(fields["points"])
         else:
             points_changed = achievement.points != fields["points"]
-            achievement.title = fields["title"]
-            achievement.description = fields["description"]
+            write_text(achievement, "title", fields["title"], user.language)
+            write_text(achievement, "description", fields["description"], user.language)
             achievement.mem_addr = fields["mem_addr"]
             achievement.points = fields["points"]
             achievement.badge_name = fields["badge_name"]
@@ -399,9 +400,9 @@ def _leaderboard_upload(request):
         return fields, None
 
 
-def _save_leaderboard(leaderboard, fields, value_format):
-    leaderboard.title = fields["title"]
-    leaderboard.description = fields["description"]
+def _save_leaderboard(leaderboard, fields, value_format, language):
+    write_text(leaderboard, "title", fields["title"], language)
+    write_text(leaderboard, "description", fields["description"], language)
     leaderboard.mem_addr = leaderboard_mem(
         fields["start"], fields["submit"], fields["cancel"], fields["value"]
     )
@@ -449,7 +450,9 @@ def handle_uploadleaderboard(request):
         game = _game(game_id)
         if game is None:
             return _GAME_NOT_FOUND
-        return _save_leaderboard(Leaderboard(game=game, author=user), fields, value_format)
+        return _save_leaderboard(
+            Leaderboard(game=game, author=user), fields, value_format, user.language
+        )
     else:
         leaderboard = Leaderboard.objects.filter(pk=leaderboard_id).first()
         if leaderboard is None:
@@ -459,7 +462,7 @@ def handle_uploadleaderboard(request):
         elif not can_edit(user, leaderboard.author_id):
             return _NOT_THE_AUTHOR
         else:
-            return _save_leaderboard(leaderboard, fields, value_format)
+            return _save_leaderboard(leaderboard, fields, value_format, user.language)
 
 
 # --- Games ---

@@ -25,6 +25,7 @@ class UserAdmin(DjangoUserAdmin):
                     "email_verified",
                     "is_developer",
                     "bio",
+                    "language",
                     "softcore_points",
                     "hardcore_points",
                     "api_token",

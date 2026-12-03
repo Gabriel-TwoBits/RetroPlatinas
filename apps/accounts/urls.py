@@ -5,6 +5,7 @@ from apps.accounts import views
 from apps.accounts.forms import LoginForm
 
 urlpatterns = [
+    path("i18n/setlang/", views.set_language, name="set_language"),
     path("register/", views.register, name="register"),
     path(
         "login/",

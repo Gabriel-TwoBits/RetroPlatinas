@@ -226,7 +226,7 @@ class Command(BaseCommand):
         "Seed the Crash Bandicoot 1 Wumpa, lives, Aku Aku and bonus round achievements and the "
         "bonus subset the lives, no-Wumpa and bonus round ones belong to (idempotent); existing "
         "rows, matched by title in the core set or the bonus subset, move to their set and get "
-        "the current condition, description and type."
+        "the current condition, description, type and pt-BR text."
     )
 
     @transaction.atomic

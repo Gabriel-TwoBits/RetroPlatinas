@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 from django.db.models.functions import Lower
@@ -7,6 +8,8 @@ API_TOKEN_BYTES = 32
 HEX_DIGITS_PER_BYTE = 2
 API_TOKEN_HEX_LENGTH = API_TOKEN_BYTES * HEX_DIGITS_PER_BYTE
 BIO_MAX_LENGTH = 100
+# Room for the site's language codes, the longest being "pt-br".
+LANGUAGE_MAX_LENGTH = 8
 
 
 class User(AbstractUser):
@@ -23,6 +26,14 @@ class User(AbstractUser):
     email_verified = models.BooleanField(default=True, verbose_name=_("email verified"))
     # Granted when staff approve the user's developer application.
     is_developer = models.BooleanField(default=False, verbose_name=_("developer"))
+    # The language the emulator receives achievement and leaderboard text in; the site's
+    # language selector sets it while signed in.
+    language = models.CharField(
+        max_length=LANGUAGE_MAX_LENGTH,
+        choices=settings.LANGUAGES,
+        default=settings.LANGUAGE_CODE,
+        verbose_name=_("language"),
+    )
 
     class Meta(AbstractUser.Meta):
         constraints = [

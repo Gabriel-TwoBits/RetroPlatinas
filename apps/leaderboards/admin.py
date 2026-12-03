@@ -7,7 +7,7 @@ from apps.leaderboards.models import Leaderboard, LeaderboardEntry
 class LeaderboardAdmin(admin.ModelAdmin):
     list_display = ("title", "game", "format", "lower_is_better", "author", "updated_at")
     list_filter = ("game__console", "format", "lower_is_better")
-    search_fields = ("title", "description", "mem_addr")
+    search_fields = ("title", "description", "title_pt_br", "description_pt_br", "mem_addr")
     autocomplete_fields = ("game", "author")
 
 

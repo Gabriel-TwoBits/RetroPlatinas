@@ -1,4 +1,5 @@
 import re
+from types import SimpleNamespace
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
@@ -7,6 +8,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from PIL import Image
 
+from apps.core.translations import TranslatedText, localized
 from apps.games.models import Game
 from apps.notifications.emit import StatusChange, notify_status_changes, subset_title
 
@@ -26,7 +28,17 @@ MAX_BADGE_UPLOAD_SIDE_PX = 1024
 # The point values RAWeb accepts (`AchievementPoints`), the ones RAIntegration offers.
 ACHIEVEMENT_POINT_VALUES = frozenset({0, 1, 2, 3, 4, 5, 10, 25, 50, 100})
 # The achievement fields an `AchievementRevision` records.
-REVISED_FIELDS = ("title", "description", "points", "type", "mem_addr", "badge_name", "status")
+REVISED_FIELDS = (
+    "title",
+    "description",
+    "title_pt_br",
+    "description_pt_br",
+    "points",
+    "type",
+    "mem_addr",
+    "badge_name",
+    "status",
+)
 
 
 def badge_name_for(number):
@@ -131,7 +143,7 @@ def is_known_badge_name(name):
     return name == PLACEHOLDER_BADGE_NAME or Badge.objects.named(name) is not None
 
 
-class Achievement(models.Model):
+class Achievement(TranslatedText, models.Model):
     # Both reach every player and client; only an official achievement is awarded and worth
     # points.
     STATUS_OFFICIAL = "official"
@@ -166,6 +178,17 @@ class Achievement(models.Model):
     )
     title = models.CharField(max_length=255, verbose_name=_("title"))
     description = models.TextField(verbose_name=_("description"))
+    title_pt_br = models.CharField(
+        max_length=title.max_length,
+        blank=True,
+        verbose_name=_("title in Portuguese"),
+        help_text=_("Leave empty to show the English title to Portuguese readers too."),
+    )
+    description_pt_br = models.TextField(
+        blank=True,
+        verbose_name=_("description in Portuguese"),
+        help_text=_("Leave empty to show the English description to Portuguese readers too."),
+    )
     points = models.IntegerField(default=0, verbose_name=_("points"))
     mem_addr = models.TextField(verbose_name=_("memory address expression"))
     badge_name = models.CharField(
@@ -244,6 +267,12 @@ class AchievementRevision(models.Model):
         max_length=Achievement._meta.get_field("title").max_length, verbose_name=_("title")
     )
     description = models.TextField(verbose_name=_("description"))
+    title_pt_br = models.CharField(
+        max_length=Achievement._meta.get_field("title_pt_br").max_length,
+        blank=True,
+        verbose_name=_("title in Portuguese"),
+    )
+    description_pt_br = models.TextField(blank=True, verbose_name=_("description in Portuguese"))
     points = models.IntegerField(verbose_name=_("points"))
     mem_addr = models.TextField(verbose_name=_("memory address expression"))
     badge_name = models.CharField(max_length=BADGE_NAME_MAX_CHARS, verbose_name=_("badge name"))
@@ -297,6 +326,7 @@ def record_revisions(achievement_ids, editor):
         "game__set_title",
         "author_id",
         "author__is_active",
+        "author__language",
         *REVISED_FIELDS,
     )
     revisions = []
@@ -319,7 +349,10 @@ def record_revisions(achievement_ids, editor):
                         game_id=row["game_id"],
                         author_id=row["author_id"],
                         author_is_active=row["author__is_active"],
-                        title=values["title"],
+                        # In the author's language: the notification keeps this text.
+                        title=localized(
+                            SimpleNamespace(**values), "title", row["author__language"]
+                        ),
                         old_status=previous["status"],
                         new_status=values["status"],
                         set_title=subset_title(row["game__set_type"], row["game__set_title"]),

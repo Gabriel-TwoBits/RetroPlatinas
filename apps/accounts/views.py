@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.decorators import login_required
@@ -5,7 +6,8 @@ from django.core.exceptions import PermissionDenied
 from django.core.paginator import InvalidPage
 from django.http import Http404, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils.translation import gettext
+from django.utils.translation import get_language, gettext
+from django.views import i18n
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from apps.accounts.deletion import anonymize
@@ -29,12 +31,35 @@ from apps.core import htmx
 User = get_user_model()
 
 
+def _site_language(code):
+    """`code` when the site offers that language, else the site's default."""
+    if code in dict(settings.LANGUAGES):
+        return code
+    else:
+        return settings.LANGUAGE_CODE
+
+
+@require_POST
+def set_language(request):
+    """Django's language switch; a signed-in user's choice is also kept on the account, the
+    language the emulator receives achievement text in."""
+    response = i18n.set_language(request)
+    language = request.POST.get(i18n.LANGUAGE_QUERY_PARAMETER)
+    if request.user.is_authenticated and language in dict(settings.LANGUAGES):
+        request.user.language = language
+        request.user.save(update_fields=["language"])
+    else:
+        pass  # Signed out, or a language the site does not offer, which Django ignores too.
+    return response
+
+
 def register(request):
     if request.method == "POST":
         form = RegistrationForm(request.POST)
         if form.is_valid():
             user = form.save(commit=False)
             user.email_verified = False
+            user.language = _site_language(get_language())
             user.save()
             send_verification_email(request, user)
             return redirect("verify_email_sent")

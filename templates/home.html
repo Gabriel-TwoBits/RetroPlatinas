@@ -168,7 +168,7 @@
               <div class="flex items-center gap-3 border-t border-line py-3 first:border-t-0">
                 <img src="{{ a.badge_url }}" alt="" width="32" height="32" class="h-8 w-8 shrink-0 rounded-card border {% if unlock.hardcore %}border-state-hardcore{% else %}border-line2{% endif %}">
                 <div class="min-w-0 flex-1">
-                  <div class="text-xs leading-tight text-txt"><a href="{% url 'user_detail' unlock.user.username %}" class="font-display font-semibold text-txt">{{ unlock.user.username }}</a> {% trans "unlocked" %} <span class="text-gold">“{{ achievement.title }}”</span></div>
+                  <div class="text-xs leading-tight text-txt"><a href="{% url 'user_detail' unlock.user.username %}" class="font-display font-semibold text-txt">{{ unlock.user.username }}</a> {% trans "unlocked" %} <span class="text-gold">“{{ achievement.display_title }}”</span></div>
                   <div class="mt-1 font-data text-xs text-txt-faint">{% include "components/set-game-link.html" with game=achievement.game link_class="text-txt-faint hover:text-brand-hi" %} · {{ achievement.game.console.short_name }} · <time datetime="{{ unlock.unlocked_at|date:'c' }}">{{ unlock.unlocked_at|naturaltime }}</time></div>
                 </div>
                 {% if unlock.hardcore %}<span class="shrink-0 font-data text-xs text-state-hardcore">{% trans "HC" %}</span>{% endif %}

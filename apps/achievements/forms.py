@@ -20,7 +20,17 @@ from apps.games.models import Game, site_set_order
 BADGE_UPLOAD_ACCEPT = ",".join(
     f"image/{image_format.lower()}" for image_format in BADGE_UPLOAD_FORMATS
 )
-FIELDS = ("title", "description", "points", "type", "badge", "mem_addr", "status")
+FIELDS = (
+    "title",
+    "description",
+    "title_pt_br",
+    "description_pt_br",
+    "points",
+    "type",
+    "badge",
+    "mem_addr",
+    "status",
+)
 DESCRIPTION_ROWS = 3
 MEM_ADDR_ROWS = 4
 
@@ -56,6 +66,7 @@ class AchievementForm(forms.ModelForm):
         }
         widgets = {
             "description": forms.Textarea(attrs={"rows": DESCRIPTION_ROWS}),
+            "description_pt_br": forms.Textarea(attrs={"rows": DESCRIPTION_ROWS}),
             "mem_addr": forms.Textarea(attrs={"rows": MEM_ADDR_ROWS, "spellcheck": "false"}),
         }
 

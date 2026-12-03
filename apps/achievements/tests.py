@@ -13,6 +13,7 @@ from django.db.models import Q
 from django.utils import timezone
 
 from apps.accounts.models import User
+from apps.achievements.management import crash1_pt_br
 from apps.achievements.management.commands import seed_crash1_code_notes as seed_code_notes
 from apps.achievements.management.commands.seed_crash1_advanced_achievements import (
     BOSS_FIGHTS,
@@ -81,6 +82,7 @@ from apps.achievements.management.crash1 import (
 from apps.achievements.models import Achievement, CodeNote, UserUnlock
 from apps.anticheat.detection import award_validation_hash
 from apps.api.handlers import ACHIEVEMENT_FLAGS_CORE
+from apps.core.translations import PT_BR
 from apps.games.models import (
     SET_TYPE_BONUS,
     SET_TYPE_CHALLENGE,
@@ -352,8 +354,9 @@ def seeded_game(db):
 
 @pytest.fixture
 def player_token(db):
+    # English: the seed tuples these tests compare against hold the English text.
     user = User.objects.create_user(
-        username="unlocker", password="pw-test-123", email="unlocker@test.local"
+        username="unlocker", password="pw-test-123", email="unlocker@test.local", language="en"
     )
     token = "t" * 64
     user.api_token = token
@@ -1400,6 +1403,53 @@ def test_patch_exposes_seeded_advanced_achievements(client, advanced_game, playe
         title: (mem_addr, points, achievement_type)
         for title, _, mem_addr, points, achievement_type in advanced_achievements()
     }
+
+
+def test_every_seeded_title_has_brazilian_portuguese_text_and_none_is_left_over():
+    seeded = {
+        *(title for title, _level_id in LEVEL_ACHIEVEMENTS),
+        *(title for title, *_ in advanced_achievements()),
+        *(title for title, *_ in collectible_achievements()),
+    }
+
+    assert set(crash1_pt_br.ACHIEVEMENTS_PT_BR) == seeded
+    assert set(crash1_pt_br.LEADERBOARDS_PT_BR) == {title for title, *_ in leaderboards()}
+    assert all(
+        description
+        for texts in (crash1_pt_br.ACHIEVEMENTS_PT_BR, crash1_pt_br.LEADERBOARDS_PT_BR)
+        for _title, description in texts.values()
+    )
+
+
+@pytest.mark.django_db
+def test_patch_serves_a_portuguese_player_the_seeded_brazilian_portuguese_text(
+    client, advanced_game, player_token
+):
+    user, token = player_token
+    user.language = PT_BR
+    user.save(update_fields=["language"])
+
+    data = client.post(
+        "/dorequest.php", {"r": "patch", "u": user.username, "t": token, "g": advanced_game.pk}
+    ).json()
+
+    served = {a["ID"]: (a["Title"], a["Description"]) for a in data["PatchData"]["Achievements"]}
+    expected = {}
+    for achievement in advanced_game.achievements.all():
+        title_pt_br, description_pt_br = crash1_pt_br.ACHIEVEMENTS_PT_BR[achievement.title]
+        expected[achievement.pk] = (title_pt_br or achievement.title, description_pt_br)
+    assert served == expected
+
+
+@pytest.mark.django_db
+def test_seed_refuses_a_title_without_brazilian_portuguese_text(monkeypatch):
+    first_title, _level_id = LEVEL_ACHIEVEMENTS[0]
+    monkeypatch.delitem(crash1_pt_br.ACHIEVEMENTS_PT_BR, first_title)
+
+    with pytest.raises(CommandError, match=first_title):
+        call_command("seed_crash1_level_achievements", verbosity=0)
+
+    assert not Achievement.objects.exists()
 
 
 LEADERBOARD_COUNT = len(leaderboards())

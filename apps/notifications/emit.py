@@ -11,6 +11,7 @@ from django.contrib.auth import get_user_model
 from django.db.models import Q
 from django.urls import reverse
 
+from apps.core.translations import localized
 from apps.notifications.models import Notification
 
 COMMENTS_FRAGMENT = "#comments"
@@ -70,7 +71,10 @@ def notify_comment(comment):
             kind=Notification.KIND_COMMENT,
             params={
                 "actor": comment.author.username,
-                **_achievement_params(achievement.title, _set_title(achievement.game)),
+                **_achievement_params(
+                    localized(achievement, "title", achievement.author.language),
+                    _set_title(achievement.game),
+                ),
             },
             target_url=_achievement_url(achievement.game_id, achievement.pk) + COMMENTS_FRAGMENT,
         )
@@ -90,7 +94,10 @@ def notify_unlock(achievement, player):
             kind=Notification.KIND_UNLOCK,
             params={
                 "actor": player.username,
-                **_achievement_params(achievement.title, _set_title(achievement.game)),
+                **_achievement_params(
+                    localized(achievement, "title", achievement.author.language),
+                    _set_title(achievement.game),
+                ),
             },
             target_url=_achievement_url(achievement.game_id, achievement.pk),
         )
@@ -129,7 +136,10 @@ def notify_ticket(ticket):
             kind=Notification.KIND_TICKET,
             params={
                 "actor": ticket.reporter.username,
-                **_achievement_params(achievement.title, _set_title(achievement.game)),
+                **_achievement_params(
+                    localized(achievement, "title", achievement.author.language),
+                    _set_title(achievement.game),
+                ),
             },
             target_url=reverse("ticket_detail", args=[ticket.pk]),
         )
@@ -149,7 +159,10 @@ def notify_ticket_closed(ticket, resolver):
             params={
                 "actor": resolver.username,
                 "state": ticket.state,
-                **_achievement_params(achievement.title, _set_title(achievement.game)),
+                **_achievement_params(
+                    localized(achievement, "title", ticket.reporter.language),
+                    _set_title(achievement.game),
+                ),
             },
             target_url=reverse("ticket_detail", args=[ticket.pk]),
         )

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 21:33-0300\n"
+"POT-Creation-Date: 2026-12-02 23:01-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -24,7 +24,7 @@ msgstr ""
 msgid "This username is reserved."
 msgstr "Este nome de usuário é reservado."
 
-#: apps/accounts/forms.py:34 apps/accounts/models.py:34
+#: apps/accounts/forms.py:34 apps/accounts/models.py:45
 msgid "A user with that email already exists."
 msgstr "Já existe um usuário com esse email."
 
@@ -54,45 +54,49 @@ msgstr "E-mail"
 msgid "Shown on your profile, up to %(limit)s characters."
 msgstr "Aparece no seu perfil, com até %(limit)s caracteres."
 
-#: apps/accounts/models.py:20
+#: apps/accounts/models.py:23
 msgid "bio"
 msgstr "bio"
 
-#: apps/accounts/models.py:23
+#: apps/accounts/models.py:26
 msgid "email verified"
 msgstr "e-mail confirmado"
 
-#: apps/accounts/models.py:25 apps/claims/models.py:43 apps/claims/models.py:91
+#: apps/accounts/models.py:28 apps/claims/models.py:43 apps/claims/models.py:91
 msgid "developer"
 msgstr "desenvolvedor"
 
-#: apps/accounts/models.py:43 apps/achievements/models.py:369
+#: apps/accounts/models.py:35
+msgid "language"
+msgstr "idioma"
+
+#: apps/accounts/models.py:54 apps/achievements/models.py:402
 #: apps/anticheat/models.py:24 apps/developers/models.py:22
 #: apps/games/models.py:289 apps/games/models.py:358
-#: apps/leaderboards/models.py:93 apps/notifications/models.py:48
+#: apps/leaderboards/models.py:105 apps/notifications/models.py:48
 #: apps/set_requests/models.py:38
 msgid "user"
 msgstr "usuário"
 
-#: apps/accounts/models.py:46
+#: apps/accounts/models.py:57
 msgid "friend"
 msgstr "amigo"
 
-#: apps/accounts/models.py:48 apps/achievements/models.py:113
-#: apps/achievements/models.py:190 apps/achievements/models.py:262
+#: apps/accounts/models.py:59 apps/achievements/models.py:125
+#: apps/achievements/models.py:213 apps/achievements/models.py:291
 #: apps/anticheat/models.py:28 apps/claims/models.py:46
 #: apps/claims/models.py:100 apps/comments/models.py:43
 #: apps/developers/models.py:32 apps/games/models.py:94
-#: apps/leaderboards/models.py:54 apps/notifications/models.py:55
+#: apps/leaderboards/models.py:66 apps/notifications/models.py:55
 #: apps/set_requests/models.py:48 apps/tickets/models.py:59
 msgid "created at"
 msgstr "criado em"
 
-#: apps/accounts/models.py:51
+#: apps/accounts/models.py:62
 msgid "friendship"
 msgstr "amizade"
 
-#: apps/accounts/models.py:52
+#: apps/accounts/models.py:63
 msgid "friendships"
 msgstr "amizades"
 
@@ -146,19 +150,19 @@ msgstr "Hardcore"
 msgid "Softcore"
 msgstr "Softcore"
 
-#: apps/accounts/views.py:58
+#: apps/accounts/views.py:83
 msgid "Email confirmed. Welcome to RetroPlatinas!"
 msgstr "E-mail confirmado. Boas-vindas ao RetroPlatinas!"
 
-#: apps/accounts/views.py:120
+#: apps/accounts/views.py:145
 msgid "You cannot follow yourself."
 msgstr "Você não pode seguir a si mesmo."
 
-#: apps/accounts/views.py:163
+#: apps/accounts/views.py:188
 msgid "Your account was deleted."
 msgstr "Sua conta foi excluída."
 
-#: apps/accounts/views.py:184
+#: apps/accounts/views.py:209
 msgid "Unknown ranking mode"
 msgstr "Modo de ranking desconhecido"
 
@@ -170,14 +174,14 @@ msgstr "Emblema bloqueado"
 msgid "Badge"
 msgstr "Emblema"
 
-#: apps/achievements/admin.py:57 apps/achievements/models.py:181
-#: apps/achievements/models.py:253 apps/claims/models.py:97
+#: apps/achievements/admin.py:57 apps/achievements/models.py:204
+#: apps/achievements/models.py:282 apps/claims/models.py:97
 #: apps/developers/models.py:29
 msgid "status"
 msgstr "status"
 
 #: apps/achievements/admin.py:63 apps/achievements/admin.py:125
-#: apps/achievements/models.py:118
+#: apps/achievements/models.py:130
 msgid "badge"
 msgstr "emblema"
 
@@ -212,8 +216,8 @@ msgid_plural "%(count)d achievements made unofficial."
 msgstr[0] "%(count)d conquista deixou de ser oficial."
 msgstr[1] "%(count)d conquistas deixaram de ser oficiais."
 
-#: apps/achievements/admin.py:129 apps/achievements/models.py:174
-#: apps/achievements/models.py:249
+#: apps/achievements/admin.py:129 apps/achievements/models.py:197
+#: apps/achievements/models.py:278
 msgid "badge name"
 msgstr "nome do emblema"
 
@@ -237,19 +241,19 @@ msgstr "Outro arquivo já vai para essa conquista."
 msgid "Not a valid badge image."
 msgstr "Não é uma imagem de emblema válida."
 
-#: apps/achievements/forms.py:34 templates/games/detail.html:23
+#: apps/achievements/forms.py:44 templates/games/detail.html:23
 msgid "Points"
 msgstr "Pontos"
 
-#: apps/achievements/forms.py:38 templates/achievements/badges-confirm.html:24
+#: apps/achievements/forms.py:48 templates/achievements/badges-confirm.html:24
 msgid "New badge"
 msgstr "Novo emblema"
 
-#: apps/achievements/forms.py:47
+#: apps/achievements/forms.py:57
 msgid "Condition (mem_addr)"
 msgstr "Condição (mem_addr)"
 
-#: apps/achievements/forms.py:50
+#: apps/achievements/forms.py:60
 msgid ""
 "The trigger in rcheevos syntax, checked with the same parser the emulators "
 "run."
@@ -257,7 +261,7 @@ msgstr ""
 "O gatilho na sintaxe do rcheevos, verificado com o mesmo parser que os "
 "emuladores rodam."
 
-#: apps/achievements/forms.py:53
+#: apps/achievements/forms.py:63
 msgid ""
 "Every player receives both. An official achievement is awarded and worth "
 "points; an unofficial one sits in the emulator's unofficial list and is "
@@ -267,7 +271,7 @@ msgstr ""
 "pontos; uma não oficial fica na lista de não oficiais do emulador e nunca é "
 "concedida."
 
-#: apps/achievements/forms.py:74
+#: apps/achievements/forms.py:85
 #, python-format
 msgid ""
 "PNG, JPEG or GIF, at most %(megabytes)s MiB and %(pixels)s pixels a side. "
@@ -276,7 +280,7 @@ msgstr ""
 "PNG, JPEG ou GIF, com no máximo %(megabytes)s MiB e %(pixels)s pixels de "
 "lado. Deixe vazio para manter o emblema atual."
 
-#: apps/achievements/forms.py:96
+#: apps/achievements/forms.py:107
 msgid ""
 "Another developer claimed this game: only they, their collaborators and "
 "staff make its achievements official."
@@ -284,11 +288,11 @@ msgstr ""
 "Outro desenvolvedor reservou este jogo: só ele, os colaboradores dele e a "
 "equipe tornam as conquistas dele oficiais."
 
-#: apps/achievements/forms.py:120
+#: apps/achievements/forms.py:131
 msgid "Set"
 msgstr "Set"
 
-#: apps/achievements/forms.py:122
+#: apps/achievements/forms.py:133
 msgid ""
 "The core set holds the game's own 100%; a subset holds challenges players "
 "opt into."
@@ -296,166 +300,187 @@ msgstr ""
 "O set principal reúne os 100% do próprio jogo; um subset reúne desafios que "
 "o jogador escolhe ativar."
 
-#: apps/achievements/forms.py:133
+#: apps/achievements/forms.py:144
 #, python-format
 msgid "%(title)s (%(type)s subset)"
 msgstr "%(title)s (subset %(type)s)"
 
-#: apps/achievements/forms.py:138 apps/games/page.py:60
+#: apps/achievements/forms.py:149 apps/games/page.py:60
 #: templates/docs/creating-achievements.html:13
 msgid "Core set"
 msgstr "Set principal"
 
-#: apps/achievements/forms.py:146 templates/achievements/code-notes.html:22
+#: apps/achievements/forms.py:157 templates/achievements/code-notes.html:22
 #: templates/components/site-menu.html:11
 msgid "Search"
 msgstr "Buscar"
 
-#: apps/achievements/forms.py:153
+#: apps/achievements/forms.py:164
 msgid "Note"
 msgstr "Anotação"
 
-#: apps/achievements/forms.py:155
+#: apps/achievements/forms.py:166
 msgid "What the address holds: its size, its values and what they mean."
 msgstr ""
 "O que o endereço guarda: o tamanho, os valores e o que eles significam."
 
-#: apps/achievements/forms.py:163 templates/achievements/code-note-edit.html:16
+#: apps/achievements/forms.py:174 templates/achievements/code-note-edit.html:16
 msgid "Address"
 msgstr "Endereço"
 
-#: apps/achievements/forms.py:165
+#: apps/achievements/forms.py:176
 msgid "In hexadecimal, such as 0x001234."
 msgstr "Em hexadecimal, como 0x001234."
 
-#: apps/achievements/forms.py:174
+#: apps/achievements/forms.py:185
 #, python-format
 msgid "Enter a hexadecimal address from 0x0 to 0x%(max)x, such as 0x001234."
 msgstr "Informe um endereço hexadecimal de 0x0 a 0x%(max)x, como 0x001234."
 
-#: apps/achievements/models.py:41
+#: apps/achievements/models.py:53
 #, python-format
 msgid "The badge image must be at most %(limit)s bytes."
 msgstr "A imagem do emblema deve ter no máximo %(limit)s bytes."
 
-#: apps/achievements/models.py:53 apps/achievements/models.py:58
-#: apps/achievements/models.py:77
+#: apps/achievements/models.py:65 apps/achievements/models.py:70
+#: apps/achievements/models.py:89
 msgid "Upload a PNG, JPEG or GIF image."
 msgstr "Envie uma imagem PNG, JPEG ou GIF."
 
-#: apps/achievements/models.py:61
+#: apps/achievements/models.py:73
 #, python-format
 msgid "The badge image must be at most %(limit)s pixels on each side."
 msgstr "A imagem do emblema deve ter no máximo %(limit)s pixels de cada lado."
 
-#: apps/achievements/models.py:103
+#: apps/achievements/models.py:115
 msgid "image"
 msgstr "imagem"
 
-#: apps/achievements/models.py:111
+#: apps/achievements/models.py:123
 msgid "uploaded by"
 msgstr "enviado por"
 
-#: apps/achievements/models.py:119
+#: apps/achievements/models.py:131
 msgid "badges"
 msgstr "emblemas"
 
-#: apps/achievements/models.py:140
+#: apps/achievements/models.py:152
 msgid "Official"
 msgstr "Oficial"
 
-#: apps/achievements/models.py:141
+#: apps/achievements/models.py:153
 msgid "Unofficial"
 msgstr "Não oficial"
 
-#: apps/achievements/models.py:150
+#: apps/achievements/models.py:162
 msgid "None"
 msgstr "Nenhum"
 
-#: apps/achievements/models.py:151
+#: apps/achievements/models.py:163
 msgid "Progression"
 msgstr "Progressão"
 
-#: apps/achievements/models.py:152
+#: apps/achievements/models.py:164
 msgid "Win condition"
 msgstr "Condição de vitória"
 
-#: apps/achievements/models.py:153
+#: apps/achievements/models.py:165
 msgid "Missable"
 msgstr "Perdível"
 
-#: apps/achievements/models.py:160 apps/achievements/models.py:396
+#: apps/achievements/models.py:172 apps/achievements/models.py:429
 #: apps/claims/models.py:37 apps/comments/models.py:51 apps/games/models.py:122
 #: apps/games/models.py:226 apps/games/models.py:295
-#: apps/leaderboards/models.py:37 apps/set_requests/models.py:45
+#: apps/leaderboards/models.py:38 apps/set_requests/models.py:45
 msgid "game"
 msgstr "jogo"
 
-#: apps/achievements/models.py:165 apps/achievements/models.py:401
-#: apps/comments/models.py:39 apps/leaderboards/models.py:52
+#: apps/achievements/models.py:177 apps/achievements/models.py:434
+#: apps/comments/models.py:39 apps/leaderboards/models.py:64
 msgid "author"
 msgstr "autor"
 
-#: apps/achievements/models.py:167 apps/achievements/models.py:244
-#: apps/games/models.py:84 apps/leaderboards/models.py:39
+#: apps/achievements/models.py:179 apps/achievements/models.py:267
+#: apps/games/models.py:84 apps/leaderboards/models.py:40
 msgid "title"
 msgstr "título"
 
-#: apps/achievements/models.py:168 apps/achievements/models.py:246
-#: apps/games/models.py:92 apps/leaderboards/models.py:40
+#: apps/achievements/models.py:180 apps/achievements/models.py:269
+#: apps/games/models.py:92 apps/leaderboards/models.py:41
 #: apps/tickets/models.py:51
 msgid "description"
 msgstr "descrição"
 
-#: apps/achievements/models.py:169 apps/achievements/models.py:247
+#: apps/achievements/models.py:184 apps/achievements/models.py:273
+#: apps/leaderboards/models.py:45
+msgid "title in Portuguese"
+msgstr "título em português"
+
+#: apps/achievements/models.py:185 apps/leaderboards/models.py:46
+msgid "Leave empty to show the English title to Portuguese readers too."
+msgstr ""
+"Deixe vazio para mostrar o título em inglês também para quem lê em português."
+
+#: apps/achievements/models.py:189 apps/achievements/models.py:275
+#: apps/leaderboards/models.py:50
+msgid "description in Portuguese"
+msgstr "descrição em português"
+
+#: apps/achievements/models.py:190 apps/leaderboards/models.py:51
+msgid "Leave empty to show the English description to Portuguese readers too."
+msgstr ""
+"Deixe vazio para mostrar a descrição em inglês também para quem lê em "
+"português."
+
+#: apps/achievements/models.py:192 apps/achievements/models.py:276
 msgid "points"
 msgstr "pontos"
 
-#: apps/achievements/models.py:170 apps/achievements/models.py:248
-#: apps/leaderboards/models.py:41
+#: apps/achievements/models.py:193 apps/achievements/models.py:277
+#: apps/leaderboards/models.py:53
 msgid "memory address expression"
 msgstr "expressão de endereço de memória"
 
-#: apps/achievements/models.py:175
+#: apps/achievements/models.py:198
 msgid "The number of an uploaded badge, or 00000 for the placeholder."
 msgstr "O número de um emblema enviado, ou 00000 para o emblema genérico."
 
-#: apps/achievements/models.py:188 apps/achievements/models.py:259
+#: apps/achievements/models.py:211 apps/achievements/models.py:288
 msgid "type"
 msgstr "tipo"
 
-#: apps/achievements/models.py:191 apps/achievements/models.py:414
-#: apps/leaderboards/models.py:55
+#: apps/achievements/models.py:214 apps/achievements/models.py:447
+#: apps/leaderboards/models.py:67
 msgid "updated at"
 msgstr "atualizado em"
 
-#: apps/achievements/models.py:194 apps/achievements/models.py:232
-#: apps/achievements/models.py:374 apps/comments/models.py:59
+#: apps/achievements/models.py:217 apps/achievements/models.py:255
+#: apps/achievements/models.py:407 apps/comments/models.py:59
 #: apps/tickets/models.py:40
 msgid "achievement"
 msgstr "conquista"
 
-#: apps/achievements/models.py:195
+#: apps/achievements/models.py:218
 msgid "achievements"
 msgstr "conquistas"
 
-#: apps/achievements/models.py:205
+#: apps/achievements/models.py:228
 msgid "No badge has this name; upload the badge first."
 msgstr "Nenhum emblema tem este nome; envie o emblema primeiro."
 
-#: apps/achievements/models.py:241
+#: apps/achievements/models.py:264
 msgid "editor"
 msgstr "editor"
 
-#: apps/achievements/models.py:266
+#: apps/achievements/models.py:295
 msgid "achievement revision"
 msgstr "revisão de conquista"
 
-#: apps/achievements/models.py:267
+#: apps/achievements/models.py:296
 msgid "achievement revisions"
 msgstr "revisões de conquista"
 
-#: apps/achievements/models.py:376 apps/achievements/models.py:387
+#: apps/achievements/models.py:409 apps/achievements/models.py:420
 #: apps/tickets/models.py:49
 #: templates/accounts/partials/identity-header.html:67
 #: templates/accounts/partials/sec-recent-unlocks.html:15
@@ -465,19 +490,19 @@ msgstr "revisões de conquista"
 msgid "hardcore"
 msgstr "hardcore"
 
-#: apps/achievements/models.py:378
+#: apps/achievements/models.py:411
 msgid "unlocked at"
 msgstr "desbloqueado em"
 
-#: apps/achievements/models.py:382
+#: apps/achievements/models.py:415
 msgid "user unlock"
 msgstr "desbloqueio de usuário"
 
-#: apps/achievements/models.py:383
+#: apps/achievements/models.py:416
 msgid "user unlocks"
 msgstr "desbloqueios de usuário"
 
-#: apps/achievements/models.py:387
+#: apps/achievements/models.py:420
 #: templates/accounts/partials/identity-header.html:67
 #: templates/accounts/partials/sec-recent-unlocks.html:15
 #: templates/games/partials/achievement-row.html:18 templates/home.html:76
@@ -485,27 +510,27 @@ msgstr "desbloqueios de usuário"
 msgid "softcore"
 msgstr "softcore"
 
-#: apps/achievements/models.py:403
+#: apps/achievements/models.py:436
 msgid "address"
 msgstr "endereço"
 
-#: apps/achievements/models.py:404
+#: apps/achievements/models.py:437
 msgid "note"
 msgstr "nota"
 
-#: apps/achievements/models.py:412
+#: apps/achievements/models.py:445
 msgid "updated by"
 msgstr "atualizado por"
 
-#: apps/achievements/models.py:417
+#: apps/achievements/models.py:450
 msgid "code note"
 msgstr "anotação de código"
 
-#: apps/achievements/models.py:418
+#: apps/achievements/models.py:451
 msgid "code notes"
 msgstr "anotações de código"
 
-#: apps/achievements/models.py:428
+#: apps/achievements/models.py:461
 msgid "A subset shares its parent game's code notes: note the parent game."
 msgstr ""
 "Um subset compartilha as anotações de código do jogo pai: anote no jogo pai."
@@ -1209,115 +1234,115 @@ msgstr "Escolha se quer jogar o subset."
 msgid "Subset added."
 msgstr "Subset adicionado."
 
-#: apps/leaderboards/models.py:12
+#: apps/leaderboards/models.py:13
 msgid "Score (000000)"
 msgstr "Pontuação (000000)"
 
-#: apps/leaderboards/models.py:13
+#: apps/leaderboards/models.py:14
 msgid "Time (frames)"
 msgstr "Tempo (quadros)"
 
-#: apps/leaderboards/models.py:14
+#: apps/leaderboards/models.py:15
 msgid "Time (centiseconds)"
 msgstr "Tempo (centésimos de segundo)"
 
-#: apps/leaderboards/models.py:15
+#: apps/leaderboards/models.py:16
 msgid "Time (seconds)"
 msgstr "Tempo (segundos)"
 
-#: apps/leaderboards/models.py:16
+#: apps/leaderboards/models.py:17
 msgid "Time (minutes)"
 msgstr "Tempo (minutos)"
 
-#: apps/leaderboards/models.py:17
+#: apps/leaderboards/models.py:18
 msgid "Time (seconds as minutes)"
 msgstr "Tempo (segundos em minutos)"
 
-#: apps/leaderboards/models.py:18
+#: apps/leaderboards/models.py:19
 msgid "Value"
 msgstr "Valor"
 
-#: apps/leaderboards/models.py:19
+#: apps/leaderboards/models.py:20
 msgid "Value (unsigned)"
 msgstr "Valor (sem sinal)"
 
-#: apps/leaderboards/models.py:20
+#: apps/leaderboards/models.py:21
 msgid "Value (tens)"
 msgstr "Valor (dezenas)"
 
-#: apps/leaderboards/models.py:21
+#: apps/leaderboards/models.py:22
 msgid "Value (hundreds)"
 msgstr "Valor (centenas)"
 
-#: apps/leaderboards/models.py:22
+#: apps/leaderboards/models.py:23
 msgid "Value (thousands)"
 msgstr "Valor (milhares)"
 
-#: apps/leaderboards/models.py:23
+#: apps/leaderboards/models.py:24
 msgid "Value (1 fixed decimal)"
 msgstr "Valor (1 casa decimal fixa)"
 
-#: apps/leaderboards/models.py:24
+#: apps/leaderboards/models.py:25
 msgid "Value (2 fixed decimals)"
 msgstr "Valor (2 casas decimais fixas)"
 
-#: apps/leaderboards/models.py:25
+#: apps/leaderboards/models.py:26
 msgid "Value (3 fixed decimals)"
 msgstr "Valor (3 casas decimais fixas)"
 
-#: apps/leaderboards/models.py:26
+#: apps/leaderboards/models.py:27
 msgid "Decimal (1 digit)"
 msgstr "Decimal (1 dígito)"
 
-#: apps/leaderboards/models.py:27
+#: apps/leaderboards/models.py:28
 msgid "Decimal (2 digits)"
 msgstr "Decimal (2 dígitos)"
 
-#: apps/leaderboards/models.py:28
+#: apps/leaderboards/models.py:29
 msgid "Decimal (3 digits)"
 msgstr "Decimal (3 dígitos)"
 
-#: apps/leaderboards/models.py:29
+#: apps/leaderboards/models.py:30
 msgid "Decimal (4 digits)"
 msgstr "Decimal (4 dígitos)"
 
-#: apps/leaderboards/models.py:30
+#: apps/leaderboards/models.py:31
 msgid "Decimal (5 digits)"
 msgstr "Decimal (5 dígitos)"
 
-#: apps/leaderboards/models.py:31
+#: apps/leaderboards/models.py:32
 msgid "Decimal (6 digits)"
 msgstr "Decimal (6 dígitos)"
 
-#: apps/leaderboards/models.py:43
+#: apps/leaderboards/models.py:55
 msgid "format"
 msgstr "formato"
 
-#: apps/leaderboards/models.py:45 templates/leaderboards/detail.html:19
+#: apps/leaderboards/models.py:57 templates/leaderboards/detail.html:19
 msgid "lower is better"
 msgstr "menor é melhor"
 
-#: apps/leaderboards/models.py:58 apps/leaderboards/models.py:88
+#: apps/leaderboards/models.py:70 apps/leaderboards/models.py:100
 msgid "leaderboard"
 msgstr "placar"
 
-#: apps/leaderboards/models.py:59
+#: apps/leaderboards/models.py:71
 msgid "leaderboards"
 msgstr "placares"
 
-#: apps/leaderboards/models.py:95
+#: apps/leaderboards/models.py:107
 msgid "score"
 msgstr "pontuação"
 
-#: apps/leaderboards/models.py:96
+#: apps/leaderboards/models.py:108
 msgid "submitted at"
 msgstr "enviado em"
 
-#: apps/leaderboards/models.py:99
+#: apps/leaderboards/models.py:111
 msgid "leaderboard entry"
 msgstr "entrada de placar"
 
-#: apps/leaderboards/models.py:100
+#: apps/leaderboards/models.py:112
 msgid "leaderboard entries"
 msgstr "entradas de placar"
 
@@ -2784,14 +2809,14 @@ msgstr "Abra o editor"
 #: templates/docs/creating-achievements.html:41
 msgid ""
 "Log in, open the game's page and press New achievement, or New achievement "
-"in this subset in a subset's section. The editor asks for the set, a title, "
-"a description, the points, the type, a badge image, the condition and the "
-"status."
+"in this subset in a subset's section. The editor asks for the set, a title "
+"and a description in English and, optionally, in Portuguese, the points, the "
+"type, a badge image, the condition and the status."
 msgstr ""
 "Entre, abra a página do jogo e clique em Nova conquista, ou em Nova "
-"conquista neste subset na seção de um subset. O editor pede o set, um "
-"título, uma descrição, os pontos, o tipo, uma imagem de emblema, a condição "
-"e o status."
+"conquista neste subset na seção de um subset. O editor pede o set, um título "
+"e uma descrição em inglês e, se quiser, em português, os pontos, o tipo, uma "
+"imagem de emblema, a condição e o status."
 
 #: templates/docs/creating-achievements.html:42
 msgid "See the games →"
@@ -3004,6 +3029,18 @@ msgstr ""
 "comunidade encontrou, muitas vezes em outra região do jogo."
 
 #: templates/docs/creating-achievements.html:115
+msgid ""
+"Write the title and the description in Portuguese too. Each player reads "
+"them in the language picked on the site, in the emulator as well; an empty "
+"translation shows the English text. An edit sent from RAIntegration changes "
+"the text in the language your account receives."
+msgstr ""
+"Escreva o título e a descrição em português também. Cada jogador lê os dois "
+"no idioma escolhido no site, inclusive no emulador; uma tradução vazia "
+"mostra o texto em inglês. Uma edição enviada pelo RAIntegration muda o texto "
+"no idioma que a sua conta recebe."
+
+#: templates/docs/creating-achievements.html:116
 msgid ""
 "Every save keeps a revision. The History link on the game page shows them, "
 "and the author or staff can revert to one."

@@ -7,7 +7,7 @@
         <div class="min-w-0 flex-1">
           <div class="text-sm leading-snug text-txt">
             <a href="{% url 'user_detail' unlock.user.username %}" class="font-display font-semibold text-txt">{{ unlock.user.username }}</a>
-            {% trans "unlocked" %} <span class="text-gold">“{{ achievement.title }}”</span>
+            {% trans "unlocked" %} <span class="text-gold">“{{ achievement.display_title }}”</span>
             {% translate "in" context "achievement unlocked in a game" %} {% include "components/set-game-link.html" with game=achievement.game link_class="text-txt hover:text-brand-hi" %}
           </div>
           <div class="mt-1 font-data text-xs text-txt-faint">

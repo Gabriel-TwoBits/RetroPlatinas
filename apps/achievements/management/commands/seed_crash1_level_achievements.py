@@ -73,7 +73,8 @@ def build_description(title):
 class Command(BaseCommand):
     help = (
         "Seed the Crash Bandicoot 1 level-completion achievements (idempotent); "
-        "existing rows, matched by title, get the current condition, description and type."
+        "existing rows, matched by title, get the current condition, description, type and "
+        "pt-BR text."
     )
 
     @transaction.atomic

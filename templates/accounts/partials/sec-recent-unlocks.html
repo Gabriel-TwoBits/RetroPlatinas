@@ -7,7 +7,7 @@
         <div class="flex items-center gap-3 border-t border-line py-2 first:border-t-0">
           <img src="{{ u.badge_url }}" alt="" width="40" height="40" class="h-10 w-10 shrink-0 rounded-tile border-2 {% if u.unlock.hardcore %}border-state-hardcore{% else %}border-state-softcore{% endif %}">
           <div class="min-w-0 flex-1">
-            <div class="truncate text-sm font-semibold text-txt">{{ achievement.title }}</div>
+            <div class="truncate text-sm font-semibold text-txt">{{ achievement.display_title }}</div>
             <div class="truncate font-data text-xs text-txt-faint">{% include "components/set-game-link.html" with game=achievement.game link_class="text-txt-faint hover:text-brand-hi" %} · <time datetime="{{ u.unlock.unlocked_at|date:'c' }}">{{ u.unlock.unlocked_at|date:"SHORT_DATETIME_FORMAT" }}</time></div>
           </div>
           <div class="shrink-0 text-right font-data text-xs">

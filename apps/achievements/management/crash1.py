@@ -5,6 +5,7 @@ from django.core.management.base import CommandError
 from django.db import transaction
 from django.db.models import Q
 
+from apps.achievements.management.crash1_pt_br import ACHIEVEMENTS_PT_BR, LEADERBOARDS_PT_BR
 from apps.achievements.models import Achievement, UserUnlock
 from apps.achievements.scoring import record_unlockers_as_players
 from apps.games.forms import SUBSET_GAME_TITLE
@@ -111,14 +112,25 @@ def _upsert_by_title(model, noun, game, rows, also_saved=()):
     return created, updated
 
 
+def _pt_br(translations, noun, title):
+    """`{"title_pt_br": ..., "description_pt_br": ...}` of the seeded row `title`; raises
+    `CommandError` when `translations` lacks it, so no seeded text ships untranslated."""
+    if title not in translations:
+        raise CommandError(f"No Brazilian Portuguese text for the {noun} {title!r}")
+    else:
+        title_pt_br, description_pt_br = translations[title]
+        return {"title_pt_br": title_pt_br, "description_pt_br": description_pt_br}
+
+
 def upsert_achievements(game, author, rows):
     """Create or update the seeded achievements of the set `game`; returns `(created, updated)`.
 
     `rows` holds `(title, description, mem_addr, points, type)`. A missing title is created as
     `official`; an existing one, matched by title in the core set or the bonus subset, moves to
-    `game` and gets the current condition, description and type while its id, status, points,
-    author and unlocks are left alone. Raises `CommandError` on two achievements with one title:
-    the caller's transaction then writes nothing.
+    `game` and gets the current condition, description, type and `ACHIEVEMENTS_PT_BR` text while
+    its id, status, points, author and unlocks are left alone. Raises `CommandError` on two
+    achievements with one title or a title without pt-BR text: the caller's transaction then
+    writes nothing.
     """
     counts = _upsert_by_title(
         Achievement,
@@ -127,7 +139,12 @@ def upsert_achievements(game, author, rows):
         [
             (
                 title,
-                {"mem_addr": mem_addr, "description": description, "type": achievement_type},
+                {
+                    "mem_addr": mem_addr,
+                    "description": description,
+                    "type": achievement_type,
+                    **_pt_br(ACHIEVEMENTS_PT_BR, "achievement", title),
+                },
                 {"author": author, "points": points, "status": Achievement.STATUS_OFFICIAL},
             )
             for title, description, mem_addr, points, achievement_type in rows
@@ -161,6 +178,7 @@ def upsert_leaderboards(game, author, rows):
                     "mem_addr": mem_addr,
                     "format": value_format,
                     "lower_is_better": lower_is_better,
+                    **_pt_br(LEADERBOARDS_PT_BR, "leaderboard", title),
                 },
                 {"author": author},
             )

@@ -50,7 +50,7 @@ class AchievementAdmin(admin.ModelAdmin):
     list_display_links = ("badge_thumbnail", "title")
     readonly_fields = ("badge_preview",)
     list_filter = ("status", "type", "game__console")
-    search_fields = ("title", "description", "mem_addr")
+    search_fields = ("title", "description", "title_pt_br", "description_pt_br", "mem_addr")
     autocomplete_fields = ("author", "game")
     actions = ("make_official", "make_unofficial")
 

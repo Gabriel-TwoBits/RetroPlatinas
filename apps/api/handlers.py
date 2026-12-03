@@ -30,6 +30,7 @@ from apps.core.stats import (
     rank_by_score,
     ranked_entries,
 )
+from apps.core.translations import localized
 from apps.games.models import (
     OPT_IN_SET_TYPES,
     RICH_PRESENCE_MAX_LENGTH,
@@ -326,7 +327,7 @@ def _achievement_flags(achievement):
         raise ValueError(f"Achievement {achievement.pk} has unknown status {achievement.status!r}")
 
 
-def _serialize_achievement(request, a, players):
+def _serialize_achievement(request, a, players, language):
     flags = _achievement_flags(a)
     if flags == ACHIEVEMENT_FLAGS_CORE:
         rarity = _rarity(a.unlockers, players)
@@ -337,8 +338,8 @@ def _serialize_achievement(request, a, players):
     return {
         "ID": a.id,
         "MemAddr": a.mem_addr,
-        "Title": a.title,
-        "Description": a.description,
+        "Title": localized(a, "title", language),
+        "Description": localized(a, "description", language),
         "Points": a.points,
         "Author": a.author.username,
         "Modified": int(a.updated_at.timestamp()),
@@ -353,14 +354,14 @@ def _serialize_achievement(request, a, players):
     }
 
 
-def _serialize_leaderboard(lb):
+def _serialize_leaderboard(lb, language):
     return {
         "ID": lb.id,
         "Mem": lb.mem_addr,
         "Format": lb.format,
         "LowerIsBetter": lb.lower_is_better,
-        "Title": lb.title,
-        "Description": lb.description,
+        "Title": localized(lb, "title", language),
+        "Description": localized(lb, "description", language),
         "Hidden": False,
     }
 
@@ -385,8 +386,12 @@ def handle_patch(request):
             "ImageIcon": game_icon_path(game),
             "ImageIconURL": _game_icon_url(request, game),
             "RichPresencePatch": game.rich_presence_patch,
-            "Achievements": [_serialize_achievement(request, a, players) for a in achievements],
-            "Leaderboards": [_serialize_leaderboard(lb) for lb in game.leaderboards.all()],
+            "Achievements": [
+                _serialize_achievement(request, a, players, user.language) for a in achievements
+            ],
+            "Leaderboards": [
+                _serialize_leaderboard(lb, user.language) for lb in game.leaderboards.all()
+            ],
         },
     }
 
@@ -412,7 +417,7 @@ def _served_sets(request, user):
         return None
 
 
-def _serialize_set(request, served, set_game):
+def _serialize_set(request, served, set_game, language):
     if set_game.pk == served.core.pk:
         set_type = SET_TYPE_CORE
         # rcheevos titles a set without one after the game.
@@ -429,8 +434,12 @@ def _serialize_set(request, served, set_game):
         "Title": title,
         "Type": set_type,
         "ImageIconUrl": _game_icon_url(request, set_game),
-        "Achievements": [_serialize_achievement(request, a, players) for a in achievements],
-        "Leaderboards": [_serialize_leaderboard(lb) for lb in set_game.leaderboards.all()],
+        "Achievements": [
+            _serialize_achievement(request, a, players, language) for a in achievements
+        ],
+        "Leaderboards": [
+            _serialize_leaderboard(lb, language) for lb in set_game.leaderboards.all()
+        ],
     }
 
 
@@ -457,7 +466,9 @@ def handle_achievementsets(request):
         "ImageIconUrl": _game_icon_url(request, core),
         "RichPresenceGameId": served.rich_presence.pk,
         "RichPresencePatch": served.rich_presence.rich_presence_patch,
-        "Sets": [_serialize_set(request, served, set_game) for set_game in served.sets],
+        "Sets": [
+            _serialize_set(request, served, set_game, user.language) for set_game in served.sets
+        ],
     }
 
 
@@ -832,6 +843,9 @@ def handle_lbinfo(request):
     )
     if user_entry is not None:
         offset = _offset_around(_position_of(leaderboard, user_entry), count, total)
+    # An unknown or missing `u` reads the English text.
+    reader = get_user_model().objects.filter(username=username).first() if username else None
+    language = reader.language if reader is not None else None
 
     return {
         "Success": True,
@@ -840,8 +854,8 @@ def handle_lbinfo(request):
             "GameID": leaderboard.game_id,
             # rcheevos reads LowerIsBetter here as an unsigned integer, not a boolean.
             "LowerIsBetter": int(leaderboard.lower_is_better),
-            "LBTitle": leaderboard.title,
-            "LBDesc": leaderboard.description,
+            "LBTitle": localized(leaderboard, "title", language),
+            "LBDesc": localized(leaderboard, "description", language),
             "LBFormat": leaderboard.format,
             "LBMem": leaderboard.mem_addr,
             # rcheevos accepts null, as RA sends for a leaderboard without an author.

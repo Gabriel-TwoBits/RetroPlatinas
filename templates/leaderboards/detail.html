@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n humanize %}
 
-{% block title %}{{ leaderboard.title }} — {{ game.core_game.title }} — RetroPlatinas{% endblock %}
+{% block title %}{{ leaderboard.display_title }} — {{ game.core_game.title }} — RetroPlatinas{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-3xl px-4 py-6 sm:py-8">
@@ -10,9 +10,9 @@
       <a href="{{ game.get_absolute_url }}" class="font-data text-xs text-brand hover:text-brand-hi">← {{ game.core_game.title }}</a>
       {% include "components/set-chip.html" %}
     </div>
-    <h1 class="mt-2 break-words font-display text-2xl font-bold leading-tight text-txt sm:text-3xl">{{ leaderboard.title }}</h1>
-    {% if leaderboard.description %}
-      <p class="mt-2 whitespace-pre-line break-words text-sm leading-relaxed text-txt-muted">{{ leaderboard.description }}</p>
+    <h1 class="mt-2 break-words font-display text-2xl font-bold leading-tight text-txt sm:text-3xl">{{ leaderboard.display_title }}</h1>
+    {% if leaderboard.display_description %}
+      <p class="mt-2 whitespace-pre-line break-words text-sm leading-relaxed text-txt-muted">{{ leaderboard.display_description }}</p>
     {% endif %}
     <div class="mt-3 font-data text-xs text-txt-faint">
       {% blocktrans count entries=page.paginator.count with shown=page.paginator.count|intcomma %}{{ shown }} entry{% plural %}{{ shown }} entries{% endblocktrans %}

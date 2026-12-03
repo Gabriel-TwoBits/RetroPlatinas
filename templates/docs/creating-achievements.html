@@ -38,7 +38,7 @@
     <ol class="mt-4 flex flex-col gap-6 border-l-2 border-brand-dim pl-4">
       <li>
         <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">1</span>{% trans "Open the editor" %}</h3>
-        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Log in, open the game's page and press New achievement, or New achievement in this subset in a subset's section. The editor asks for the set, a title, a description, the points, the type, a badge image, the condition and the status." %}</p>
+        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Log in, open the game's page and press New achievement, or New achievement in this subset in a subset's section. The editor asks for the set, a title and a description in English and, optionally, in Portuguese, the points, the type, a badge image, the condition and the status." %}</p>
         <a href="{% url 'games_list' %}" class="mt-1 inline-block font-data text-xs text-brand">{% trans "See the games →" %}</a>
       </li>
       <li>
@@ -112,6 +112,7 @@
       <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "Console memory is zeroed at reset, so a 0 often means the game is not running yet. Guard the condition with a value that is only non-zero during play, such as a pointer." %}</li>
       <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "The emulator holds back an achievement whose condition is already true when the game loads. Test from a save state made before the moment it should fire." %}</li>
       <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "Check each address you rely on: code notes describe what the community found, often on another region of the game." %}</li>
+      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "Write the title and the description in Portuguese too. Each player reads them in the language picked on the site, in the emulator as well; an empty translation shows the English text. An edit sent from RAIntegration changes the text in the language your account receives." %}</li>
       <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "Every save keeps a revision. The History link on the game page shows them, and the author or staff can revert to one." %}</li>
     </ul>
   </div>
