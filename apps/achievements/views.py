@@ -10,13 +10,15 @@ from django.views.decorators.http import require_http_methods, require_POST, req
 
 from apps.achievements import badges
 from apps.achievements.code_notes import (
+    ADD_REFUSED_FULL,
+    ADD_REFUSED_TAKEN,
     add_code_note,
     address_label,
     rewrite_code_note,
     search_code_notes,
     served_address,
 )
-from apps.achievements.editing import can_edit
+from apps.achievements.editing import can_edit, is_builder
 from apps.achievements.forms import (
     BADGE_UPLOAD_ACCEPT,
     AchievementForm,
@@ -306,7 +308,13 @@ def code_notes(request, game_id):
         return render(
             request,
             "achievements/code-notes.html",
-            {"game": game, "rows": rows, "query": query, "search": search},
+            {
+                "game": game,
+                "rows": rows,
+                "query": query,
+                "search": search,
+                "can_write_notes": is_builder(request.user),
+            },
         )
 
 
@@ -316,20 +324,25 @@ def new_code_note(request, game_id):
     game = get_object_or_404(Game, pk=game_id)
     if game.is_subset:
         return _parent_page(request, "code_note_new", game)
+    elif not is_builder(request.user):
+        raise PermissionDenied("Only developers and staff write code notes.")
     elif request.method == "POST":
         form = NewCodeNoteForm(request.POST)
     else:
         form = NewCodeNoteForm()
 
     if form.is_bound and form.is_valid():
-        note = add_code_note(
+        note, refusal = add_code_note(
             request.user, game, form.cleaned_data["address"], form.cleaned_data["note"]
         )
-        if note is None:
+        if refusal == ADD_REFUSED_TAKEN:
             form.add_error(
                 "address",
                 gettext("This game already has a note at this address. Edit that one instead."),
             )
+            return _code_note_editor(request, game, form)
+        elif refusal == ADD_REFUSED_FULL:
+            form.add_error(None, gettext("This game has as many code notes as it can hold."))
             return _code_note_editor(request, game, form)
         else:
             messages.success(request, gettext("Code note added."))

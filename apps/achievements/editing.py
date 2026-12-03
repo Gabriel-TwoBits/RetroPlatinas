@@ -3,6 +3,11 @@
 from apps.achievements.models import ACHIEVEMENT_POINT_VALUES
 
 
+def is_builder(user):
+    """Approved developers and staff, who write achievements and code notes."""
+    return user.is_authenticated and (user.is_staff or user.is_developer)
+
+
 def can_edit(user, author_id):
     """Only its author or staff change what the author wrote."""
     return user.is_staff or author_id == user.pk

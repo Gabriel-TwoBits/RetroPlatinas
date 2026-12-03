@@ -22,6 +22,13 @@ CODE_NOTE_ADDRESS_HEX_DIGITS = 6
 # rcheevos sends and reads a code note address as a uint32.
 MAX_CODE_NOTE_ADDRESS = 0xFFFFFFFF
 TYPED_ADDRESS = re.compile(r"(?:0x)?([0-9a-f]+)", re.IGNORECASE)
+# Room for a bitfield's every value; far past any note RAIntegration's editor holds comfortably.
+MAX_CODE_NOTE_LENGTH = 4000
+# A large set's memory map has a few thousand notes.
+MAX_CODE_NOTES_PER_GAME = 10_000
+
+ADD_REFUSED_TAKEN = "taken"
+ADD_REFUSED_FULL = "full"
 
 
 def served_address(address):
@@ -107,17 +114,22 @@ def search_code_notes(game, query):
 
 
 def add_code_note(author, game, address, text):
-    """Creates `author`'s note at `address`, else `None` when the game has a note there."""
+    """`(note, None)` for `author`'s new note at `address`, else `(None, refusal)` when the game
+    has a note there or holds MAX_CODE_NOTES_PER_GAME."""
     notes_game = game.core_game
     with transaction.atomic():
         # Serializes writers per game, as `save_code_notes` does.
         Game.objects.select_for_update().get(pk=notes_game.pk)
-        if address in code_notes_by_address(notes_game):
-            return None
+        existing = code_notes_by_address(notes_game)
+        if address in existing:
+            return None, ADD_REFUSED_TAKEN
+        elif len(existing) >= MAX_CODE_NOTES_PER_GAME:
+            return None, ADD_REFUSED_FULL
         else:
-            return CodeNote.objects.create(
+            note = CodeNote.objects.create(
                 game=notes_game, author=author, address=stored_address(address), note=text
             )
+            return note, None
 
 
 def _compared_text(text):
@@ -142,8 +154,9 @@ def rewrite_code_note(note, editor, text):
 def save_code_notes(user, game, notes):
     """Writes `{address: text}`, an empty text deleting the note, as far as `user` may.
 
-    Returns the addresses written and the addresses refused: anyone may add a note, only its
-    author or staff may change or delete it.
+    Returns the addresses written and the addresses refused: a new note past
+    MAX_CODE_NOTES_PER_GAME is refused, and only a note's author or staff may change or delete
+    it. Who may write notes at all is the caller's check (`is_builder`).
     """
     successful = []
     denied = []
@@ -156,8 +169,10 @@ def save_code_notes(user, game, notes):
             note = existing.get(address)
             if note is None and text == "":
                 successful.append(address)
+            elif note is None and len(existing) >= MAX_CODE_NOTES_PER_GAME:
+                denied.append(address)
             elif note is None:
-                CodeNote.objects.create(
+                existing[address] = CodeNote.objects.create(
                     game=notes_game, author=user, address=stored_address(address), note=text
                 )
                 successful.append(address)

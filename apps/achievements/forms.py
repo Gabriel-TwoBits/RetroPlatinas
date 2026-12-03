@@ -2,7 +2,11 @@ from django import forms
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
-from apps.achievements.code_notes import MAX_CODE_NOTE_ADDRESS, typed_address
+from apps.achievements.code_notes import (
+    MAX_CODE_NOTE_ADDRESS,
+    MAX_CODE_NOTE_LENGTH,
+    typed_address,
+)
 from apps.achievements.editing import settable_points
 from apps.achievements.models import (
     BADGE_UPLOAD_FORMATS,
@@ -168,6 +172,7 @@ class CodeNoteForm(forms.Form):
 
     note = forms.CharField(
         label=_("Note"),
+        max_length=MAX_CODE_NOTE_LENGTH,
         widget=forms.Textarea(attrs={"rows": CODE_NOTE_ROWS}),
         help_text=_("What the address holds, with its size, its values and what they mean."),
     )

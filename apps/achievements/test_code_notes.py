@@ -33,7 +33,7 @@ def game(db):
 
 @pytest.fixture
 def author(db):
-    return User.objects.create_user(username=AUTHOR, password=PASSWORD)
+    return User.objects.create_user(username=AUTHOR, password=PASSWORD, is_developer=True)
 
 
 @pytest.fixture
@@ -103,6 +103,17 @@ def test_list_marks_only_the_viewers_notes_editable(client, game, author, other,
     assert _edit_url(lives).encode() in response.content
     assert _edit_url(theirs).encode() not in response.content
     assert _new_url(game).encode() in response.content
+
+
+@pytest.mark.django_db
+def test_a_player_who_is_not_a_developer_cannot_add_a_note(client, game, other):
+    client.force_login(other)
+
+    listing = client.get(_list_url(game))
+    form = client.get(_new_url(game))
+
+    assert _new_url(game).encode() not in listing.content
+    assert form.status_code == HTTPStatus.FORBIDDEN
 
 
 @pytest.mark.django_db
@@ -199,12 +210,26 @@ def test_add_rejects_an_address_that_is_not_hex(client, game, author, address):
 
 @pytest.mark.django_db
 def test_add_refuses_an_address_that_has_a_note(client, game, other, lives):
+    other.is_developer = True
+    other.save(update_fields=["is_developer"])
     client.force_login(other)
 
     response = client.post(_new_url(game), {"address": "0x001234", "note": "Health"})
 
     assert response.status_code == HTTPStatus.OK
     assert "address" in response.context["form"].errors
+    assert list(CodeNote.objects.values_list("note", flat=True)) == [LIVES_NOTE]
+
+
+@pytest.mark.django_db
+def test_add_refuses_a_note_past_the_games_limit(client, game, author, lives, monkeypatch):
+    monkeypatch.setattr("apps.achievements.code_notes.MAX_CODE_NOTES_PER_GAME", 1)
+    client.force_login(author)
+
+    response = client.post(_new_url(game), {"address": "0x10", "note": "Health"})
+
+    assert response.status_code == HTTPStatus.OK
+    assert response.context["form"].non_field_errors()
     assert list(CodeNote.objects.values_list("note", flat=True)) == [LIVES_NOTE]
 
 

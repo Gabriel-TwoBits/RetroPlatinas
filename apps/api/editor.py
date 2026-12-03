@@ -2,6 +2,7 @@
 leaderboards, rich presence, badges and hashes (`rc_api_editor.c`)."""
 
 import re
+from datetime import timedelta
 from http import HTTPStatus
 
 from django.core.exceptions import ValidationError
@@ -9,8 +10,13 @@ from django.db import transaction
 from django.db.models import Max, Min
 from django.utils import translation
 
-from apps.achievements.code_notes import code_notes_by_address, save_code_notes, served_address
-from apps.achievements.editing import can_edit
+from apps.achievements.code_notes import (
+    MAX_CODE_NOTE_LENGTH,
+    code_notes_by_address,
+    save_code_notes,
+    served_address,
+)
+from apps.achievements.editing import can_edit, is_builder
 from apps.achievements.models import (
     ACHIEVEMENT_POINT_VALUES,
     BADGE_NAME_MAX_CHARS,
@@ -36,6 +42,7 @@ from apps.api.handlers import (
     _uint_param,
 )
 from apps.claims.claiming import REFUSED_NOT_DEVELOPER, build_refusal
+from apps.core.cache import count_in_window
 from apps.core.translations import write_text
 from apps.games.models import (
     LOWERCASE_HEX,
@@ -65,6 +72,12 @@ _GAME_CLAIMED = _access_denied(
 )
 _NOT_A_DEVELOPER = _access_denied(
     "Only approved developers and staff create achievements. Apply on the site first."
+)
+_NOTES_NOT_A_DEVELOPER = _access_denied("Only approved developers and staff write code notes.")
+_BADGES_NOT_A_DEVELOPER = _access_denied("Only approved developers and staff upload badges.")
+_BADGE_UPLOADS_EXCEEDED = _access_denied("Too many badge uploads today. Try again tomorrow.")
+_CODE_NOTE_TOO_LONG = _invalid_parameter(
+    f"A code note holds at most {MAX_CODE_NOTE_LENGTH} characters."
 )
 
 
@@ -145,9 +158,15 @@ def handle_submitcodenote(request):
     game = _game(game_id)
     if game is None:
         return _GAME_NOT_FOUND
-
+    elif not is_builder(user):
+        return _NOTES_NOT_A_DEVELOPER
+    else:
+        pass  # A developer or staff.
     # rcheevos omits `n` to delete the note.
-    _, denied = save_code_notes(user, game, {address: request.POST.get("n", "")})
+    text = request.POST.get("n", "")
+    if len(text) > MAX_CODE_NOTE_LENGTH:
+        return _CODE_NOTE_TOO_LONG
+    _, denied = save_code_notes(user, game, {address: text})
     if denied:
         return _NOT_THE_AUTHOR
     else:
@@ -200,7 +219,12 @@ def handle_submitcodenotes(request):
     game = _game(game_id)
     if game is None:
         return _GAME_NOT_FOUND
-
+    elif not is_builder(user):
+        return _NOTES_NOT_A_DEVELOPER
+    elif any(len(text) > MAX_CODE_NOTE_LENGTH for text in notes.values()):
+        return _CODE_NOTE_TOO_LONG
+    else:
+        pass  # A developer or staff, with notes of a valid length.
     successful, denied = save_code_notes(user, game, notes)
     if denied:
         # rcheevos reads both lists alongside `access_denied`.
@@ -586,6 +610,10 @@ def handle_submitgametitle(request):
 
 # RA reserves 00000 for the placeholder, so uploads are numbered from 1.
 FIRST_BADGE_NUMBER = 1
+# A whole set's badges in a day, with room for redrawn ones.
+BADGE_UPLOADS_PER_DAY = 200
+BADGE_UPLOADS_WINDOW = timedelta(days=1)
+BADGE_UPLOADS_KEY = "api:badge-uploads:{user_id}"
 
 
 def handle_badgeiter(request):
@@ -599,9 +627,20 @@ def handle_uploadbadgeimage(request):
     user, error = _authenticate(request)
     if error is not None:
         return error
+    elif not is_builder(user):
+        return _BADGES_NOT_A_DEVELOPER
+    else:
+        pass  # A developer or staff.
     upload = request.FILES.get("file")
     if upload is None:
         return _MISSING_PARAMETER
+    elif (
+        count_in_window(BADGE_UPLOADS_KEY.format(user_id=user.pk), BADGE_UPLOADS_WINDOW)
+        > BADGE_UPLOADS_PER_DAY
+    ):
+        return _BADGE_UPLOADS_EXCEEDED
+    else:
+        pass  # Within the day's uploads.
     # The protocol's errors are English, whatever the site's language.
     with translation.override("en"):
         try:

@@ -307,8 +307,9 @@ points they may set in the editor, so nobody restores points off RA's scale.
 ## Code notes on the site
 
 `/games/<id>/code-notes/` lists a game's code notes to anyone, in address order, searchable by
-text or address. Logged-in users add one at `/games/<id>/code-notes/new/`: the address is typed in
-hex (`0x` optional, up to `0xffffffff`) and stored as `0x%x`, one note per address. Only its author
+text or address. Developers and staff add one at `/games/<id>/code-notes/new/`: the address is
+typed in hex (`0x` optional, up to `0xffffffff`) and stored as `0x%x`, one note per address, at
+most 4,000 characters and 10,000 notes a game. Only its author
 or staff edit (`/games/<id>/code-notes/<note_id>/edit/`) or delete it; another user gets 403, as
 from RAIntegration (`can_edit` in `apps/achievements/editing.py`). A change keeps the author and
 records who made it and when. A subset's code-notes pages redirect to its parent game's (see
@@ -333,8 +334,9 @@ without a set, linked from the games list.
 
 ## Developers
 
-Any logged-in player writes unofficial achievements; the developer role is what claiming a game
-needs. A player applies at `/developers/apply/` (linked from the contributing docs), one pending
+Only developers and staff create achievements, make them official, write code notes and upload
+badges (`is_builder` in `apps/achievements/editing.py`, `build_refusal` in
+`apps/claims/claiming.py`); the role is also what claiming a game needs. A player applies at `/developers/apply/` (linked from the contributing docs), one pending
 application at a time, and every active staff member is notified. Staff approve or reject it with
 the actions of *Developer applications* in the admin, which grant the role on approval and notify
 the applicant; a rejected player may apply again. A developer shows a *Developer* chip on their
@@ -394,13 +396,13 @@ A refusal answers `access_denied` with `Status` 403, as RetroAchievements does.
 | Action | Allowed to | Behaviour |
 | --- | --- | --- |
 | `codenotes2` | anyone | the game's notes (a subset's are its parent's), `Address` as `0x%06x` |
-| `submitcodenote`, `submitcodenotes` | any user adds; only the note's author or staff changes or deletes it | a subset's notes are written to its parent; an empty note deletes; a change keeps the note's author and is served as the last writer's (`User`); `submitcodenotes` lists the refused addresses in `AccessDeniedAddresses` |
-| `uploadachievement` | any user creates; only the author or staff changes | a new achievement is always **unofficial**, whatever `f` says, and `f` never changes a status: make it official on the site (the achievement editor or the admin). `b` must be an uploaded badge or `00000`; `x` is the type |
+| `submitcodenote`, `submitcodenotes` | developers and staff add; only the note's author or staff changes or deletes it | a subset's notes are written to its parent; an empty note deletes; a change keeps the note's author and is served as the last writer's (`User`); `submitcodenotes` lists the refused addresses in `AccessDeniedAddresses` |
+| `uploadachievement` | developers and staff create (only the claim's builders on a claimed game); only the author or staff changes | a new achievement is always **unofficial**, whatever `f` says, and `f` never changes a status: make it official on the site (the achievement editor or the admin). `b` must be an uploaded badge or `00000`; `x` is the type |
 | `uploadleaderboard` | staff creates; only the author or staff changes | stored as `STA:…::CAN:…::SUB:…::VAL:…`; format aliases (`TIME`, `POINTS`, …) are stored by their canonical name. Leaderboards have no status: a new one is live for every player, hence staff only |
 | `submitrichpresence` | staff | replaces the game's rich presence script |
 | `submitgametitle` | staff | links the hash to game `g`, or to the game titled `i` on console `c`, created if there is none; a bonus or challenge subset takes no hash (`invalid_parameter`) |
 | `badgeiter` | anyone | the first badge number and the next one |
-| `uploadbadgeimage` | any user | multipart `u`, `t`, `file` (PNG, JPEG or GIF, at most 1 MiB and 1024 px a side); answers the new badge's name as `BadgeIter` |
+| `uploadbadgeimage` | developers and staff, 200 a day each | multipart `u`, `t`, `file` (PNG, JPEG or GIF, at most 1 MiB and 1024 px a side); answers the new badge's name as `BadgeIter` |
 | `achievementwondata` | any user | the achievement's latest unlockers; the friends-only page (`f=1`) lists only those the user follows, while `NumEarned` still counts everyone |
 | `getfriendlist` | any user | the active users the user follows, most recently seen first, at most 100: avatar, hardcore points (`RAPoints`) and, from their latest play record, the rich presence (`LastSeen`, `Unknown` without one), when it was seen and the game (a bonus or challenge subset's unlocks are seen as its parent's session); the last-seen fields are null for one who never played |
 | `latestclient` | anyone | answers `not_found`, which lets every emulator through |

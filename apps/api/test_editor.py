@@ -15,6 +15,7 @@ from django.utils import timezone
 from PIL import Image
 
 from apps.accounts.models import Friendship
+from apps.achievements.code_notes import MAX_CODE_NOTE_LENGTH
 from apps.achievements.models import (
     MAX_BADGE_UPLOAD_BYTES,
     PLACEHOLDER_BADGE_NAME,
@@ -25,6 +26,9 @@ from apps.achievements.models import (
 )
 from apps.api.editor import (
     ACHIEVEMENT_TITLE_MAX_LENGTH,
+    BADGE_UPLOADS_KEY,
+    BADGE_UPLOADS_PER_DAY,
+    BADGE_UPLOADS_WINDOW,
     GAME_TITLE_MAX_LENGTH,
     HASH_LABEL_MAX_LENGTH,
     MAX_CODE_NOTES_PER_REQUEST,
@@ -38,6 +42,7 @@ from apps.api.handlers import (
     API_TOKEN_LIFETIME,
 )
 from apps.claims.models import CLAIM_DURATION, GameClaim
+from apps.core.cache import count_in_window
 from apps.games.models import MD5_HEX_DIGITS, Console, Game, GameHash, PlayerGame
 from apps.images.catalog import avatar_path
 from apps.images.rendering import BADGE_SIZE_PX
@@ -813,6 +818,32 @@ def test_submitcodenote_cannot_delete_the_note_of_another(client, player, other,
 
 
 @pytest.mark.django_db
+def test_submitcodenote_refuses_a_player_who_is_not_a_developer(client, other, game):
+    data = _post(
+        client, r="submitcodenote", u=OTHER, t=OTHER_TOKEN, g=GAME_ID, m=LIVES_ADDRESS, n="x"
+    )
+
+    assert data["Code"] == "access_denied"
+    assert not CodeNote.objects.exists()
+
+
+@pytest.mark.django_db
+def test_submitcodenote_refuses_a_note_past_the_length_limit(client, player, game):
+    data = _post(
+        client,
+        r="submitcodenote",
+        u=PLAYER,
+        t=PLAYER_TOKEN,
+        g=GAME_ID,
+        m=LIVES_ADDRESS,
+        n="x" * (MAX_CODE_NOTE_LENGTH + 1),
+    )
+
+    assert data["Code"] == "invalid_parameter"
+    assert not CodeNote.objects.exists()
+
+
+@pytest.mark.django_db
 def test_submitcodenote_unknown_game(client, player, game):
     data = _raw(client, _with(RCHEEVOS_DELETE_CODE_NOTE, g=str(GAME_ID + 1)))
 
@@ -1015,6 +1046,26 @@ def test_uploadbadgeimage_accepts_r_with_any_file_name(client, player):
 )
 def test_uploadbadgeimage_rejects_other_files(client, player, content, error):
     assert _upload(client, "uploadbadgeimage.png", content).json() == _invalid(error)
+    assert not Badge.objects.exists()
+
+
+@pytest.mark.django_db
+def test_uploadbadgeimage_refuses_a_player_who_is_not_a_developer(client, other):
+    upload = SimpleUploadedFile("uploadbadgeimage.png", _png())
+    response = client.post("/doupload.php", {"u": OTHER, "t": OTHER_TOKEN, "file": upload})
+
+    assert response.json()["Code"] == "access_denied"
+    assert not Badge.objects.exists()
+
+
+@pytest.mark.django_db
+def test_uploadbadgeimage_stops_past_the_days_limit(client, player):
+    for _ in range(BADGE_UPLOADS_PER_DAY):
+        count_in_window(BADGE_UPLOADS_KEY.format(user_id=player.pk), BADGE_UPLOADS_WINDOW)
+
+    response = _upload(client, "uploadbadgeimage.png", _png())
+
+    assert response.json()["Code"] == "access_denied"
     assert not Badge.objects.exists()
 
 

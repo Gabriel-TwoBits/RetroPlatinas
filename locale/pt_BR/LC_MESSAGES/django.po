@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 18:28-0300\n"
+"POT-Creation-Date: 2026-12-03 18:36-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -250,19 +250,19 @@ msgstr "Já tem outro arquivo indo para essa conquista."
 msgid "Not a valid badge image."
 msgstr "Não é uma imagem de emblema válida."
 
-#: apps/achievements/forms.py:44 templates/games/detail.html:23
+#: apps/achievements/forms.py:48 templates/games/detail.html:23
 msgid "Points"
 msgstr "Pontos"
 
-#: apps/achievements/forms.py:48 templates/achievements/badges-confirm.html:24
+#: apps/achievements/forms.py:52 templates/achievements/badges-confirm.html:24
 msgid "New badge"
 msgstr "Novo emblema"
 
-#: apps/achievements/forms.py:57
+#: apps/achievements/forms.py:61
 msgid "Condition (mem_addr)"
 msgstr "Condição (mem_addr)"
 
-#: apps/achievements/forms.py:60
+#: apps/achievements/forms.py:64
 msgid ""
 "The trigger in rcheevos syntax, checked with the same parser the emulators "
 "run."
@@ -270,7 +270,7 @@ msgstr ""
 "O gatilho, na sintaxe do rcheevos. É conferido com o mesmo parser que os "
 "emuladores usam."
 
-#: apps/achievements/forms.py:63
+#: apps/achievements/forms.py:67
 msgid ""
 "Every player receives both. An official achievement is awarded and worth "
 "points. An unofficial one sits in the emulator's unofficial list and is "
@@ -280,7 +280,7 @@ msgstr ""
 "A não oficial fica na lista de não oficiais do emulador e nunca é "
 "desbloqueada."
 
-#: apps/achievements/forms.py:85
+#: apps/achievements/forms.py:89
 #, python-format
 msgid ""
 "PNG, JPEG or GIF, at most %(megabytes)s MiB and %(pixels)s pixels a side. "
@@ -289,12 +289,12 @@ msgstr ""
 "PNG, JPEG ou GIF, com no máximo %(megabytes)s MiB e %(pixels)s pixels de "
 "lado. Deixe vazio para manter o emblema atual."
 
-#: apps/achievements/forms.py:109
+#: apps/achievements/forms.py:113
 msgid "Only approved developers and staff can make achievements official."
 msgstr ""
 "Só desenvolvedores aprovados e a equipe podem tornar conquistas oficiais."
 
-#: apps/achievements/forms.py:115
+#: apps/achievements/forms.py:119
 msgid ""
 "Another developer claimed this game. Only they, their collaborators and "
 "staff can make its achievements official."
@@ -302,11 +302,11 @@ msgstr ""
 "Outro desenvolvedor reservou este jogo. Só ele, os colaboradores dele e a "
 "equipe podem tornar as conquistas oficiais."
 
-#: apps/achievements/forms.py:137
+#: apps/achievements/forms.py:141
 msgid "Set"
 msgstr "Set"
 
-#: apps/achievements/forms.py:139
+#: apps/achievements/forms.py:143
 msgid ""
 "The core set holds the game's own 100%. A subset holds challenges players "
 "opt into."
@@ -314,40 +314,40 @@ msgstr ""
 "O set principal tem os 100% do jogo em si. Um subset tem desafios que o "
 "jogador escolhe ativar."
 
-#: apps/achievements/forms.py:150
+#: apps/achievements/forms.py:154
 #, python-format
 msgid "%(title)s (%(type)s subset)"
 msgstr "%(title)s (subset %(type)s)"
 
-#: apps/achievements/forms.py:155 apps/games/page.py:60
+#: apps/achievements/forms.py:159 apps/games/page.py:60
 #: templates/docs/creating-achievements.html:13
 msgid "Core set"
 msgstr "Set principal"
 
-#: apps/achievements/forms.py:163 templates/achievements/code-notes.html:22
+#: apps/achievements/forms.py:167 templates/achievements/code-notes.html:22
 #: templates/components/site-menu.html:11
 msgid "Search"
 msgstr "Buscar"
 
-#: apps/achievements/forms.py:170
+#: apps/achievements/forms.py:174
 msgid "Note"
 msgstr "Anotação"
 
-#: apps/achievements/forms.py:172
+#: apps/achievements/forms.py:177
 msgid "What the address holds, with its size, its values and what they mean."
 msgstr ""
 "O que esse endereço guarda, com o tamanho, os valores e o que eles "
 "significam."
 
-#: apps/achievements/forms.py:180 templates/achievements/code-note-edit.html:16
+#: apps/achievements/forms.py:185 templates/achievements/code-note-edit.html:16
 msgid "Address"
 msgstr "Endereço"
 
-#: apps/achievements/forms.py:182
+#: apps/achievements/forms.py:187
 msgid "In hexadecimal, such as 0x001234."
 msgstr "Em hexadecimal, como 0x001234."
 
-#: apps/achievements/forms.py:191
+#: apps/achievements/forms.py:196
 #, python-format
 msgid "Enter a hexadecimal address from 0x0 to 0x%(max)x, such as 0x001234."
 msgstr "Digite um endereço hexadecimal de 0x0 a 0x%(max)x, como 0x001234."
@@ -568,42 +568,46 @@ msgstr "A condição é longa demais. O máximo é %(limit)s bytes."
 msgid "rcheevos cannot parse this condition: %(reason)s."
 msgstr "O rcheevos não consegue interpretar esta condição: %(reason)s."
 
-#: apps/achievements/views.py:64
+#: apps/achievements/views.py:66
 msgid "Achievement saved."
 msgstr "Conquista salva."
 
-#: apps/achievements/views.py:158
+#: apps/achievements/views.py:160
 msgid "Achievement reverted."
 msgstr "Conquista revertida."
 
-#: apps/achievements/views.py:220
+#: apps/achievements/views.py:222
 msgid "No badge to change. Choose at least one image."
 msgstr "Nenhum emblema para trocar. Escolha pelo menos uma imagem."
 
-#: apps/achievements/views.py:233
+#: apps/achievements/views.py:235
 #, python-format
 msgid "%(count)d badge changed."
 msgid_plural "%(count)d badges changed."
 msgstr[0] "%(count)d emblema trocado."
 msgstr[1] "%(count)d emblemas trocados."
 
-#: apps/achievements/views.py:294
+#: apps/achievements/views.py:296
 msgid "Invalid code note search"
 msgstr "Busca de anotações de código inválida"
 
-#: apps/achievements/views.py:331
+#: apps/achievements/views.py:341
 msgid "This game already has a note at this address. Edit that one instead."
 msgstr "Este jogo já tem uma anotação nesse endereço. Edite a que já existe."
 
-#: apps/achievements/views.py:335
+#: apps/achievements/views.py:345
+msgid "This game has as many code notes as it can hold."
+msgstr "Este jogo já tem o máximo de anotações de código que cabe nele."
+
+#: apps/achievements/views.py:348
 msgid "Code note added."
 msgstr "Anotação de código adicionada."
 
-#: apps/achievements/views.py:353
+#: apps/achievements/views.py:366
 msgid "Code note saved."
 msgstr "Anotação de código salva."
 
-#: apps/achievements/views.py:365
+#: apps/achievements/views.py:378
 msgid "Code note deleted."
 msgstr "Anotação de código excluída."
 
@@ -1696,7 +1700,9 @@ msgstr "Olá, %(username)s"
 msgid ""
 "Someone tried to sign up on RetroPlatinas with this email, which already "
 "belongs to your account."
-msgstr "Alguém tentou se cadastrar no RetroPlatinas com este e-mail, que já é da sua conta."
+msgstr ""
+"Alguém tentou se cadastrar no RetroPlatinas com este e-mail, que já é da sua "
+"conta."
 
 #: templates/accounts/account-exists-email.txt:5
 msgid "If it was you, log in:"
@@ -2914,16 +2920,12 @@ msgstr "Abra o editor"
 
 #: templates/docs/creating-achievements.html:41
 msgid ""
-"Log in, open the game's page and press New achievement. In a subset's "
-"section, the button is New achievement in this subset. The editor asks for "
-"the set, a title and a description in English (and, optionally, in "
-"Portuguese), the points, the type, a badge image, the condition and the "
-"status."
-msgstr ""
-"Entre, abra a página do jogo e clique em Nova conquista. Na seção de um "
-"subset, o botão é Nova conquista neste subset. O editor pede o set, um "
-"título e uma descrição em inglês (e, se quiser, em português), os pontos, o "
-"tipo, uma imagem de emblema, a condição e o status."
+"Log in with your developer account, open the game's page and press New "
+"achievement. In a subset's section, the button is New achievement in this "
+"subset. The editor asks for the set, a title and a description in English "
+"(and, optionally, in Portuguese), the points, the type, a badge image, the "
+"condition and the status."
+msgstr "Entre com sua conta de desenvolvedor, abra a página do jogo e clique em Nova conquista. Na seção de um subset, o botão é Nova conquista neste subset. O editor pede o set, um título e uma descrição em inglês (e, se quiser, em português), os pontos, o tipo, uma imagem de emblema, a condição e o status."
 
 #: templates/docs/creating-achievements.html:42
 msgid "See the games →"
@@ -3898,11 +3900,9 @@ msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:71
 msgid ""
-"Anyone can read and search them. A logged-in player can add new ones, and "
-"the author or staff can edit or delete a note."
-msgstr ""
-"Qualquer pessoa pode ler e buscar as anotações. Jogadores logados podem "
-"adicionar novas, e o autor ou a equipe pode editar ou apagar cada anotação."
+"Anyone can read and search them. Developers and staff add new ones, and the "
+"author or staff can edit or delete a note."
+msgstr "Qualquer pessoa pode ler e buscar as anotações. Desenvolvedores e a equipe adicionam novas, e o autor ou a equipe pode editar ou apagar cada anotação."
 
 #: templates/docs/statuses-and-contributing.html:72
 msgid ""

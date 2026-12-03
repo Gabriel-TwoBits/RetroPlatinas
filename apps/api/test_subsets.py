@@ -59,8 +59,8 @@ def clear_cache():
     cache.clear()
 
 
-def _user(username, token):
-    user = User.objects.create_user(username=username, password="pw")
+def _user(username, token, is_developer=False):
+    user = User.objects.create_user(username=username, password="pw", is_developer=is_developer)
     user.api_token = token
     user.api_token_expires_at = timezone.now() + API_TOKEN_LIFETIME
     user.save(update_fields=["api_token", "api_token_expires_at"])
@@ -69,7 +69,7 @@ def _user(username, token):
 
 @pytest.fixture
 def player(db):
-    return _user(PLAYER, PLAYER_TOKEN)
+    return _user(PLAYER, PLAYER_TOKEN, is_developer=True)
 
 
 @pytest.fixture
