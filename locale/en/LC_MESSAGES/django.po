@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 23:01-0300\n"
+"POT-Creation-Date: 2026-12-03 13:28-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -798,6 +798,59 @@ msgid ""
 "hardcore and softcore."
 msgstr ""
 
+#: apps/core/duckstation.py:64
+msgid "This script runs on Linux and macOS; on Windows use the .ps1 one."
+msgstr ""
+
+#: apps/core/duckstation.py:66
+msgid ""
+"DuckStation's settings.ini was not found. Open DuckStation once so it "
+"creates it, close it and run this again, or pass the path to settings.ini as "
+"an argument."
+msgstr ""
+
+#: apps/core/duckstation.py:69
+msgid ""
+"DuckStation is open. Close it and run this again: it rewrites settings.ini."
+msgstr ""
+
+#: apps/core/duckstation.py:70
+msgid "Settings file:"
+msgstr ""
+
+#: apps/core/duckstation.py:71
+msgid "Backup of the previous settings:"
+msgstr ""
+
+#: apps/core/duckstation.py:73
+#, python-format
+msgid ""
+"Done: DuckStation now plays on %(url)s. Open it, go to Settings → "
+"Achievements and log in with your RetroPlatinas username and password."
+msgstr ""
+
+#: apps/core/duckstation.py:78
+msgid ""
+"Done: DuckStation is back on RetroAchievements. Open it, go to Settings → "
+"Achievements and log in with your RetroAchievements account."
+msgstr ""
+
+#: apps/core/duckstation.py:81
+msgid "Open DuckStation now? [y/N]"
+msgstr ""
+
+#: apps/core/duckstation.py:82
+msgid "y"
+msgstr ""
+
+#: apps/core/duckstation.py:83
+msgid "Open DuckStation yourself when you want to play."
+msgstr ""
+
+#: apps/core/duckstation.py:84
+msgid "Press Enter to close"
+msgstr ""
+
 #: apps/core/feed.py:15
 msgctxt "feed filter"
 msgid "All"
@@ -808,15 +861,15 @@ msgctxt "feed filter"
 msgid "Friends"
 msgstr ""
 
-#: apps/core/views.py:29
+#: apps/core/views.py:30
 msgid "Privacy policy"
 msgstr ""
 
-#: apps/core/views.py:39
+#: apps/core/views.py:40
 msgid "Terms of use"
 msgstr ""
 
-#: apps/core/views.py:55
+#: apps/core/views.py:56
 msgid "Unknown feed filter"
 msgstr ""
 
@@ -3041,44 +3094,97 @@ msgstr ""
 
 #: templates/docs/getting-started.html:26
 msgid ""
-"Close DuckStation, open its settings.ini in a text editor and set the server "
-"address in the [Cheevos] section (add the section if it isn't there):"
+"Close DuckStation and run the script for your system. It finds DuckStation's "
+"settings.ini, keeps a backup copy beside it, sets this site as the "
+"achievements server and removes the saved login: otherwise DuckStation would "
+"send your RetroAchievements login token to this site."
 msgstr ""
 
 #: templates/docs/getting-started.html:29
-msgid ""
-"settings.ini lives in DuckStation's user folder: Documents\\DuckStation on "
-"Windows, ~/.local/share/duckstation on Linux, ~/Library/Application Support/"
-"DuckStation on macOS."
+msgid "Script for Windows (.ps1)"
 msgstr ""
 
-#: templates/docs/getting-started.html:32
-msgid "Log in from the emulator"
+#: templates/docs/getting-started.html:30
+msgid "Right-click the downloaded file and choose Run with PowerShell."
 msgstr ""
 
 #: templates/docs/getting-started.html:33
+msgid "Script for Linux and macOS (.sh)"
+msgstr ""
+
+#: templates/docs/getting-started.html:34
+msgid "In a terminal, in the folder you saved it to:"
+msgstr ""
+
+#: templates/docs/getting-started.html:38
+msgid ""
+"Both are plain text: open them in a text editor before running them to read "
+"what they do, listed step by step at the top. To go back to "
+"RetroAchievements, run the script again with -Undo on Windows or --undo on "
+"Linux and macOS."
+msgstr ""
+
+#: templates/docs/getting-started.html:40
+msgid "Prefer to do it by hand?"
+msgstr ""
+
+#: templates/docs/getting-started.html:42
+msgid ""
+"If DuckStation is logged in to RetroAchievements, log out in Settings → "
+"Achievements. Then close DuckStation: it rewrites settings.ini and would "
+"undo the change."
+msgstr ""
+
+#: templates/docs/getting-started.html:44
+msgid ""
+"Open settings.ini in a text editor and set the server address in the "
+"[Cheevos] section (add the section if it isn't there):"
+msgstr ""
+
+#: templates/docs/getting-started.html:48
+#, python-format
+msgid ""
+"settings.ini is in DuckStation's user folder. On Windows it is "
+"%%LOCALAPPDATA%%\\DuckStation, or Documents\\DuckStation if that folder "
+"exists. On Linux it is ~/.local/share/duckstation, or $XDG_CONFIG_HOME/"
+"duckstation if that variable is set. On macOS it is ~/Library/Application "
+"Support/DuckStation. If a settings.ini or a portable.txt sits beside the "
+"DuckStation program, that settings.ini is the one it uses."
+msgstr ""
+
+#: templates/docs/getting-started.html:49
+msgid ""
+"To go back to RetroAchievements, log out, close DuckStation and delete the "
+"Host line."
+msgstr ""
+
+#: templates/docs/getting-started.html:54
+msgid "Log in from the emulator"
+msgstr ""
+
+#: templates/docs/getting-started.html:55
 msgid ""
 "Open DuckStation, go to Settings → Achievements, enable achievements and log "
 "in with your RetroPlatinas username and password. DuckStation remembers the "
 "login, so you only do this once."
 msgstr ""
 
-#: templates/docs/getting-started.html:36
+#: templates/docs/getting-started.html:58
 msgid "Play"
 msgstr ""
 
-#: templates/docs/getting-started.html:37
+#: templates/docs/getting-started.html:59
 msgid ""
 "Load a game that has a set — today, Crash Bandicoot (PS1). Its core set "
 "loads on its own; achievements pop up as you unlock them and show up on your "
 "profile."
 msgstr ""
 
-#: templates/docs/getting-started.html:43
+#: templates/docs/getting-started.html:65
 msgid "Core set and subsets"
 msgstr ""
 
-#: templates/docs/getting-started.html:44
+#: templates/docs/getting-started.html:66
 #, python-format
 msgid ""
 "A game's core set is its normal 100%%: what the game itself asks of you to "
@@ -3087,7 +3193,7 @@ msgid ""
 "unlocked in hardcore earns the platinum."
 msgstr ""
 
-#: templates/docs/getting-started.html:45
+#: templates/docs/getting-started.html:67
 msgid ""
 "Challenges such as deathless runs or no-hit bosses live in subsets, each "
 "with its own completion seal. A bonus or challenge subset stays off until "
@@ -3096,35 +3202,35 @@ msgid ""
 "exclusive subset plays when you load the disc it is made for."
 msgstr ""
 
-#: templates/docs/getting-started.html:49
+#: templates/docs/getting-started.html:71
 msgid "Hardcore mode"
 msgstr ""
 
-#: templates/docs/getting-started.html:50
+#: templates/docs/getting-started.html:72
 msgid ""
 "Hardcore Mode, in the same Achievements settings, turns off save states, "
 "cheats and rewind. Unlocks earned that way carry the hardcore seal and are "
 "shown apart from softcore ones; they are worth the same points."
 msgstr ""
 
-#: templates/docs/getting-started.html:51
+#: templates/docs/getting-started.html:73
 msgid ""
 "An achievement unlocked in hardcore also counts as unlocked in softcore, so "
 "its points go to both totals. One unlocked in softcore can still be earned "
 "again in hardcore later. Leaderboards only run in hardcore."
 msgstr ""
 
-#: templates/docs/getting-started.html:55
+#: templates/docs/getting-started.html:77
 msgid "Softcore mode"
 msgstr ""
 
-#: templates/docs/getting-started.html:56
+#: templates/docs/getting-started.html:78
 msgid ""
 "With Hardcore Mode off you play in softcore: save states, cheats and rewind "
 "work, and unlocks count only toward your softcore total."
 msgstr ""
 
-#: templates/docs/getting-started.html:61
+#: templates/docs/getting-started.html:83
 #, python-format
 msgid ""
 "Something did not unlock? See the <a href=\"%(faq_url)s\" class=\"text-"

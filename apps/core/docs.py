@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from django.utils.translation import gettext_lazy as _
 
 from apps.achievements.models import Achievement
+from apps.core.duckstation import server_url
 from apps.games.models import GameHash
 
 GETTING_STARTED = "getting-started"
@@ -16,8 +17,7 @@ def _no_extra_context(request):
 
 
 def _getting_started_context(request):
-    # The address DuckStation needs as its [Cheevos] Host: this site's origin, no trailing slash.
-    return {"server_url": request.build_absolute_uri("/").rstrip("/")}
+    return {"server_url": server_url(request)}
 
 
 def _statuses_context(request):

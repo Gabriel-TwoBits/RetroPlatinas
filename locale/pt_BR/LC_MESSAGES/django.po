@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 23:01-0300\n"
+"POT-Creation-Date: 2026-12-03 13:28-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -829,6 +829,69 @@ msgstr ""
 "Discos suportados, subsets e o platinado, conquistas que não desbloquearam, "
 "hardcore e softcore."
 
+#: apps/core/duckstation.py:64
+msgid "This script runs on Linux and macOS; on Windows use the .ps1 one."
+msgstr "Este script roda no Linux e no macOS; no Windows, use o .ps1."
+
+#: apps/core/duckstation.py:66
+msgid ""
+"DuckStation's settings.ini was not found. Open DuckStation once so it "
+"creates it, close it and run this again, or pass the path to settings.ini as "
+"an argument."
+msgstr ""
+"O settings.ini do DuckStation não foi encontrado. Abra o DuckStation uma vez "
+"para ele criar o arquivo, feche e rode isto de novo, ou passe o caminho do "
+"settings.ini como argumento."
+
+#: apps/core/duckstation.py:69
+msgid ""
+"DuckStation is open. Close it and run this again: it rewrites settings.ini."
+msgstr ""
+"O DuckStation está aberto. Feche e rode isto de novo: ele regrava o "
+"settings.ini."
+
+#: apps/core/duckstation.py:70
+msgid "Settings file:"
+msgstr "Arquivo de configurações:"
+
+#: apps/core/duckstation.py:71
+msgid "Backup of the previous settings:"
+msgstr "Cópia das configurações anteriores:"
+
+#: apps/core/duckstation.py:73
+#, python-format
+msgid ""
+"Done: DuckStation now plays on %(url)s. Open it, go to Settings → "
+"Achievements and log in with your RetroPlatinas username and password."
+msgstr ""
+"Pronto: o DuckStation agora joga no %(url)s. Abra o DuckStation, vá em "
+"Configurações → Conquistas e entre com o usuário e a senha do RetroPlatinas."
+
+#: apps/core/duckstation.py:78
+msgid ""
+"Done: DuckStation is back on RetroAchievements. Open it, go to Settings → "
+"Achievements and log in with your RetroAchievements account."
+msgstr ""
+"Pronto: o DuckStation voltou para o RetroAchievements. Abra o DuckStation, "
+"vá em Configurações → Conquistas e entre com a sua conta do "
+"RetroAchievements."
+
+#: apps/core/duckstation.py:81
+msgid "Open DuckStation now? [y/N]"
+msgstr "Abrir o DuckStation agora? [s/N]"
+
+#: apps/core/duckstation.py:82
+msgid "y"
+msgstr "s"
+
+#: apps/core/duckstation.py:83
+msgid "Open DuckStation yourself when you want to play."
+msgstr "Abra o DuckStation quando quiser jogar."
+
+#: apps/core/duckstation.py:84
+msgid "Press Enter to close"
+msgstr "Aperte Enter para fechar"
+
 #: apps/core/feed.py:15
 msgctxt "feed filter"
 msgid "All"
@@ -839,15 +902,15 @@ msgctxt "feed filter"
 msgid "Friends"
 msgstr "Amigos"
 
-#: apps/core/views.py:29
+#: apps/core/views.py:30
 msgid "Privacy policy"
 msgstr "Política de privacidade"
 
-#: apps/core/views.py:39
+#: apps/core/views.py:40
 msgid "Terms of use"
 msgstr "Termos de uso"
 
-#: apps/core/views.py:55
+#: apps/core/views.py:56
 msgid "Unknown feed filter"
 msgstr "Filtro de feed desconhecido"
 
@@ -3287,28 +3350,99 @@ msgstr "Aponte o DuckStation para o RetroPlatinas"
 
 #: templates/docs/getting-started.html:26
 msgid ""
-"Close DuckStation, open its settings.ini in a text editor and set the server "
-"address in the [Cheevos] section (add the section if it isn't there):"
+"Close DuckStation and run the script for your system. It finds DuckStation's "
+"settings.ini, keeps a backup copy beside it, sets this site as the "
+"achievements server and removes the saved login: otherwise DuckStation would "
+"send your RetroAchievements login token to this site."
 msgstr ""
-"Feche o DuckStation, abra o settings.ini dele em um editor de texto e defina "
-"o endereço do servidor na seção [Cheevos] (crie a seção se ela não existir):"
+"Feche o DuckStation e rode o script do seu sistema. Ele encontra o "
+"settings.ini do DuckStation, guarda uma cópia ao lado dele, coloca este site "
+"como servidor de conquistas e apaga o login salvo: senão o DuckStation "
+"mandaria para este site o token do seu login no RetroAchievements."
 
 #: templates/docs/getting-started.html:29
-msgid ""
-"settings.ini lives in DuckStation's user folder: Documents\\DuckStation on "
-"Windows, ~/.local/share/duckstation on Linux, ~/Library/Application Support/"
-"DuckStation on macOS."
-msgstr ""
-"O settings.ini fica na pasta de usuário do DuckStation: "
-"Documents\\DuckStation no Windows (a pasta Documentos no Explorer), ~/.local/"
-"share/duckstation no Linux, ~/Library/Application Support/DuckStation no "
-"macOS."
+msgid "Script for Windows (.ps1)"
+msgstr "Script para Windows (.ps1)"
 
-#: templates/docs/getting-started.html:32
+#: templates/docs/getting-started.html:30
+msgid "Right-click the downloaded file and choose Run with PowerShell."
+msgstr ""
+"Clique com o botão direito no arquivo baixado e escolha Executar com o "
+"PowerShell."
+
+#: templates/docs/getting-started.html:33
+msgid "Script for Linux and macOS (.sh)"
+msgstr "Script para Linux e macOS (.sh)"
+
+#: templates/docs/getting-started.html:34
+msgid "In a terminal, in the folder you saved it to:"
+msgstr "Num terminal, na pasta em que você salvou o arquivo:"
+
+#: templates/docs/getting-started.html:38
+msgid ""
+"Both are plain text: open them in a text editor before running them to read "
+"what they do, listed step by step at the top. To go back to "
+"RetroAchievements, run the script again with -Undo on Windows or --undo on "
+"Linux and macOS."
+msgstr ""
+"Os dois são texto puro: abra num editor de texto antes de rodar para ler o "
+"que eles fazem, com o passo a passo no começo do arquivo. Para voltar ao "
+"RetroAchievements, rode o script de novo com -Undo no Windows ou --undo no "
+"Linux e no macOS."
+
+#: templates/docs/getting-started.html:40
+msgid "Prefer to do it by hand?"
+msgstr "Prefere fazer à mão?"
+
+#: templates/docs/getting-started.html:42
+msgid ""
+"If DuckStation is logged in to RetroAchievements, log out in Settings → "
+"Achievements. Then close DuckStation: it rewrites settings.ini and would "
+"undo the change."
+msgstr ""
+"Se o DuckStation estiver conectado ao RetroAchievements, saia da conta em "
+"Configurações → Conquistas. Depois feche o DuckStation: ele regrava o "
+"settings.ini e desfaria a mudança."
+
+#: templates/docs/getting-started.html:44
+msgid ""
+"Open settings.ini in a text editor and set the server address in the "
+"[Cheevos] section (add the section if it isn't there):"
+msgstr ""
+"Abra o settings.ini num editor de texto e coloque o endereço do servidor na "
+"seção [Cheevos] (crie a seção se ela não existir):"
+
+#: templates/docs/getting-started.html:48
+#, python-format
+msgid ""
+"settings.ini is in DuckStation's user folder. On Windows it is "
+"%%LOCALAPPDATA%%\\DuckStation, or Documents\\DuckStation if that folder "
+"exists. On Linux it is ~/.local/share/duckstation, or $XDG_CONFIG_HOME/"
+"duckstation if that variable is set. On macOS it is ~/Library/Application "
+"Support/DuckStation. If a settings.ini or a portable.txt sits beside the "
+"DuckStation program, that settings.ini is the one it uses."
+msgstr ""
+"O settings.ini fica na pasta de usuário do DuckStation. No Windows é "
+"%%LOCALAPPDATA%%\\DuckStation, ou Documentos\\DuckStation se essa pasta "
+"existir. No Linux é ~/.local/share/duckstation, ou "
+"$XDG_CONFIG_HOME/duckstation se essa variável estiver definida. No macOS é "
+"~/Library/Application Support/DuckStation. Se houver um settings.ini ou um "
+"portable.txt ao lado do programa do DuckStation, é esse settings.ini que ele "
+"usa."
+
+#: templates/docs/getting-started.html:49
+msgid ""
+"To go back to RetroAchievements, log out, close DuckStation and delete the "
+"Host line."
+msgstr ""
+"Para voltar ao RetroAchievements, saia da conta, feche o DuckStation e "
+"apague a linha do Host."
+
+#: templates/docs/getting-started.html:54
 msgid "Log in from the emulator"
 msgstr "Entre pelo emulador"
 
-#: templates/docs/getting-started.html:33
+#: templates/docs/getting-started.html:55
 msgid ""
 "Open DuckStation, go to Settings → Achievements, enable achievements and log "
 "in with your RetroPlatinas username and password. DuckStation remembers the "
@@ -3318,11 +3452,11 @@ msgstr ""
 "entre com o seu usuário e senha do RetroPlatinas. O DuckStation lembra o "
 "login, então você só faz isso uma vez."
 
-#: templates/docs/getting-started.html:36
+#: templates/docs/getting-started.html:58
 msgid "Play"
 msgstr "Jogue"
 
-#: templates/docs/getting-started.html:37
+#: templates/docs/getting-started.html:59
 msgid ""
 "Load a game that has a set — today, Crash Bandicoot (PS1). Its core set "
 "loads on its own; achievements pop up as you unlock them and show up on your "
@@ -3332,11 +3466,11 @@ msgstr ""
 "principal carrega sozinho; as conquistas aparecem na tela quando você as "
 "desbloqueia e vão para o seu perfil."
 
-#: templates/docs/getting-started.html:43
+#: templates/docs/getting-started.html:65
 msgid "Core set and subsets"
 msgstr "Set principal e subsets"
 
-#: templates/docs/getting-started.html:44
+#: templates/docs/getting-started.html:66
 #, python-format
 msgid ""
 "A game's core set is its normal 100%%: what the game itself asks of you to "
@@ -3349,7 +3483,7 @@ msgstr ""
 "perdíveis e grinds longos, então dá para começar sem guia. Desbloquear em "
 "hardcore todas as conquistas oficiais do set principal rende o platinado."
 
-#: templates/docs/getting-started.html:45
+#: templates/docs/getting-started.html:67
 msgid ""
 "Challenges such as deathless runs or no-hit bosses live in subsets, each "
 "with its own completion seal. A bonus or challenge subset stays off until "
@@ -3364,11 +3498,11 @@ msgstr ""
 "emulador. Um subset especial ou exclusivo é jogado quando você carrega o "
 "disco para o qual foi feito."
 
-#: templates/docs/getting-started.html:49
+#: templates/docs/getting-started.html:71
 msgid "Hardcore mode"
 msgstr "Modo hardcore"
 
-#: templates/docs/getting-started.html:50
+#: templates/docs/getting-started.html:72
 msgid ""
 "Hardcore Mode, in the same Achievements settings, turns off save states, "
 "cheats and rewind. Unlocks earned that way carry the hardcore seal and are "
@@ -3378,7 +3512,7 @@ msgstr ""
 "states, cheats e rewind. Os desbloqueios feitos assim levam o selo hardcore "
 "e aparecem à parte dos softcore; eles valem os mesmos pontos."
 
-#: templates/docs/getting-started.html:51
+#: templates/docs/getting-started.html:73
 msgid ""
 "An achievement unlocked in hardcore also counts as unlocked in softcore, so "
 "its points go to both totals. One unlocked in softcore can still be earned "
@@ -3389,11 +3523,11 @@ msgstr ""
 "softcore ainda pode ser conquistada de novo no hardcore depois. Os placares "
 "só funcionam no hardcore."
 
-#: templates/docs/getting-started.html:55
+#: templates/docs/getting-started.html:77
 msgid "Softcore mode"
 msgstr "Modo softcore"
 
-#: templates/docs/getting-started.html:56
+#: templates/docs/getting-started.html:78
 msgid ""
 "With Hardcore Mode off you play in softcore: save states, cheats and rewind "
 "work, and unlocks count only toward your softcore total."
@@ -3401,7 +3535,7 @@ msgstr ""
 "Com o Modo Hardcore desligado você joga no softcore: save states, trapaças e "
 "rebobinar funcionam, e os desbloqueios contam só para o seu total softcore."
 
-#: templates/docs/getting-started.html:61
+#: templates/docs/getting-started.html:83
 #, python-format
 msgid ""
 "Something did not unlock? See the <a href=\"%(faq_url)s\" class=\"text-"
@@ -4682,6 +4816,16 @@ msgstr "Jogue este jogo para poder reportar problemas nas conquistas dele."
 #: templates/tickets/section.html:31
 msgid "Log in to report a problem"
 msgstr "Entre para reportar um problema"
+
+#~ msgid ""
+#~ "settings.ini lives in DuckStation's user folder: Documents\\DuckStation "
+#~ "on Windows, ~/.local/share/duckstation on Linux, ~/Library/Application "
+#~ "Support/DuckStation on macOS."
+#~ msgstr ""
+#~ "O settings.ini fica na pasta de usuário do DuckStation: "
+#~ "Documents\\DuckStation no Windows (a pasta Documentos no Explorer), "
+#~ "~/.local/share/duckstation no Linux, ~/Library/Application Support/"
+#~ "DuckStation no macOS."
 
 #~ msgid ""
 #~ "Anyone logged in writes unofficial achievements. Developers also claim a "

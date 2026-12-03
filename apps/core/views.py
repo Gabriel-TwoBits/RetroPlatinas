@@ -7,6 +7,7 @@ from django.utils.translation import gettext
 from django.views.decorators.http import require_safe
 
 from .docs import DOC_PAGES, DOC_PAGES_BY_SLUG
+from .duckstation import setup_script_response
 from .feed import (
     FEED_UNLOCKS_SHOWN,
     FILTER_ALL,
@@ -79,6 +80,11 @@ def feed_list(request):
 @require_safe
 def docs_index(request):
     return render(request, "docs/index.html", {"doc_pages": DOC_PAGES})
+
+
+@require_safe
+def duckstation_setup(request, kind):
+    return setup_script_response(request, kind)
 
 
 @require_safe

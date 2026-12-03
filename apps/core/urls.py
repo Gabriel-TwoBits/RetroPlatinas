@@ -17,5 +17,10 @@ urlpatterns = [
         {"slug": GETTING_STARTED},
         name="getting_started",
     ),
+    path(
+        "docs/duckstation-setup.<str:kind>",
+        views.duckstation_setup,
+        name="duckstation_setup",
+    ),
     path("docs/<slug:slug>/", views.docs_page, name="docs_page"),
 ]
