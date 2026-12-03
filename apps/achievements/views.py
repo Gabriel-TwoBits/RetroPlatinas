@@ -5,9 +5,10 @@ from django.db import transaction
 from django.http import HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.utils.translation import gettext
+from django.utils.translation import gettext, ngettext
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
+from apps.achievements import badges
 from apps.achievements.code_notes import (
     add_code_note,
     address_label,
@@ -17,6 +18,7 @@ from apps.achievements.code_notes import (
 )
 from apps.achievements.editing import can_edit
 from apps.achievements.forms import (
+    BADGE_UPLOAD_ACCEPT,
     AchievementForm,
     CodeNoteForm,
     CodeNoteSearchForm,
@@ -29,6 +31,7 @@ from apps.claims.claiming import may_build
 from apps.comments.threads import thread
 from apps.core import stats
 from apps.games.models import Game
+from apps.games.page import game_sets
 from apps.games.sets import session_game
 from apps.images.catalog import badge_path
 from apps.tickets.reporting import can_report
@@ -154,6 +157,83 @@ def revert_achievement(request, game_id, achievement_id, revision_id):
         revert(achievement, revision, request.user)
         messages.success(request, gettext("Achievement reverted."))
         return redirect("achievement_history", game_id=game_id, achievement_id=achievement.pk)
+
+
+# --- A game's badges ---
+
+
+def _badges_page(request, game, refusals=()):
+    sets = game_sets(game)
+    rows = [
+        {
+            "achievement": achievement,
+            "badge_url": badge_path(achievement.badge_name),
+            "editable": can_edit(request.user, achievement.author_id),
+            "field": f"{badges.ROW_FIELD_PREFIX}{achievement.pk}",
+        }
+        for achievement in badges.game_achievements(sets)
+    ]
+    return render(
+        request,
+        "achievements/badges.html",
+        {
+            "game": game,
+            "rows": rows,
+            "refusals": refusals,
+            "bulk_field": badges.BULK_FIELD,
+            "accept": BADGE_UPLOAD_ACCEPT,
+        },
+    )
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def game_badges(request, game_id):
+    """Every achievement of the game's sets with its badge; a POST stages the uploaded files and
+    asks for confirmation."""
+    game = get_object_or_404(Game, pk=game_id)
+    if game.is_subset:
+        return _parent_page(request, "game_badges", game)
+    elif request.method == "POST":
+        achievements = badges.game_achievements(game_sets(game))
+        staged, refusals = badges.stage(request.user, achievements, request.FILES)
+        if staged:
+            return render(
+                request,
+                "achievements/badges-confirm.html",
+                {
+                    "game": game,
+                    "staged": [
+                        {
+                            "achievement": item.achievement,
+                            "field": f"{badges.ROW_FIELD_PREFIX}{item.achievement.pk}",
+                            "badge_name": item.badge.name,
+                            "old_url": badge_path(item.achievement.badge_name),
+                            "new_url": badge_path(item.badge.name),
+                        }
+                        for item in staged
+                    ],
+                    "refusals": refusals,
+                },
+            )
+        else:
+            messages.error(request, gettext("No badge to change: choose at least one image."))
+            return _badges_page(request, game, refusals)
+    else:
+        return _badges_page(request, game)
+
+
+@login_required
+@require_POST
+def confirm_game_badges(request, game_id):
+    game = get_object_or_404(Game, pk=game_id, set_type__isnull=True)
+    changed = badges.apply(request.user, game_sets(game), badges.staged_choices(request.POST))
+    messages.success(
+        request,
+        ngettext("%(count)d badge changed.", "%(count)d badges changed.", changed)
+        % {"count": changed},
+    )
+    return redirect("game_badges", game_id=game.pk)
 
 
 # --- Code notes ---

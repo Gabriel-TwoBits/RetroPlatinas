@@ -28,6 +28,12 @@ urlpatterns = [
         views.revert_achievement,
         name="achievement_revert",
     ),
+    path("games/<int:game_id>/badges/", views.game_badges, name="game_badges"),
+    path(
+        "games/<int:game_id>/badges/confirm/",
+        views.confirm_game_badges,
+        name="game_badges_confirm",
+    ),
     path("games/<int:game_id>/code-notes/", views.code_notes, name="code_notes"),
     path("games/<int:game_id>/code-notes/new/", views.new_code_note, name="code_note_new"),
     path(

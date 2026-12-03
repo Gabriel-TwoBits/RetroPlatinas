@@ -4,6 +4,7 @@ and sessions of the game's core set and of each of its subsets."""
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import pgettext_lazy
 
+from apps.achievements.badges import can_change_any
 from apps.achievements.editing import can_edit
 from apps.achievements.models import Achievement, UserUnlock
 from apps.claims.claiming import may_build
@@ -330,6 +331,7 @@ def game_context(game, viewer):
         "official_achievements": len(official),
         "official_points": sum(row["achievement"].points for row in official),
         "can_add_subsets": viewer.is_staff,
+        "can_change_badges": can_change_any(viewer, sets),
         "thread": thread(game, viewer),
         "set_request": request_context(game, viewer),
         "claim": claim_context(game, viewer),
