@@ -75,7 +75,8 @@ services:
   tunnel:
     image: docker.io/cloudflare/cloudflared:latest
     restart: unless-stopped
-    command: tunnel --no-autoupdate run --url http://web:8000
+    # The tunnel's public hostname, set in Cloudflare's dashboard, points at http://web:8000.
+    command: tunnel --no-autoupdate run
     environment:
       TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN}
     depends_on:
