@@ -66,12 +66,22 @@ http://localhost:8000/admin/ → log in with the superuser created above.
 
 ## Accounts and email
 
-- **Failed logins:** five wrong passwords for one username from one address lock that pair out
-  for 15 minutes, on the site, the admin and the emulator's `login2` alike.
+- **Failed logins:** five wrong passwords for one username from one network (an IPv4 address, or
+  an IPv6 /64) lock that pair out for 15 minutes; 20 from one network, whatever the usernames,
+  lock the network for 15 minutes; 50 for one username, from anywhere, lock it for an hour, until
+  a new password. This holds on the site, the admin and the emulator's `login2` alike, and the
+  password asked by *Change password* and *Delete my account* counts the same way. A new password
+  also ends the emulator's sign-in (its API token).
+- **Emails on request:** sign-up, a new confirmation link and a password reset send at most 3
+  emails an hour to one address and 10 an hour from one network. Past that, sign-up and the
+  confirmation page say so; the password reset page answers as usual and sends nothing.
 - **Email confirmation:** an account signed up on the site cannot log in (site or emulator)
-  until its owner follows the link mailed at sign-up; *Didn't get the confirmation email?* on
+  until its owner follows the link mailed at sign-up, which confirms the address and sends them to
+  the login page (it never logs anyone in); *Didn't get the confirmation email?* on
   the login page mails a new one. Accounts made by `createsuperuser`, the admin or a command
-  start confirmed, and staff can tick *email verified* in the admin.
+  start confirmed, and staff can tick *email verified* in the admin. Signing up with an address
+  that already has an account answers like any sign-up, so the page tells nobody which addresses
+  have one; the address's owner is emailed instead (a new confirmation link, if still unconfirmed).
 - **Forgotten passwords:** *Forgot your password?* on the login page mails a one-time link. In
   development every email is printed to the `web` container's console
   (`podman-compose logs web`) instead of being sent. Production sends them over SMTP (see
@@ -433,7 +443,8 @@ podman-compose down -v        # stop AND delete volumes (full reset)
 - **Settings:** copy `.env.prod.example` to `.env` beside `compose.prod.yml` and fill in every
   line; the compose file refuses to start with one missing. The database and the cache live in
   podman volumes; `DATA_DIR` holds the uploads (`media/`) and the `backup` service's daily
-  compressed dumps (`backups/`, kept 14 days). Restore one with
+  compressed dumps (`backups/`, kept 14 days, readable by their owner only, without the
+  sessions table's rows). Restore one with
   `gunzip -c <dump> | podman exec -i <db container> psql -U retroplatinas retroplatinas`.
 - **Tunnel:** create a Cloudflared tunnel in Cloudflare's dashboard (Networking → Tunnels), put
   its token (the `eyJ…` part of the install command it shows) in `TUNNEL_TOKEN`, and give it a
