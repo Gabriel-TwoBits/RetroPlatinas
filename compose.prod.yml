@@ -6,7 +6,9 @@ services:
     image: docker.io/library/postgres:16-alpine
     restart: unless-stopped
     volumes:
-      - ${DATA_DIR:?set DATA_DIR}/postgres:/var/lib/postgresql/data:Z
+      # A volume on the host's own disk: Postgres needs file ownership and a reliable fsync,
+      # which a disk like NTFS over FUSE does not give. The backup service copies it to DATA_DIR.
+      - postgres_data:/var/lib/postgresql/data
     environment:
       POSTGRES_DB: retroplatinas
       POSTGRES_USER: retroplatinas
@@ -22,7 +24,7 @@ services:
     restart: unless-stopped
     command: redis-server --appendonly yes
     volumes:
-      - ${DATA_DIR:?set DATA_DIR}/redis:/data:Z
+      - redis_data:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -72,6 +74,38 @@ services:
       redis:
         condition: service_healthy
 
+  backup:
+    image: docker.io/library/postgres:16-alpine
+    restart: unless-stopped
+    # A compressed dump a day; dumps older than BACKUP_KEEP_DAYS are deleted.
+    command:
+      - sh
+      - -c
+      - |
+        set -o pipefail
+        while true; do
+          until pg_isready -h db -U retroplatinas -q; do sleep 5; done
+          dump="/backups/retroplatinas-$$(date +%Y%m%d-%H%M%S).sql.gz"
+          # Named as a dump only once pg_dump succeeds, so a failure leaves no empty file behind.
+          if pg_dump -h db -U retroplatinas retroplatinas | gzip > "$$dump.partial"; then
+            mv "$$dump.partial" "$$dump"
+          else
+            rm -f "$$dump.partial"
+            echo "backup failed" >&2
+          fi
+          find /backups -name 'retroplatinas-*.sql.gz' -mtime +"$$BACKUP_KEEP_DAYS" -delete
+          sleep "$$BACKUP_INTERVAL_SECONDS"
+        done
+    volumes:
+      - ${DATA_DIR:?set DATA_DIR}/backups:/backups:Z
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      BACKUP_KEEP_DAYS: "14"
+      BACKUP_INTERVAL_SECONDS: "86400"
+    depends_on:
+      db:
+        condition: service_healthy
+
   tunnel:
     image: docker.io/cloudflare/cloudflared:latest
     restart: unless-stopped
@@ -81,3 +115,7 @@ services:
       TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN}
     depends_on:
       - web
+
+volumes:
+  postgres_data:
+  redis_data:

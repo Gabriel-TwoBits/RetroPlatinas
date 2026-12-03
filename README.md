@@ -429,8 +429,10 @@ podman-compose down -v        # stop AND delete volumes (full reset)
 (the `tunnel` service) carries every request to `web`, and no service publishes a port.
 
 - **Settings:** copy `.env.prod.example` to `.env` beside `compose.prod.yml` and fill in every
-  line; the compose file refuses to start with one missing. `DATA_DIR` holds the database, the
-  cache and the uploads.
+  line; the compose file refuses to start with one missing. The database and the cache live in
+  podman volumes; `DATA_DIR` holds the uploads (`media/`) and the `backup` service's daily
+  compressed dumps (`backups/`, kept 14 days). Restore one with
+  `gunzip -c <dump> | podman exec -i <db container> psql -U retroplatinas retroplatinas`.
 - **Tunnel:** create a Cloudflared tunnel in Cloudflare's dashboard (Networking → Tunnels), put
   its token (the `eyJ…` part of the install command it shows) in `TUNNEL_TOKEN`, and give it a
   public hostname for the domain whose service is HTTP `web:8000`.
