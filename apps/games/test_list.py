@@ -139,6 +139,35 @@ def test_searching_crash_finds_crash_bandicoot(client, catalog, path):
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize("path", PATHS)
+def test_a_title_search_links_the_games_it_hides_for_having_no_set(client, catalog, path):
+    resp = _get(client, path, {"q": "ape"})
+
+    body = resp.content.decode()
+    assert _titles(resp) == []
+    assert "1 game without a set has “ape” in its title." in body
+    assert 'href="/games/?q=ape&amp;min_achievements=0&amp;order=title"' in body
+
+
+@pytest.mark.django_db
+def test_the_hidden_games_link_keeps_the_console(client, catalog, playstation):
+    resp = _get(client, LIST_PATH, {"q": "ape", "console": playstation.pk})
+
+    link = f"min_achievements=0&amp;order=title&amp;console={playstation.pk}"
+    assert link in resp.content.decode()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "params", [{}, {"q": "crash"}, {"q": "ape", "min_achievements": 0}], ids=str
+)
+def test_no_hidden_games_link_without_hidden_games(client, catalog, params):
+    resp = _get(client, LIST_PATH, params)
+
+    assert "without a set" not in resp.content.decode()
+
+
+@pytest.mark.django_db
 def test_console_filter_keeps_only_that_consoles_games(client, catalog, nintendo_64):
     resp = _get(client, LIST_PATH, {"console": nintendo_64.pk})
 

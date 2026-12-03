@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 19:22-0300\n"
+"POT-Creation-Date: 2026-12-03 19:26-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -1990,7 +1990,7 @@ msgstr[0] "%(shown)s jogador no ranking"
 msgstr[1] "%(shown)s jogadores no ranking"
 
 #: templates/accounts/partials/ranking-board.html:34
-#: templates/games/partials/results.html:21 templates/home.html:79
+#: templates/games/partials/results.html:26 templates/home.html:79
 #, python-format
 msgid "%(shown)s achievement"
 msgid_plural "%(shown)s achievements"
@@ -2006,20 +2006,20 @@ msgid "Ranking pages"
 msgstr "Páginas do ranking"
 
 #: templates/accounts/partials/ranking-board.html:52
-#: templates/games/partials/results.html:41
+#: templates/games/partials/results.html:46
 #: templates/leaderboards/detail.html:48 templates/notifications/list.html:29
 msgid "Previous"
 msgstr "Anterior"
 
 #: templates/accounts/partials/ranking-board.html:56
-#: templates/games/partials/results.html:45
+#: templates/games/partials/results.html:50
 #: templates/leaderboards/detail.html:52 templates/notifications/list.html:33
 #, python-format
 msgid "Page %(number)s of %(total)s"
 msgstr "Página %(number)s de %(total)s"
 
 #: templates/accounts/partials/ranking-board.html:59
-#: templates/games/partials/results.html:48
+#: templates/games/partials/results.html:53
 #: templates/leaderboards/detail.html:55 templates/notifications/list.html:35
 msgid "Next"
 msgstr "Próxima"
@@ -4102,23 +4102,36 @@ msgid_plural "%(shown)s games"
 msgstr[0] "%(shown)s jogo"
 msgstr[1] "%(shown)s jogos"
 
-#: templates/games/partials/results.html:31
+#: templates/games/partials/results.html:13
+#, python-format
+msgid ""
+"%(shown)s game without a set has “%(title)s” in its title. See it and "
+"request a set →"
+msgid_plural ""
+"%(shown)s games without a set have “%(title)s” in their title. See them and "
+"request a set →"
+msgstr[0] ""
+"%(shown)s jogo sem set tem “%(title)s” no título. Veja e peça um set →"
+msgstr[1] ""
+"%(shown)s jogos sem set têm “%(title)s” no título. Veja e peça um set →"
+
+#: templates/games/partials/results.html:36
 msgid "No games match these filters"
 msgstr "Nenhum jogo encontrado com esses filtros"
 
-#: templates/games/partials/results.html:31
+#: templates/games/partials/results.html:36
 msgid "Clear the filters →"
 msgstr "Limpar os filtros →"
 
-#: templates/games/partials/results.html:33 templates/home.html:87
+#: templates/games/partials/results.html:38 templates/home.html:87
 msgid "No official sets yet"
 msgstr "Nenhum set oficial ainda"
 
-#: templates/games/partials/results.html:33 templates/home.html:87
+#: templates/games/partials/results.html:38 templates/home.html:87
 msgid "A game shows up here as soon as it has an official achievement."
 msgstr "Um jogo aparece aqui assim que tiver uma conquista oficial."
 
-#: templates/games/partials/results.html:38
+#: templates/games/partials/results.html:43
 msgid "Games pages"
 msgstr "Páginas de jogos"
 
@@ -4744,7 +4757,9 @@ msgstr[1] "%(unread)s notificações não lidas"
 msgid ""
 "The games players most want achievements for. Ask for a set on a game's "
 "page. Each player starts with one request and gets more as they earn points."
-msgstr "Os jogos que os jogadores mais querem com conquistas. Peça um set na página do jogo. Cada jogador começa com um pedido e ganha mais conforme soma pontos."
+msgstr ""
+"Os jogos que os jogadores mais querem com conquistas. Peça um set na página "
+"do jogo. Cada jogador começa com um pedido e ganha mais conforme soma pontos."
 
 #: templates/set-requests/most-requested.html:21
 #, python-format

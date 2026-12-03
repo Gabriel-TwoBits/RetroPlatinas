@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 19:22-0300\n"
+"POT-Creation-Date: 2026-12-03 19:26-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -1911,7 +1911,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: templates/accounts/partials/ranking-board.html:34
-#: templates/games/partials/results.html:21 templates/home.html:79
+#: templates/games/partials/results.html:26 templates/home.html:79
 #, python-format
 msgid "%(shown)s achievement"
 msgid_plural "%(shown)s achievements"
@@ -1927,20 +1927,20 @@ msgid "Ranking pages"
 msgstr ""
 
 #: templates/accounts/partials/ranking-board.html:52
-#: templates/games/partials/results.html:41
+#: templates/games/partials/results.html:46
 #: templates/leaderboards/detail.html:48 templates/notifications/list.html:29
 msgid "Previous"
 msgstr ""
 
 #: templates/accounts/partials/ranking-board.html:56
-#: templates/games/partials/results.html:45
+#: templates/games/partials/results.html:50
 #: templates/leaderboards/detail.html:52 templates/notifications/list.html:33
 #, python-format
 msgid "Page %(number)s of %(total)s"
 msgstr ""
 
 #: templates/accounts/partials/ranking-board.html:59
-#: templates/games/partials/results.html:48
+#: templates/games/partials/results.html:53
 #: templates/leaderboards/detail.html:55 templates/notifications/list.html:35
 msgid "Next"
 msgstr ""
@@ -3697,23 +3697,34 @@ msgid_plural "%(shown)s games"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/games/partials/results.html:31
+#: templates/games/partials/results.html:13
+#, python-format
+msgid ""
+"%(shown)s game without a set has “%(title)s” in its title. See it and "
+"request a set →"
+msgid_plural ""
+"%(shown)s games without a set have “%(title)s” in their title. See them and "
+"request a set →"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/games/partials/results.html:36
 msgid "No games match these filters"
 msgstr ""
 
-#: templates/games/partials/results.html:31
+#: templates/games/partials/results.html:36
 msgid "Clear the filters →"
 msgstr ""
 
-#: templates/games/partials/results.html:33 templates/home.html:87
+#: templates/games/partials/results.html:38 templates/home.html:87
 msgid "No official sets yet"
 msgstr ""
 
-#: templates/games/partials/results.html:33 templates/home.html:87
+#: templates/games/partials/results.html:38 templates/home.html:87
 msgid "A game shows up here as soon as it has an official achievement."
 msgstr ""
 
-#: templates/games/partials/results.html:38
+#: templates/games/partials/results.html:43
 msgid "Games pages"
 msgstr ""
 
