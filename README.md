@@ -74,8 +74,8 @@ http://localhost:8000/admin/ → log in with the superuser created above.
   start confirmed, and staff can tick *email verified* in the admin.
 - **Forgotten passwords:** *Forgot your password?* on the login page mails a one-time link. In
   development every email is printed to the `web` container's console
-  (`podman-compose logs web`) instead of being sent. A deploy sets `DJANGO_EMAIL_BACKEND` and
-  `DJANGO_DEFAULT_FROM_EMAIL` (plus the backend's own settings) to send them for real.
+  (`podman-compose logs web`) instead of being sent. Production sends them over SMTP (see
+  [Production](#production)).
 - **Privacy and terms:** `/privacy/` and `/terms/` (linked in the footer, accepted at sign-up)
   name `PRIVACY_CONTACT_EMAIL` as the address for data requests. Production refuses to start
   without it; never commit a real address.
@@ -422,6 +422,30 @@ podman-compose logs -f web    # follow Django server logs
 podman-compose down           # stop all (data persists in volumes)
 podman-compose down -v        # stop AND delete volumes (full reset)
 ```
+
+## Production
+
+`compose.prod.yml` runs the site on one host that no one reaches directly: a Cloudflare Tunnel
+(the `tunnel` service) carries every request to `web`, and no service publishes a port.
+
+- **Settings:** copy `.env.prod.example` to `.env` beside `compose.prod.yml` and fill in every
+  line; the compose file refuses to start with one missing. `DATA_DIR` holds the database, the
+  cache and the uploads.
+- **Tunnel:** create a tunnel for the domain in Cloudflare (dashboard, or `cloudflared tunnel
+  create` and `cloudflared tunnel route dns`), then put its token
+  (`cloudflared tunnel token <name>`) in `TUNNEL_TOKEN`.
+- **Start:**
+
+  ```bash
+  podman-compose -f compose.prod.yml -p retroplatinas-prod --in-pod=false up -d --build
+  podman-compose -f compose.prod.yml -p retroplatinas-prod exec web python manage.py createsuperuser
+  ```
+
+  `web` applies migrations, then serves with gunicorn; static files are served by WhiteNoise
+  with hashed names. `/health/` answers `ok` while the database and the cache do.
+- **Behind the tunnel:** `retroplatinas.settings.prod` trusts Cloudflare's `X-Forwarded-Proto`
+  for HTTPS and `CF-Connecting-IP` for the client's address (login throttling and the API log
+  key on it), which holds only while `web` publishes no port.
 
 ## Troubleshooting
 

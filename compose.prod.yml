@@ -1,0 +1,82 @@
+# Production on one host, reached only through a Cloudflare Tunnel: no service publishes a port.
+# Settings and secrets come from .env, all required; .env.prod.example lists them.
+#   podman-compose -f compose.prod.yml -p retroplatinas-prod up -d --build
+services:
+  db:
+    image: docker.io/library/postgres:16-alpine
+    restart: unless-stopped
+    volumes:
+      - ${DATA_DIR:?set DATA_DIR}/postgres:/var/lib/postgresql/data:Z
+    environment:
+      POSTGRES_DB: retroplatinas
+      POSTGRES_USER: retroplatinas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U retroplatinas"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: docker.io/library/redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - ${DATA_DIR:?set DATA_DIR}/redis:/data:Z
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Containerfile
+    restart: unless-stopped
+    userns_mode: keep-id
+    command:
+      - sh
+      - -c
+      - python manage.py migrate --noinput && exec gunicorn retroplatinas.wsgi:application --bind 0.0.0.0:8000
+    volumes:
+      - ${DATA_DIR:?set DATA_DIR}/media:/app/media:Z
+    environment:
+      DJANGO_SETTINGS_MODULE: retroplatinas.settings.prod
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:?set DJANGO_ALLOWED_HOSTS}
+      PRIVACY_CONTACT_EMAIL: ${PRIVACY_CONTACT_EMAIL:?set PRIVACY_CONTACT_EMAIL}
+      DJANGO_DEFAULT_FROM_EMAIL: ${DJANGO_DEFAULT_FROM_EMAIL:?set DJANGO_DEFAULT_FROM_EMAIL}
+      DJANGO_EMAIL_HOST: ${DJANGO_EMAIL_HOST:?set DJANGO_EMAIL_HOST}
+      DJANGO_EMAIL_PORT: ${DJANGO_EMAIL_PORT:?set DJANGO_EMAIL_PORT}
+      DJANGO_EMAIL_HOST_USER: ${DJANGO_EMAIL_HOST_USER:?set DJANGO_EMAIL_HOST_USER}
+      DJANGO_EMAIL_HOST_PASSWORD: ${DJANGO_EMAIL_HOST_PASSWORD:?set DJANGO_EMAIL_HOST_PASSWORD}
+      POSTGRES_DB: retroplatinas
+      POSTGRES_USER: retroplatinas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      REDIS_URL: redis://redis:6379/0
+      # Gunicorn's worker count.
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:?set WEB_CONCURRENCY}
+    healthcheck:
+      # ALLOWED_HOSTS refuses any other Host, so the check names the site's first one.
+      test: ["CMD-SHELL", "curl -fsS -H \"Host: $${DJANGO_ALLOWED_HOSTS%%,*}\" http://localhost:8000/health/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  tunnel:
+    image: docker.io/cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --url http://web:8000
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN}
+    depends_on:
+      - web
