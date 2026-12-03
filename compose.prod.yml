@@ -111,7 +111,8 @@ services:
         condition: service_healthy
 
   tunnel:
-    image: docker.io/cloudflare/cloudflared:latest
+    # Pinned: a new release is taken on purpose, by changing this tag.
+    image: docker.io/cloudflare/cloudflared:2026.12.0
     restart: unless-stopped
     # The tunnel's public hostname, set in Cloudflare's dashboard, points at http://web:8000.
     command: tunnel --no-autoupdate run
