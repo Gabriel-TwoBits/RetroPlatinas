@@ -150,8 +150,10 @@ def test_a_claim_reserves_building_the_game_and_its_subsets(dev, other_dev, staf
     assert not may_build(other_dev, subset)
 
 
-def test_without_a_claim_anyone_logged_in_builds(game):
-    assert may_build(_user("player"), game)
+def test_without_a_claim_developers_and_staff_build_and_players_do_not(game, dev, staff):
+    assert may_build(dev, game)
+    assert may_build(staff, game)
+    assert not may_build(_user("player"), game)
 
 
 def test_the_editor_refuses_a_new_achievement_on_a_claimed_game(client, dev, other_dev, game):

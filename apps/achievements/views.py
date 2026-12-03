@@ -110,7 +110,7 @@ def achievement_detail(request, game_id, achievement_id):
 def new_achievement(request, game_id):
     game = get_object_or_404(Game.objects.select_related("parent_game"), pk=game_id)
     if not may_build(request.user, game):
-        raise PermissionDenied("Another developer claimed this game.")
+        raise PermissionDenied("Not a developer, or someone else claimed this game.")
     else:
         return _editor(request, Achievement(game=game, author=request.user))
 

@@ -53,8 +53,10 @@ def media_root(settings, tmp_path):
     cache.clear()
 
 
-def _user(username, token=None, is_staff=False):
-    user = User.objects.create_user(username=username, password=PASSWORD, is_staff=is_staff)
+def _user(username, token=None, is_staff=False, is_developer=False):
+    user = User.objects.create_user(
+        username=username, password=PASSWORD, is_staff=is_staff, is_developer=is_developer
+    )
     if token is not None:
         user.api_token = token
         user.api_token_expires_at = timezone.now() + API_TOKEN_LIFETIME
@@ -64,7 +66,7 @@ def _user(username, token=None, is_staff=False):
 
 @pytest.fixture
 def author(db):
-    return _user(AUTHOR, AUTHOR_TOKEN)
+    return _user(AUTHOR, AUTHOR_TOKEN, is_developer=True)
 
 
 @pytest.fixture
@@ -474,6 +476,23 @@ def test_making_an_achievement_official_serves_it_to_everyone_as_core(client, au
 
 
 @pytest.mark.django_db
+def test_an_author_who_is_not_a_developer_cannot_make_their_achievement_official(
+    client, other, game
+):
+    achievement = _achievement(game, other)
+    client.force_login(other)
+
+    response = _post(client, _edit_url(achievement), status=Achievement.STATUS_OFFICIAL)
+
+    assert response.status_code == HTTPStatus.OK
+    assert "not_developer" in [
+        error.code for error in response.context["form"].errors.as_data()["status"]
+    ]
+    achievement.refresh_from_db()
+    assert achievement.status == Achievement.STATUS_UNOFFICIAL
+
+
+@pytest.mark.django_db
 def test_making_an_official_achievement_unofficial_recounts_its_unlockers(
     client, author, other, game
 ):
@@ -514,13 +533,27 @@ def test_changing_an_official_achievements_points_recounts_its_unlockers(
 
 
 @pytest.mark.django_db
-def test_game_page_offers_a_new_achievement_to_a_logged_in_user_only(client, author, game):
+def test_game_page_offers_a_new_achievement_to_a_developer_only(client, author, other, game):
     anonymous = client.get(reverse("game_detail", args=[game.pk])).content.decode()
+    client.force_login(other)
+    player = client.get(reverse("game_detail", args=[game.pk])).content.decode()
     client.force_login(author)
-    logged_in = client.get(reverse("game_detail", args=[game.pk])).content.decode()
+    developer = client.get(reverse("game_detail", args=[game.pk])).content.decode()
 
     assert _new_url(game) not in anonymous
-    assert _new_url(game) in logged_in
+    assert _new_url(game) not in player
+    assert _new_url(game) in developer
+
+
+@pytest.mark.django_db
+def test_a_player_who_is_not_a_developer_cannot_create_an_achievement(client, other, game):
+    client.force_login(other)
+
+    form = client.get(_new_url(game))
+    created = client.post(_new_url(game), {"title": "Nope"})
+
+    assert (form.status_code, created.status_code) == (HTTPStatus.FORBIDDEN, HTTPStatus.FORBIDDEN)
+    assert not Achievement.objects.exists()
 
 
 @pytest.mark.django_db

@@ -1,4 +1,4 @@
-"""Who may build a claimed game's sets, and the claim's life: claim, renew, release, and the
+"""Who may build a game's sets, and the claim's life: claim, renew, release, and the
 collaborations its owner and staff accept."""
 
 from django.contrib.auth import get_user_model
@@ -40,23 +40,32 @@ def accepted_collaborators(claim):
     ]
 
 
-def may_build(user, game):
-    """Whether `user` may create achievements in `game`'s sets or make them official: anyone
-    logged in while no claim is active, then only its owner, accepted collaborators and staff."""
+def build_refusal(user, game):
+    """Why `user` may not create achievements in `game`'s sets or make them official, else `None`.
+
+    Only approved developers and staff build; while a claim is active, only its owner, accepted
+    collaborators and staff.
+    """
     if not user.is_authenticated:
-        return False
+        return REFUSED_NOT_DEVELOPER
     elif user.is_staff:
-        return True
+        return None
+    elif not user.is_developer:
+        return REFUSED_NOT_DEVELOPER
     else:
         claim = active_claim(game)
-        if claim is None:
-            return True
-        elif claim.user_id == user.pk:
-            return True
+        if claim is None or claim.user_id == user.pk:
+            return None
+        elif claim.collaborations.filter(
+            user=user, status=ClaimCollaboration.Status.ACCEPTED
+        ).exists():
+            return None
         else:
-            return claim.collaborations.filter(
-                user=user, status=ClaimCollaboration.Status.ACCEPTED
-            ).exists()
+            return REFUSED_ALREADY_CLAIMED
+
+
+def may_build(user, game):
+    return build_refusal(user, game) is None
 
 
 def may_claim(user):

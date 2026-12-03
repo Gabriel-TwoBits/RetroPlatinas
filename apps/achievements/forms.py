@@ -14,7 +14,7 @@ from apps.achievements.models import (
     validate_badge_image,
 )
 from apps.achievements.triggers import validate_trigger
-from apps.claims.claiming import may_build
+from apps.claims.claiming import REFUSED_NOT_DEVELOPER, build_refusal
 from apps.games.models import Game, site_set_order
 
 BADGE_UPLOAD_ACCEPT = ",".join(
@@ -101,7 +101,15 @@ class AchievementForm(forms.ModelForm):
             status == Achievement.STATUS_OFFICIAL
             and self.instance.status != Achievement.STATUS_OFFICIAL
         )
-        if made_official and not may_build(self.editor, self.instance.game):
+        refusal = build_refusal(self.editor, self.instance.game) if made_official else None
+        if refusal is None:
+            return status
+        elif refusal == REFUSED_NOT_DEVELOPER:
+            raise forms.ValidationError(
+                _("Only approved developers and staff can make achievements official."),
+                code="not_developer",
+            )
+        else:
             raise forms.ValidationError(
                 _(
                     "Another developer claimed this game. Only they, their collaborators and "
@@ -109,8 +117,6 @@ class AchievementForm(forms.ModelForm):
                 ),
                 code="claimed",
             )
-        else:
-            return status
 
     def clean_set(self):
         chosen = self.cleaned_data["set"]

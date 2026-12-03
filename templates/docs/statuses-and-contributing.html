@@ -40,26 +40,26 @@
     {% include "components/section-heading.html" with title=_("How to contribute") accent="gold" %}
     <ol class="mt-4 flex flex-col gap-6 border-l-2 border-brand-dim pl-4">
       <li>
-        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">1</span>{% trans "Read the code notes" %}</h3>
+        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">1</span>{% trans "Become a developer" %}</h3>
+        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Achievements are written by developers, so apply to be one. Staff review each application. A developer can also claim a game for three months, and the claim can be renewed. While the claim lasts, only they, the collaborators they and staff accept, and staff can add achievements to it or make them official." %}</p>
+        <a href="{% url 'developer_apply' %}" class="mt-1 inline-block font-data text-xs text-brand">{% trans "Apply to be a developer →" %}</a>
+      </li>
+      <li>
+        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">2</span>{% trans "Read the code notes" %}</h3>
         <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Each game page links its code notes, with what the community found at each memory address." %}</p>
       </li>
       <li>
-        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">2</span>{% trans "Write and test it unofficial" %}</h3>
+        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">3</span>{% trans "Write and test it unofficial" %}</h3>
         <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Follow the creating achievements guide. Put it in the core set or a subset, and test it in the game before making it official." %}</p>
         <a href="{% url 'docs_page' 'creating-achievements' %}" class="mt-1 inline-block font-data text-xs text-brand">{% trans "Creating achievements →" %}</a>
       </li>
       <li>
-        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">3</span>{% trans "Make it official" %}</h3>
+        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">4</span>{% trans "Make it official" %}</h3>
         <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Once it fires at the right moment, make it official. Players report a broken achievement with a ticket on its page, which you resolve or close there." %}</p>
       </li>
       <li>
-        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">4</span>{% trans "Share what you found" %}</h3>
+        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">5</span>{% trans "Share what you found" %}</h3>
         <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Add a code note for every address you worked out, so the next author starts from it." %}</p>
-      </li>
-      <li>
-        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">5</span>{% trans "Become a developer" %}</h3>
-        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "To build a whole set, apply to be a developer. Staff review each application. A developer claims a game for three months, and the claim can be renewed. While the claim lasts, only they, the collaborators they and staff accept, and staff can add achievements to it or make them official." %}</p>
-        <a href="{% url 'developer_apply' %}" class="mt-1 inline-block font-data text-xs text-brand">{% trans "Apply to be a developer →" %}</a>
       </li>
     </ol>
   </div>

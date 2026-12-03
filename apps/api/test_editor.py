@@ -140,8 +140,10 @@ def media_root(settings, tmp_path):
     cache.clear()
 
 
-def _user(username, token, is_staff=False):
-    user = User.objects.create_user(username=username, password="pw", is_staff=is_staff)
+def _user(username, token, is_staff=False, is_developer=False):
+    user = User.objects.create_user(
+        username=username, password="pw", is_staff=is_staff, is_developer=is_developer
+    )
     user.api_token = token
     user.api_token_expires_at = timezone.now() + API_TOKEN_LIFETIME
     user.save(update_fields=["api_token", "api_token_expires_at"])
@@ -150,7 +152,7 @@ def _user(username, token, is_staff=False):
 
 @pytest.fixture
 def player(db):
-    return _user(PLAYER, PLAYER_TOKEN)
+    return _user(PLAYER, PLAYER_TOKEN, is_developer=True)
 
 
 @pytest.fixture
@@ -292,6 +294,18 @@ def test_uploadachievement_refuses_a_game_another_developer_claimed(client, play
     data = _post(client, **_signed_achievement(PLAYER, PLAYER_TOKEN))
 
     assert data["Code"] == "access_denied"
+    assert not Achievement.objects.exists()
+
+
+@pytest.mark.django_db
+def test_uploadachievement_refuses_a_player_who_is_not_a_developer(client, player, game):
+    player.is_developer = False
+    player.save(update_fields=["is_developer"])
+
+    data = _post(client, **_signed_achievement(PLAYER, PLAYER_TOKEN))
+
+    assert data["Code"] == "access_denied"
+    assert "developers" in data["Error"]
     assert not Achievement.objects.exists()
 
 

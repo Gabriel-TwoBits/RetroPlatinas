@@ -1,7 +1,7 @@
 {% extends "docs/layout.html" %}
 {% load i18n %}
 
-{% block doc_intro %}{% trans "Every logged-in player can write achievements for the games on the site. The exception is a game a developer claimed, where only they, their collaborators and staff can add to it. Put what the game asks of every player in its core set and the challenges in a subset. A new achievement starts unofficial. It is never awarded, so you can test it in the emulator before it counts for anyone." %}{% endblock %}
+{% block doc_intro %}{% trans "Approved developers and staff write the site's achievements; anyone can apply to be a developer. On a game a developer claimed, only they, their collaborators and staff can add to it. Put what the game asks of every player in its core set and the challenges in a subset. A new achievement starts unofficial. It is never awarded, so you can test it in the emulator before it counts for anyone." %}{% endblock %}
 
 {% block doc_body %}
   {% url 'docs_page' 'statuses-and-contributing' as statuses_url %}

@@ -35,7 +35,7 @@ from apps.api.handlers import (
     _not_found,
     _uint_param,
 )
-from apps.claims.claiming import may_build
+from apps.claims.claiming import REFUSED_NOT_DEVELOPER, build_refusal
 from apps.core.translations import write_text
 from apps.games.models import (
     LOWERCASE_HEX,
@@ -62,6 +62,9 @@ _STAFF_ONLY = _access_denied("Only staff can perform this action.")
 _NOT_THE_AUTHOR = _access_denied("Only the author or staff can change this.")
 _GAME_CLAIMED = _access_denied(
     "Another developer claimed this game: only they, their collaborators and staff add to it."
+)
+_NOT_A_DEVELOPER = _access_denied(
+    "Only approved developers and staff create achievements. Apply on the site first."
 )
 
 
@@ -278,10 +281,14 @@ def _create_achievement(user, game_id, fields):
     game = _game(game_id)
     if game is None:
         return _GAME_NOT_FOUND
-    elif not may_build(user, game):
-        return _GAME_CLAIMED
     else:
-        pass  # Free, or claimed by `user` or a collaboration of theirs.
+        refusal = build_refusal(user, game)
+        if refusal is None:
+            pass  # A developer or staff, on a free game or one their claim covers.
+        elif refusal == REFUSED_NOT_DEVELOPER:
+            return _NOT_A_DEVELOPER
+        else:
+            return _GAME_CLAIMED
     # New achievements are unofficial whatever `f` asks: only the site makes them official.
     achievement = Achievement(
         game=game,

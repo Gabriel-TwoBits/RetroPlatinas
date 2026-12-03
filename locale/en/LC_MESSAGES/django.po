@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 16:46-0300\n"
+"POT-Creation-Date: 2026-12-03 18:10-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -270,54 +270,58 @@ msgid ""
 "Leave empty to keep the current badge."
 msgstr ""
 
-#: apps/achievements/forms.py:107
+#: apps/achievements/forms.py:109
+msgid "Only approved developers and staff can make achievements official."
+msgstr ""
+
+#: apps/achievements/forms.py:115
 msgid ""
 "Another developer claimed this game. Only they, their collaborators and "
 "staff can make its achievements official."
 msgstr ""
 
-#: apps/achievements/forms.py:131
+#: apps/achievements/forms.py:137
 msgid "Set"
 msgstr ""
 
-#: apps/achievements/forms.py:133
+#: apps/achievements/forms.py:139
 msgid ""
 "The core set holds the game's own 100%. A subset holds challenges players "
 "opt into."
 msgstr ""
 
-#: apps/achievements/forms.py:144
+#: apps/achievements/forms.py:150
 #, python-format
 msgid "%(title)s (%(type)s subset)"
 msgstr ""
 
-#: apps/achievements/forms.py:149 apps/games/page.py:60
+#: apps/achievements/forms.py:155 apps/games/page.py:60
 #: templates/docs/creating-achievements.html:13
 msgid "Core set"
 msgstr ""
 
-#: apps/achievements/forms.py:157 templates/achievements/code-notes.html:22
+#: apps/achievements/forms.py:163 templates/achievements/code-notes.html:22
 #: templates/components/site-menu.html:11
 msgid "Search"
 msgstr ""
 
-#: apps/achievements/forms.py:164
+#: apps/achievements/forms.py:170
 msgid "Note"
 msgstr ""
 
-#: apps/achievements/forms.py:166
+#: apps/achievements/forms.py:172
 msgid "What the address holds, with its size, its values and what they mean."
 msgstr ""
 
-#: apps/achievements/forms.py:174 templates/achievements/code-note-edit.html:16
+#: apps/achievements/forms.py:180 templates/achievements/code-note-edit.html:16
 msgid "Address"
 msgstr ""
 
-#: apps/achievements/forms.py:176
+#: apps/achievements/forms.py:182
 msgid "In hexadecimal, such as 0x001234."
 msgstr ""
 
-#: apps/achievements/forms.py:185
+#: apps/achievements/forms.py:191
 #, python-format
 msgid "Enter a hexadecimal address from 0x0 to 0x%(max)x, such as 0x001234."
 msgstr ""
@@ -468,7 +472,7 @@ msgstr ""
 #: templates/accounts/partials/sec-recent-unlocks.html:15
 #: templates/feed/partials/feed-list.html:14
 #: templates/games/partials/achievement-row.html:18 templates/home.html:75
-#: templates/home.html:149 templates/tickets/detail.html:21
+#: templates/home.html:150 templates/tickets/detail.html:21
 msgid "hardcore"
 msgstr ""
 
@@ -488,7 +492,7 @@ msgstr ""
 #: templates/accounts/partials/identity-header.html:67
 #: templates/accounts/partials/sec-recent-unlocks.html:15
 #: templates/games/partials/achievement-row.html:18 templates/home.html:76
-#: templates/home.html:149 templates/tickets/detail.html:21
+#: templates/home.html:150 templates/tickets/detail.html:21
 msgid "softcore"
 msgstr ""
 
@@ -752,7 +756,7 @@ msgstr ""
 msgid "comments"
 msgstr ""
 
-#: apps/core/docs.py:49 templates/home.html:112
+#: apps/core/docs.py:49 templates/home.html:113
 msgid "How to start playing"
 msgstr ""
 
@@ -864,15 +868,15 @@ msgctxt "feed filter"
 msgid "Friends"
 msgstr ""
 
-#: apps/core/views.py:30
+#: apps/core/views.py:51
 msgid "Privacy policy"
 msgstr ""
 
-#: apps/core/views.py:40
+#: apps/core/views.py:61
 msgid "Terms of use"
 msgstr ""
 
-#: apps/core/views.py:56
+#: apps/core/views.py:77
 msgid "Unknown feed filter"
 msgstr ""
 
@@ -1760,7 +1764,7 @@ msgstr ""
 msgid "unranked"
 msgstr ""
 
-#: templates/accounts/partials/identity-header.html:56 templates/home.html:135
+#: templates/accounts/partials/identity-header.html:56 templates/home.html:136
 msgid "Playing now"
 msgstr ""
 
@@ -1924,7 +1928,7 @@ msgstr[1] ""
 
 #: templates/accounts/partials/sec-recent-unlocks.html:22
 #: templates/accounts/partials/sec-recent-unlocks.html:24
-#: templates/feed/partials/feed-list.html:24 templates/home.html:178
+#: templates/feed/partials/feed-list.html:24 templates/home.html:179
 msgid "No unlocks yet"
 msgstr ""
 
@@ -2608,16 +2612,16 @@ msgid "Change language"
 msgstr ""
 
 #: templates/developers/apply.html:4 templates/developers/apply.html:8
-#: templates/docs/statuses-and-contributing.html:60
+#: templates/docs/statuses-and-contributing.html:43
 msgid "Become a developer"
 msgstr ""
 
 #: templates/developers/apply.html:9
 msgid ""
-"Anyone logged in can write unofficial achievements for a game nobody "
-"claimed. A developer can claim a game for three months. While the claim "
-"lasts, only they, their collaborators and staff can add achievements to it. "
-"Staff review each application."
+"Developers write the achievements: they create them, test them unofficial "
+"and make them official. A developer can also claim a game for three months. "
+"While the claim lasts, only they, their collaborators and staff can add "
+"achievements to it. Staff review each application."
 msgstr ""
 
 #: templates/developers/apply.html:12
@@ -2640,8 +2644,8 @@ msgstr ""
 
 #: templates/docs/creating-achievements.html:4
 msgid ""
-"Every logged-in player can write achievements for the games on the site. The "
-"exception is a game a developer claimed, where only they, their "
+"Approved developers and staff write the site's achievements; anyone can "
+"apply to be a developer. On a game a developer claimed, only they, their "
 "collaborators and staff can add to it. Put what the game asks of every "
 "player in its core set and the challenges in a subset. A new achievement "
 "starts unofficial. It is never awarded, so you can test it in the emulator "
@@ -2786,7 +2790,7 @@ msgid ""
 msgstr ""
 
 #: templates/docs/creating-achievements.html:59
-#: templates/docs/statuses-and-contributing.html:52
+#: templates/docs/statuses-and-contributing.html:57
 msgid "Make it official"
 msgstr ""
 
@@ -3418,56 +3422,57 @@ msgstr ""
 msgid "How to contribute"
 msgstr ""
 
-#: templates/docs/statuses-and-contributing.html:43
+#: templates/docs/statuses-and-contributing.html:44
+msgid ""
+"Achievements are written by developers, so apply to be one. Staff review "
+"each application. A developer can also claim a game for three months, and "
+"the claim can be renewed. While the claim lasts, only they, the "
+"collaborators they and staff accept, and staff can add achievements to it or "
+"make them official."
+msgstr ""
+
+#: templates/docs/statuses-and-contributing.html:45 templates/home.html:99
+msgid "Apply to be a developer →"
+msgstr ""
+
+#: templates/docs/statuses-and-contributing.html:48
 msgid "Read the code notes"
 msgstr ""
 
-#: templates/docs/statuses-and-contributing.html:44
+#: templates/docs/statuses-and-contributing.html:49
 msgid ""
 "Each game page links its code notes, with what the community found at each "
 "memory address."
 msgstr ""
 
-#: templates/docs/statuses-and-contributing.html:47
+#: templates/docs/statuses-and-contributing.html:52
 msgid "Write and test it unofficial"
 msgstr ""
 
-#: templates/docs/statuses-and-contributing.html:48
+#: templates/docs/statuses-and-contributing.html:53
 msgid ""
 "Follow the creating achievements guide. Put it in the core set or a subset, "
 "and test it in the game before making it official."
 msgstr ""
 
-#: templates/docs/statuses-and-contributing.html:49
+#: templates/docs/statuses-and-contributing.html:54
 msgid "Creating achievements →"
 msgstr ""
 
-#: templates/docs/statuses-and-contributing.html:53
+#: templates/docs/statuses-and-contributing.html:58
 msgid ""
 "Once it fires at the right moment, make it official. Players report a broken "
 "achievement with a ticket on its page, which you resolve or close there."
 msgstr ""
 
-#: templates/docs/statuses-and-contributing.html:56
+#: templates/docs/statuses-and-contributing.html:61
 msgid "Share what you found"
 msgstr ""
 
-#: templates/docs/statuses-and-contributing.html:57
+#: templates/docs/statuses-and-contributing.html:62
 msgid ""
 "Add a code note for every address you worked out, so the next author starts "
 "from it."
-msgstr ""
-
-#: templates/docs/statuses-and-contributing.html:61
-msgid ""
-"To build a whole set, apply to be a developer. Staff review each "
-"application. A developer claims a game for three months, and the claim can "
-"be renewed. While the claim lasts, only they, the collaborators they and "
-"staff accept, and staff can add achievements to it or make them official."
-msgstr ""
-
-#: templates/docs/statuses-and-contributing.html:62
-msgid "Apply to be a developer →"
 msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:70
@@ -3513,7 +3518,7 @@ msgstr[1] ""
 msgid "Feed filter"
 msgstr ""
 
-#: templates/feed/partials/feed-list.html:10 templates/home.html:171
+#: templates/feed/partials/feed-list.html:10 templates/home.html:172
 msgid "unlocked"
 msgstr ""
 
@@ -3534,11 +3539,11 @@ msgstr ""
 msgid "Find players in the ranking →"
 msgstr ""
 
-#: templates/feed/partials/feed-list.html:24 templates/home.html:178
+#: templates/feed/partials/feed-list.html:24 templates/home.html:179
 msgid "As soon as someone plays, their unlocks show up here."
 msgstr ""
 
-#: templates/feed/partials/feed-list.html:24 templates/home.html:178
+#: templates/feed/partials/feed-list.html:24 templates/home.html:179
 msgid "Be the first to play →"
 msgstr ""
 
@@ -3799,76 +3804,76 @@ msgstr ""
 #: templates/home.html:97
 msgid ""
 "Put what the game asks of every player in its core set, and the challenges "
-"in a subset. Any logged-in player can write an achievement, test it "
-"unofficial and make it official."
+"in a subset. Approved developers write achievements, test them unofficial "
+"and make them official."
 msgstr ""
 
 #: templates/home.html:98
 msgid "How to write achievements →"
 msgstr ""
 
-#: templates/home.html:101
+#: templates/home.html:102
 msgid "Contribute code"
 msgstr ""
 
-#: templates/home.html:102
+#: templates/home.html:103
 msgid "AGPL-3.0 on GitHub. Bugs, features and roadmap are open."
 msgstr ""
 
-#: templates/home.html:103
+#: templates/home.html:104
 msgid "See the repository →"
 msgstr ""
 
-#: templates/home.html:114
+#: templates/home.html:115
 msgid "Get a compatible emulator (DuckStation)"
 msgstr ""
 
-#: templates/home.html:115
+#: templates/home.html:116
 msgid "Create your account and sign in from the emulator"
 msgstr ""
 
-#: templates/home.html:116
+#: templates/home.html:117
 msgid "Load the game and start unlocking"
 msgstr ""
 
-#: templates/home.html:118
+#: templates/home.html:119
 msgid "The core set loads on its own. Subsets wait until you turn them on."
 msgstr ""
 
-#: templates/home.html:119
+#: templates/home.html:120
 msgid "For now, PlayStation (PS1) only. More consoles as sets arrive."
 msgstr ""
 
-#: templates/home.html:120
+#: templates/home.html:121
 msgid "Step-by-step guide →"
 msgstr ""
 
-#: templates/home.html:124
+#: templates/home.html:125
 msgid "The project in numbers"
 msgstr ""
 
-#: templates/home.html:156
+#: templates/home.html:157
 #, python-format
 msgid "%(total)s playing in all"
 msgstr ""
 
-#: templates/home.html:164
+#: templates/home.html:165
 msgid "Recent activity"
 msgstr ""
 
-#: templates/home.html:174
+#: templates/home.html:175
 msgid "HC"
 msgstr ""
 
-#: templates/home.html:184
+#: templates/home.html:185
 msgid "Open source"
 msgstr ""
 
-#: templates/home.html:188
+#: templates/home.html:189
 msgid "Repository on GitHub"
 msgstr ""
 
-#: templates/home.html:193
+#: templates/home.html:194
 msgid "Licensed under AGPL-3.0"
 msgstr ""
 

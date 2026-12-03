@@ -42,13 +42,15 @@ OFF_SCALE_POINTS = 1000
 ACHIEVEMENT_CHANGELIST_URL = "/admin/achievements/achievement/"
 
 
-def _user(username, is_staff=False):
-    return User.objects.create_user(username=username, password=PASSWORD, is_staff=is_staff)
+def _user(username, is_staff=False, is_developer=False):
+    return User.objects.create_user(
+        username=username, password=PASSWORD, is_staff=is_staff, is_developer=is_developer
+    )
 
 
 @pytest.fixture
 def author(db):
-    user = _user("author")
+    user = _user("author", is_developer=True)
     user.api_token = AUTHOR_TOKEN
     user.api_token_expires_at = timezone.now() + API_TOKEN_LIFETIME
     user.save(update_fields=["api_token", "api_token_expires_at"])
