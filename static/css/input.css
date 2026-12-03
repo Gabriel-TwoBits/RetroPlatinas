@@ -47,17 +47,6 @@
 /* Brand treatments that repeat across screens but aren't expressible as a single
    utility. Everything else lives in tailwind.config.js tokens or inline utilities. */
 @layer components {
-  /* Hatched platinum placeholder for avatars and game icons (stand-in for artwork). */
-  .rp-hatch {
-    background: repeating-linear-gradient(
-      135deg,
-      #3a352a,
-      #3a352a 5px,
-      #2e2a20 5px,
-      #2e2a20 10px
-    );
-  }
-
   /* Mobile profile tab, underlined when active; .is-active is toggled client-side on tap. */
   .rp-tab {
     @apply -mb-px flex-1 whitespace-nowrap border-b-2 border-transparent px-2 py-2 text-center font-display text-sm font-semibold text-txt-muted;

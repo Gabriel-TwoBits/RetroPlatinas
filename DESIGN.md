@@ -25,7 +25,7 @@ The one layout rule every screen follows:
 3. **Procedural content** (how to start, how to contribute) — a numbered list behind a left
    rule: `border-l-2 border-brand-dim pl-4`, the step number in `font-data text-brand`.
 4. **Fill only on game objects** — game cards, covers and award tiles keep `bg-surface`
-   (or the `.rp-hatch` artwork placeholder). Everything else sits on `bg`.
+   (or the image they frame). Everything else sits on `bg`.
 5. **Flat** — no glows (`shadow-[…]`), radial fills, gradients or tinted washes. One flat
    token colour plus at most a 1px border. The only exception is identity art: the logo SVG
    and the wordmark gradient (`wordmark-hi` → `wordmark-lo`), see *Identity*.
@@ -125,17 +125,19 @@ Each is a small `{% include ... with ... %}` partial, reused across screens:
 | `site-menu.html` | `nav_class, account_class` | header: desktop row and mobile disclosure |
 | `form-fields.html` | `form` | login, register, password change, edit profile, comment form |
 | `logo.html` | `variant` (lockup/selo), `size` | header, footer |
-| `game-card.html` | `initials, title, href, meta, state, state_label, pct, icons, icons_more, subsets` | profile (mobile games panel); future game lists |
+| `game-card.html` | `icon_url, title, href, meta, state, state_label, pct, icons, icons_more, subsets` | profile (mobile games panel); future game lists |
 | `empty-state.html` | `title, body, href, cta` | every data block with nothing to show (home sets and activity, profile sections, comments) |
-| `achievement-badge.html` | `state, size, label` | badge states |
 | `progress-bar-segmented.html` | `not_pct, beaten_pct, plat_pct, height` | console progression (desktop and mobile) |
 | `console-tag.html` | `label, variant` (table/default), `tone` | console progression, home sets |
-| `user-line.html` | `initials, name, meta, delta, href` | leaderboards/lists |
 | `stat-line.html` | `label, value, sub` | profile statistics, home numbers, achievement page unlocks |
 | `status-chip.html` | `achievement` | game page achievement rows, achievement page header |
 | `set-chip.html` | `game` | anything of a subset listed outside its section: leaderboard rows, unlock rows, achievement and leaderboard headers, profile subset rows |
 | `set-game-link.html` | `game, link_class` | unlock rows (home, feed, profile), achievement editor header |
 | `subset-progress.html` | `subsets` | profile games played (desktop cards and completion, mobile cards and completion) |
+
+A game, an achievement or a user is always pictured by its image route, its URL built by
+`apps/images/catalog.py` (`versioned_game_icon_path`, `badge_path`, `avatar_path`): the routes
+already draw the placeholder for what has no upload, so no template draws one of its own.
 
 Titles go in with an inline translation: `{% include "components/section-heading.html" with
 title=_("Recent activity") %}`.
@@ -215,7 +217,7 @@ unlock in any mode) inside it.
   completion (the last two only once the user has played a game). Rail: platinums & awards →
   statistics → recent progress (heat).
 - **Surfaces** — every block is a ruled section on `bg`. Only the recent-game cards are filled;
-  award tiles use the hatch placeholder with a 2px `currentColor` border, platinums first, then
+  award tiles show the game icon in a 2px `currentColor` border, platinums first, then
   subset seals (`brand2`, linking the subset's section, titled "*game* — *subset* subset ·
   Completed"), then beaten games.
 - **Identity banner** — flat, a hairline under it. Identicon, name, bio (escaped, line breaks
@@ -686,8 +688,7 @@ The **"Medalha RP"** logo is a struck platinum medal: serrated crown, dotted rin
   external favicon can't reference the document's shared defs.
 
 The logo and favicon are platinum and gold, so they are palette-independent — a retheme of the
-brand accent does not touch them. `.rp-hatch` is likewise a warm neutral in every source doc,
-including the teal ones; it is artwork placeholder texture, not a brand colour.
+brand accent does not touch them.
 
 ### Deferred: branded console-icon system
 
