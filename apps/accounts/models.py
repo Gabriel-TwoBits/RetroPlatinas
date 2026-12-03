@@ -4,6 +4,8 @@ from django.db import models
 from django.db.models.functions import Lower
 from django.utils.translation import gettext_lazy as _
 
+from apps.accounts.throttling import clear_username_failures
+
 API_TOKEN_BYTES = 32
 HEX_DIGITS_PER_BYTE = 2
 API_TOKEN_HEX_LENGTH = API_TOKEN_BYTES * HEX_DIGITS_PER_BYTE
@@ -34,6 +36,14 @@ class User(AbstractUser):
         default=settings.LANGUAGE_CODE,
         verbose_name=_("language"),
     )
+
+    def set_password(self, raw_password):
+        """A new password also ends the emulator's sign-in and any lockout guesses put on the
+        username; whoever saves the user stores both."""
+        super().set_password(raw_password)
+        self.api_token = None
+        self.api_token_expires_at = None
+        clear_username_failures(self.username)
 
     class Meta(AbstractUser.Meta):
         constraints = [
