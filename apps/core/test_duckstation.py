@@ -112,8 +112,20 @@ def test_the_script_sets_the_host_drops_the_login_and_keeps_a_backup(client, tmp
     assert OLD_HOST not in edited
     assert not any(line in edited for line in LOGIN_LINES)
     assert "Enabled = true" in edited and "Scale = 3" in edited
-    assert edited.index(f"Host = {SERVER_URL}") < edited.index("[Display]")
+    assert f"[Cheevos]\nEnabled = true\nHost = {SERVER_URL}\n\n[Display]" in edited
     assert [backup.read_text() for backup in _backups(settings)] == [SETTINGS]
+
+
+@needs_shell
+def test_a_second_run_in_the_same_second_keeps_the_first_backup(client, tmp_path):
+    settings = _settings_file(tmp_path / "duckstation")
+
+    _run(client, tmp_path, str(settings))
+    _run(client, tmp_path, "--undo", str(settings))
+
+    backups = sorted(backup.read_text() for backup in _backups(settings))
+    assert len(backups) == 2
+    assert SETTINGS in backups
 
 
 @needs_shell

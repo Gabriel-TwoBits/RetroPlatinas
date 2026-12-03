@@ -108,7 +108,14 @@ else
 fi
 say "$MSG_USING $settings"
 
-backup="$settings.retroplatinas-backup-$(date +%Y%m%d-%H%M%S)"
+stamp=$(date +%Y%m%d-%H%M%S)
+backup="$settings.retroplatinas-backup-$stamp"
+# Two runs in the same second must not overwrite the first backup.
+copy=1
+while [ -e "$backup" ]; do
+    copy=$((copy + 1))
+    backup="$settings.retroplatinas-backup-$stamp-$copy"
+done
 cp -p "$settings" "$backup"
 say "$MSG_BACKUP $backup"
 
@@ -126,8 +133,15 @@ awk -v host="$SERVER_URL" -v undo="$undo" -v removed="$REMOVED_KEYS" '
             added = 1
         }
     }
+    # Blank lines in [Cheevos] wait for the next key, so Host lands before the gap between
+    # sections.
+    function flush_blanks() {
+        printf "%s", held
+        held = ""
+    }
     /^[ \t]*\[/ {
         if (in_cheevos) add_host()
+        flush_blanks()
         section = $0
         gsub(/^[ \t]*\[|\][ \t\r]*$/, "", section)
         in_cheevos = (section == "Cheevos")
@@ -135,15 +149,21 @@ awk -v host="$SERVER_URL" -v undo="$undo" -v removed="$REMOVED_KEYS" '
         print
         next
     }
+    in_cheevos && /^[ \t\r]*$/ {
+        held = held $0 "\n"
+        next
+    }
     in_cheevos {
         key = $0
         sub(/=.*/, "", key)
         gsub(/^[ \t]+|[ \t\r]+$/, "", key)
         if (key in drop) next
+        flush_blanks()
     }
     { print }
     END {
         if (in_cheevos) add_host()
+        flush_blanks()
         if (!found && !undo) {
             print ""
             print "[Cheevos]"

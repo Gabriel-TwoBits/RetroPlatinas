@@ -70,7 +70,13 @@ function Find-DuckStation {
 # DuckStation's own order: a settings.ini or portable.txt beside the program makes it portable;
 # otherwise Documents\DuckStation when that folder already exists, else %LOCALAPPDATA%\DuckStation.
 function Find-Settings([string]$Program) {
-    $documents = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'DuckStation'
+    # Empty when the Documents folder does not exist.
+    $myDocuments = [Environment]::GetFolderPath('MyDocuments')
+    if ($myDocuments) {
+        $documents = Join-Path $myDocuments 'DuckStation'
+    } else {
+        $documents = $null
+    }
     if ($Program) {
         $beside = Split-Path -Parent $Program
     } else {
@@ -79,7 +85,7 @@ function Find-Settings([string]$Program) {
     if ($beside -and ((Test-Path -LiteralPath (Join-Path $beside 'settings.ini')) -or
             (Test-Path -LiteralPath (Join-Path $beside 'portable.txt')))) {
         return Join-Path $beside 'settings.ini'
-    } elseif (Test-Path -LiteralPath $documents -PathType Container) {
+    } elseif ($documents -and (Test-Path -LiteralPath $documents -PathType Container)) {
         return Join-Path $documents 'settings.ini'
     } else {
         return Join-Path (Join-Path $env:LOCALAPPDATA 'DuckStation') 'settings.ini'
@@ -90,6 +96,9 @@ function Find-Settings([string]$Program) {
 # section, or a new [Cheevos] section when the file has none.
 function Edit-Settings([string[]]$Lines) {
     $output = New-Object System.Collections.Generic.List[string]
+    # Blank lines in [Cheevos] wait for the next key, so Host lands before the gap between
+    # sections.
+    $held = New-Object System.Collections.Generic.List[string]
     $inCheevos = $false
     $found = $false
     $added = $false
@@ -101,6 +110,8 @@ function Edit-Settings([string[]]$Lines) {
             } else {
                 # Not leaving [Cheevos], or Host already written or not wanted.
             }
+            $output.AddRange($held)
+            $held.Clear()
             $inCheevos = ($Matches[1].Trim() -eq 'Cheevos')
             if ($inCheevos) {
                 $found = $true
@@ -108,9 +119,13 @@ function Edit-Settings([string[]]$Lines) {
                 # Another section.
             }
             $output.Add($line)
+        } elseif ($inCheevos -and $line.Trim() -eq '') {
+            $held.Add($line)
         } elseif ($inCheevos -and ($RemovedKeys -contains ($line -split '=', 2)[0].Trim())) {
             # Dropped: Host or a login key.
         } else {
+            $output.AddRange($held)
+            $held.Clear()
             $output.Add($line)
         }
     }
@@ -123,6 +138,7 @@ function Edit-Settings([string[]]$Lines) {
     } else {
         # Host already written, or removed by -Undo.
     }
+    $output.AddRange($held)
     return $output.ToArray()
 }
 
@@ -137,10 +153,19 @@ if (-not (Test-Path -LiteralPath $Settings -PathType Leaf)) {
 } elseif (Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -like 'duckstation*' }) {
     Stop-WithMessage $MsgRunning
 } else {
+    # .NET resolves a relative path against the process folder, not PowerShell's current one.
+    $Settings = (Resolve-Path -LiteralPath $Settings).ProviderPath
     Write-Host "$MsgUsing $Settings"
 }
 
-$backup = "$Settings.retroplatinas-backup-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+$backup = "$Settings.retroplatinas-backup-$stamp"
+# Two runs in the same second must not overwrite the first backup.
+$copy = 1
+while (Test-Path -LiteralPath $backup) {
+    $copy++
+    $backup = "$Settings.retroplatinas-backup-$stamp-$copy"
+}
 Copy-Item -LiteralPath $Settings -Destination $backup
 Write-Host "$MsgBackup $backup"
 
