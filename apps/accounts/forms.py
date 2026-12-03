@@ -1,11 +1,16 @@
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.contrib.auth.forms import (
+    AuthenticationForm,
+    PasswordChangeForm,
+    PasswordResetForm,
+    UserCreationForm,
+)
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.deletion import DELETED_USERNAME_PREFIX
 from apps.accounts.models import BIO_MAX_LENGTH, User
-from apps.accounts.throttling import login_locked
+from apps.accounts.throttling import email_allowed, login_locked, password_check_locked
 from apps.accounts.verification import unverified_login
 
 
@@ -29,10 +34,15 @@ class RegistrationForm(UserCreationForm):
             return username
 
     def clean_email(self):
+        """The form stays valid for an address that already has an account, so it cannot tell
+        anyone which addresses do; `existing_user` is that account, which the view emails."""
         email = self.cleaned_data["email"]
-        if User.objects.filter(email__iexact=email).exists():
-            raise forms.ValidationError(_("A user with that email already exists."))
+        self.existing_user = User.objects.filter(email__iexact=email).first()
         return email
+
+    def _get_validation_exclusions(self):
+        # The address's uniqueness is clean_email's quiet check, not the model constraint's error.
+        return super()._get_validation_exclusions() | {"email"}
 
 
 class LoginForm(AuthenticationForm):
@@ -59,21 +69,60 @@ class LoginForm(AuthenticationForm):
             return super().get_invalid_login_error()
 
 
+THROTTLED_PASSWORD_MESSAGE = _("Too many wrong passwords. Try again in a few minutes.")
+THROTTLED_EMAIL_MESSAGE = _("Too many emails were asked for. Try again in an hour.")
+
+
 class DeleteAccountForm(forms.Form):
     password = forms.CharField(
         label=_("Your password"), strip=False, widget=forms.PasswordInput(render_value=False)
     )
 
-    def __init__(self, user, *args, **kwargs):
+    def __init__(self, user, *args, request=None, **kwargs):
         self.user = user
+        self.request = request
         super().__init__(*args, **kwargs)
 
     def clean_password(self):
         password = self.cleaned_data["password"]
-        if not self.user.check_password(password):
+        locked, right = password_check_locked(self.request, self.user, password)
+        if locked:
+            raise forms.ValidationError(THROTTLED_PASSWORD_MESSAGE, code="throttled")
+        elif not right:
             raise forms.ValidationError(_("The password is not right."))
         else:
             return password
+
+
+class ThrottledPasswordChangeForm(PasswordChangeForm):
+    """Django's password change, whose old-password check counts with the failed logins."""
+
+    def __init__(self, user, *args, request=None, **kwargs):
+        self.request = request
+        super().__init__(user, *args, **kwargs)
+
+    def clean_old_password(self):
+        old_password = self.cleaned_data["old_password"]
+        locked, right = password_check_locked(self.request, self.user, old_password)
+        if locked:
+            raise forms.ValidationError(THROTTLED_PASSWORD_MESSAGE, code="throttled")
+        elif not right:
+            raise forms.ValidationError(
+                self.error_messages["password_incorrect"], code="password_incorrect"
+            )
+        else:
+            return old_password
+
+
+class LimitedPasswordResetForm(PasswordResetForm):
+    """Django's password reset, which sends nothing past the email limits; the page answers the
+    same either way, as it does for an unknown address."""
+
+    def save(self, *args, request=None, **kwargs):
+        if email_allowed(request, self.cleaned_data["email"]):
+            super().save(*args, request=request, **kwargs)
+        else:
+            pass  # Over the limit: nothing is sent, and the page does not say so.
 
 
 class ResendVerificationForm(forms.Form):

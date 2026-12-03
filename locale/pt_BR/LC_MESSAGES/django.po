@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 18:10-0300\n"
+"POT-Creation-Date: 2026-12-03 18:28-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -15,63 +15,71 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: apps/accounts/forms.py:16
+#: apps/accounts/forms.py:21
 msgid "I am 13 or older and accept the Terms of use and the Privacy policy."
 msgstr ""
 "Tenho 13 anos ou mais e aceito os Termos de uso e a Política de privacidade."
 
-#: apps/accounts/forms.py:27
+#: apps/accounts/forms.py:32
 msgid "This username is reserved."
 msgstr "Este nome de usuário é reservado."
 
-#: apps/accounts/forms.py:34 apps/accounts/models.py:45
-msgid "A user with that email already exists."
-msgstr "Já existe um usuário com esse e-mail."
-
-#: apps/accounts/forms.py:43
+#: apps/accounts/forms.py:53
 msgid "Too many failed sign-ins. Try again in a few minutes."
 msgstr ""
 "Muitas tentativas de entrar sem sucesso. Tente de novo em alguns minutos."
 
-#: apps/accounts/forms.py:44
+#: apps/accounts/forms.py:54
 msgid "Confirm your email to log in. Open the link we sent you."
 msgstr ""
 "Para entrar, confirme seu e-mail abrindo o link que enviamos para você."
 
-#: apps/accounts/forms.py:64
+#: apps/accounts/forms.py:72
+msgid "Too many wrong passwords. Try again in a few minutes."
+msgstr "Muitas senhas erradas. Tente de novo em alguns minutos."
+
+#: apps/accounts/forms.py:73
+msgid "Too many emails were asked for. Try again in an hour."
+msgstr "Foram pedidos e-mails demais. Tente de novo daqui a uma hora."
+
+#: apps/accounts/forms.py:78
 msgid "Your password"
 msgstr "Sua senha"
 
-#: apps/accounts/forms.py:74
+#: apps/accounts/forms.py:92
 msgid "The password is not right."
 msgstr "Senha incorreta."
 
-#: apps/accounts/forms.py:80
+#: apps/accounts/forms.py:129
 msgid "Email"
 msgstr "E-mail"
 
-#: apps/accounts/forms.py:100
+#: apps/accounts/forms.py:149
 #, python-format
 msgid "Shown on your profile, up to %(limit)s characters."
 msgstr "Aparece no seu perfil. Até %(limit)s caracteres."
 
-#: apps/accounts/models.py:23
+#: apps/accounts/models.py:25
 msgid "bio"
 msgstr "bio"
 
-#: apps/accounts/models.py:26
+#: apps/accounts/models.py:28
 msgid "email verified"
 msgstr "e-mail confirmado"
 
-#: apps/accounts/models.py:28 apps/claims/models.py:43 apps/claims/models.py:91
+#: apps/accounts/models.py:30 apps/claims/models.py:43 apps/claims/models.py:91
 msgid "developer"
 msgstr "desenvolvedor"
 
-#: apps/accounts/models.py:35
+#: apps/accounts/models.py:37
 msgid "language"
 msgstr "idioma"
 
-#: apps/accounts/models.py:54 apps/achievements/models.py:402
+#: apps/accounts/models.py:55
+msgid "A user with that email already exists."
+msgstr "Já existe um usuário com esse e-mail."
+
+#: apps/accounts/models.py:64 apps/achievements/models.py:402
 #: apps/anticheat/models.py:24 apps/developers/models.py:22
 #: apps/games/models.py:289 apps/games/models.py:358
 #: apps/leaderboards/models.py:105 apps/notifications/models.py:48
@@ -79,11 +87,11 @@ msgstr "idioma"
 msgid "user"
 msgstr "usuário"
 
-#: apps/accounts/models.py:57
+#: apps/accounts/models.py:67
 msgid "friend"
 msgstr "amigo"
 
-#: apps/accounts/models.py:59 apps/achievements/models.py:125
+#: apps/accounts/models.py:69 apps/achievements/models.py:125
 #: apps/achievements/models.py:213 apps/achievements/models.py:291
 #: apps/anticheat/models.py:28 apps/claims/models.py:46
 #: apps/claims/models.py:100 apps/comments/models.py:43
@@ -93,11 +101,11 @@ msgstr "amigo"
 msgid "created at"
 msgstr "criado em"
 
-#: apps/accounts/models.py:62
+#: apps/accounts/models.py:72
 msgid "friendship"
 msgstr "amizade"
 
-#: apps/accounts/models.py:63
+#: apps/accounts/models.py:73
 msgid "friendships"
 msgstr "amizades"
 
@@ -151,19 +159,19 @@ msgstr "Hardcore"
 msgid "Softcore"
 msgstr "Softcore"
 
-#: apps/accounts/views.py:83
-msgid "Email confirmed. Welcome to RetroPlatinas!"
-msgstr "E-mail confirmado. Boas-vindas ao RetroPlatinas!"
+#: apps/accounts/views.py:100
+msgid "Email confirmed. Log in to start."
+msgstr "E-mail confirmado. Entre na sua conta para começar."
 
-#: apps/accounts/views.py:145
+#: apps/accounts/views.py:165
 msgid "You cannot follow yourself."
 msgstr "Você não pode seguir a si mesmo."
 
-#: apps/accounts/views.py:188
+#: apps/accounts/views.py:208
 msgid "Your account was deleted."
 msgstr "Sua conta foi excluída."
 
-#: apps/accounts/views.py:209
+#: apps/accounts/views.py:229
 msgid "Unknown ranking mode"
 msgstr "Modo de ranking desconhecido"
 
@@ -283,7 +291,8 @@ msgstr ""
 
 #: apps/achievements/forms.py:109
 msgid "Only approved developers and staff can make achievements official."
-msgstr "Só desenvolvedores aprovados e a equipe podem tornar conquistas oficiais."
+msgstr ""
+"Só desenvolvedores aprovados e a equipe podem tornar conquistas oficiais."
 
 #: apps/achievements/forms.py:115
 msgid ""
@@ -1676,6 +1685,35 @@ msgstr "tickets"
 msgid "Unknown ticket state"
 msgstr "Estado de ticket desconhecido"
 
+#: templates/accounts/account-exists-email.txt:1
+#: templates/accounts/password-reset-email.txt:1
+#: templates/accounts/verify-email-email.txt:1
+#, python-format
+msgid "Hello, %(username)s"
+msgstr "Olá, %(username)s"
+
+#: templates/accounts/account-exists-email.txt:3
+msgid ""
+"Someone tried to sign up on RetroPlatinas with this email, which already "
+"belongs to your account."
+msgstr "Alguém tentou se cadastrar no RetroPlatinas com este e-mail, que já é da sua conta."
+
+#: templates/accounts/account-exists-email.txt:5
+msgid "If it was you, log in:"
+msgstr "Se foi você, é só entrar:"
+
+#: templates/accounts/account-exists-email.txt:9
+msgid "Forgot your password? Reset it here:"
+msgstr "Esqueceu a senha? Crie uma nova aqui:"
+
+#: templates/accounts/account-exists-email.txt:13
+msgid "If it was not you, ignore this email. Your account did not change."
+msgstr "Se não foi você, ignore este e-mail. Nada mudou na sua conta."
+
+#: templates/accounts/account-exists-subject.txt:1
+msgid "You already have a RetroPlatinas account"
+msgstr "Você já tem uma conta no RetroPlatinas"
+
 #: templates/accounts/delete-account.html:4
 #: templates/accounts/delete-account.html:8
 #: templates/accounts/profile-edit.html:18
@@ -2150,12 +2188,6 @@ msgstr ""
 #: templates/accounts/password-reset-done.html:10
 msgid "Back to log in"
 msgstr "Voltar para o login"
-
-#: templates/accounts/password-reset-email.txt:1
-#: templates/accounts/verify-email-email.txt:1
-#, python-format
-msgid "Hello, %(username)s"
-msgstr "Olá, %(username)s"
 
 #: templates/accounts/password-reset-email.txt:3
 msgid ""
@@ -2741,7 +2773,12 @@ msgid ""
 "and make them official. A developer can also claim a game for three months. "
 "While the claim lasts, only they, their collaborators and staff can add "
 "achievements to it. Staff review each application."
-msgstr "Quem escreve as conquistas são os desenvolvedores: eles criam, testam como não oficiais e tornam oficiais. Um desenvolvedor também pode reservar um jogo por três meses. Enquanto a reserva durar, só ele, os colaboradores dele e a equipe podem adicionar conquistas ao jogo. A equipe analisa cada candidatura."
+msgstr ""
+"Quem escreve as conquistas são os desenvolvedores: eles criam, testam como "
+"não oficiais e tornam oficiais. Um desenvolvedor também pode reservar um "
+"jogo por três meses. Enquanto a reserva durar, só ele, os colaboradores dele "
+"e a equipe podem adicionar conquistas ao jogo. A equipe analisa cada "
+"candidatura."
 
 #: templates/developers/apply.html:12
 msgid "You are a developer."
@@ -2771,7 +2808,14 @@ msgid ""
 "player in its core set and the challenges in a subset. A new achievement "
 "starts unofficial. It is never awarded, so you can test it in the emulator "
 "before it counts for anyone."
-msgstr "Quem escreve as conquistas do site são os desenvolvedores aprovados e a equipe, e qualquer jogador pode se candidatar a desenvolvedor. Num jogo que um desenvolvedor reservou, só ele, os colaboradores dele e a equipe podem adicionar conquistas. Coloque no set principal o que o jogo pede de todo jogador, e os desafios num subset. Toda conquista nova começa não oficial. Ela nunca é desbloqueada, então você pode testar no emulador antes de ela valer para alguém."
+msgstr ""
+"Quem escreve as conquistas do site são os desenvolvedores aprovados e a "
+"equipe, e qualquer jogador pode se candidatar a desenvolvedor. Num jogo que "
+"um desenvolvedor reservou, só ele, os colaboradores dele e a equipe podem "
+"adicionar conquistas. Coloque no set principal o que o jogo pede de todo "
+"jogador, e os desafios num subset. Toda conquista nova começa não oficial. "
+"Ela nunca é desbloqueada, então você pode testar no emulador antes de ela "
+"valer para alguém."
 
 #: templates/docs/creating-achievements.html:9
 msgid "Which set it belongs in"
@@ -3784,7 +3828,12 @@ msgid ""
 "the claim can be renewed. While the claim lasts, only they, the "
 "collaborators they and staff accept, and staff can add achievements to it or "
 "make them official."
-msgstr "Quem escreve as conquistas são os desenvolvedores, então candidate-se. A equipe analisa cada candidatura. Um desenvolvedor também pode reservar um jogo por três meses, e dá para renovar. Enquanto a reserva durar, só ele, os colaboradores aceitos por ele e pela equipe, e a própria equipe podem adicionar conquistas ao jogo ou torná-las oficiais."
+msgstr ""
+"Quem escreve as conquistas são os desenvolvedores, então candidate-se. A "
+"equipe analisa cada candidatura. Um desenvolvedor também pode reservar um "
+"jogo por três meses, e dá para renovar. Enquanto a reserva durar, só ele, os "
+"colaboradores aceitos por ele e pela equipe, e a própria equipe podem "
+"adicionar conquistas ao jogo ou torná-las oficiais."
 
 #: templates/docs/statuses-and-contributing.html:45 templates/home.html:99
 msgid "Apply to be a developer →"
@@ -4199,7 +4248,10 @@ msgid ""
 "Put what the game asks of every player in its core set, and the challenges "
 "in a subset. Approved developers write achievements, test them unofficial "
 "and make them official."
-msgstr "O que o jogo pede de todo jogador vai no set principal, e os desafios vão num subset. Desenvolvedores aprovados escrevem as conquistas, testam como não oficiais e depois tornam oficiais."
+msgstr ""
+"O que o jogo pede de todo jogador vai no set principal, e os desafios vão "
+"num subset. Desenvolvedores aprovados escrevem as conquistas, testam como "
+"não oficiais e depois tornam oficiais."
 
 #: templates/home.html:98
 msgid "How to write achievements →"

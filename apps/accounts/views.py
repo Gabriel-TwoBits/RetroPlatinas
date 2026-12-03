@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.contrib import messages
-from django.contrib.auth import get_user_model, login, logout
+from django.contrib.auth import get_user_model, logout
+from django.contrib.auth import views as auth_views
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import InvalidPage
@@ -12,23 +13,34 @@ from django.views.decorators.http import require_http_methods, require_POST, req
 
 from apps.accounts.deletion import anonymize
 from apps.accounts.forms import (
+    THROTTLED_EMAIL_MESSAGE,
     DeleteAccountForm,
     ProfileForm,
     RegistrationForm,
     ResendVerificationForm,
+    ThrottledPasswordChangeForm,
 )
 from apps.accounts.friends import follow_context, friends_context
 from apps.accounts.models import Friendship
 from apps.accounts.profile import VALID_TABS, profile_context
 from apps.accounts.ranking import BOARD_CACHE_MINUTES, MODE_HARDCORE, VALID_MODES, board_html
+from apps.accounts.throttling import email_allowed
 from apps.accounts.verification import (
     email_verification_token,
+    send_account_exists_email,
     send_verification_email,
     user_from_uid,
 )
 from apps.core import htmx
 
 User = get_user_model()
+
+
+class PasswordChangeView(auth_views.PasswordChangeView):
+    form_class = ThrottledPasswordChangeForm
+
+    def get_form_kwargs(self):
+        return {**super().get_form_kwargs(), "request": self.request}
 
 
 def _site_language(code):
@@ -54,18 +66,23 @@ def set_language(request):
 
 
 def register(request):
-    if request.method == "POST":
-        form = RegistrationForm(request.POST)
-        if form.is_valid():
-            user = form.save(commit=False)
-            user.email_verified = False
-            user.language = _site_language(get_language())
-            user.save()
-            send_verification_email(request, user)
-            return redirect("verify_email_sent")
+    form = RegistrationForm(request.POST or None)
+    if not form.is_valid():
+        return render(request, "accounts/register.html", {"form": form})
+    elif not email_allowed(request, form.cleaned_data["email"]):
+        form.add_error(None, THROTTLED_EMAIL_MESSAGE)
+        return render(request, "accounts/register.html", {"form": form})
+    elif form.existing_user is not None:
+        # The same answer as a new sign-up; the address's owner learns about it by email.
+        send_account_exists_email(request, form.existing_user)
+        return redirect("verify_email_sent")
     else:
-        form = RegistrationForm()
-    return render(request, "accounts/register.html", {"form": form})
+        user = form.save(commit=False)
+        user.email_verified = False
+        user.language = _site_language(get_language())
+        user.save()
+        send_verification_email(request, user)
+        return redirect("verify_email_sent")
 
 
 @require_safe
@@ -79,9 +96,9 @@ def verify_email(request, uidb64, token):
     if user is not None and email_verification_token.check_token(user, token):
         user.email_verified = True
         user.save(update_fields=["email_verified"])
-        login(request, user)
-        messages.success(request, gettext("Email confirmed. Welcome to RetroPlatinas!"))
-        return redirect("/")
+        # No login here: a link someone else sends would sign the reader into their account.
+        messages.success(request, gettext("Email confirmed. Log in to start."))
+        return redirect("login")
     else:
         return render(request, "accounts/verify-email-invalid.html")
 
@@ -89,7 +106,10 @@ def verify_email(request, uidb64, token):
 @require_http_methods(["GET", "POST"])
 def resend_verification(request):
     form = ResendVerificationForm(request.POST or None)
-    if form.is_valid():
+    if form.is_valid() and not email_allowed(request, form.cleaned_data["email"]):
+        form.add_error(None, THROTTLED_EMAIL_MESSAGE)
+        return render(request, "accounts/verify-email-resend.html", {"form": form})
+    elif form.is_valid():
         user = User.objects.filter(
             email__iexact=form.cleaned_data["email"], email_verified=False, is_active=True
         ).first()
@@ -179,7 +199,7 @@ def edit_profile(request, username):
 @require_http_methods(["GET", "POST"])
 def delete_account(request, username):
     profile_user = get_object_or_404(User, username=username)
-    form = DeleteAccountForm(profile_user, request.POST or None)
+    form = DeleteAccountForm(profile_user, request.POST or None, request=request)
     if request.user.pk != profile_user.pk:
         raise PermissionDenied("Only the owner deletes an account.")
     elif form.is_valid():

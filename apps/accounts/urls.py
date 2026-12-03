@@ -2,7 +2,7 @@ from django.contrib.auth import views as auth_views
 from django.urls import path
 
 from apps.accounts import views
-from apps.accounts.forms import LoginForm
+from apps.accounts.forms import LimitedPasswordResetForm, LoginForm
 
 urlpatterns = [
     path("i18n/setlang/", views.set_language, name="set_language"),
@@ -17,7 +17,7 @@ urlpatterns = [
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path(
         "password_change/",
-        auth_views.PasswordChangeView.as_view(template_name="accounts/password-change-form.html"),
+        views.PasswordChangeView.as_view(template_name="accounts/password-change-form.html"),
         name="password_change",
     ),
     path(
@@ -33,6 +33,7 @@ urlpatterns = [
             template_name="accounts/password-reset-form.html",
             email_template_name="accounts/password-reset-email.txt",
             subject_template_name="accounts/password-reset-subject.txt",
+            form_class=LimitedPasswordResetForm,
         ),
         name="password_reset",
     ),

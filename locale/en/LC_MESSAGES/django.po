@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 18:10-0300\n"
+"POT-Creation-Date: 2026-12-03 18:28-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -16,60 +16,68 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/forms.py:16
+#: apps/accounts/forms.py:21
 msgid "I am 13 or older and accept the Terms of use and the Privacy policy."
 msgstr ""
 
-#: apps/accounts/forms.py:27
+#: apps/accounts/forms.py:32
 msgid "This username is reserved."
 msgstr ""
 
-#: apps/accounts/forms.py:34 apps/accounts/models.py:45
-msgid "A user with that email already exists."
-msgstr ""
-
-#: apps/accounts/forms.py:43
+#: apps/accounts/forms.py:53
 msgid "Too many failed sign-ins. Try again in a few minutes."
 msgstr ""
 
-#: apps/accounts/forms.py:44
+#: apps/accounts/forms.py:54
 msgid "Confirm your email to log in. Open the link we sent you."
 msgstr ""
 
-#: apps/accounts/forms.py:64
+#: apps/accounts/forms.py:72
+msgid "Too many wrong passwords. Try again in a few minutes."
+msgstr ""
+
+#: apps/accounts/forms.py:73
+msgid "Too many emails were asked for. Try again in an hour."
+msgstr ""
+
+#: apps/accounts/forms.py:78
 msgid "Your password"
 msgstr ""
 
-#: apps/accounts/forms.py:74
+#: apps/accounts/forms.py:92
 msgid "The password is not right."
 msgstr ""
 
-#: apps/accounts/forms.py:80
+#: apps/accounts/forms.py:129
 msgid "Email"
 msgstr ""
 
-#: apps/accounts/forms.py:100
+#: apps/accounts/forms.py:149
 #, python-format
 msgid "Shown on your profile, up to %(limit)s characters."
 msgstr ""
 
-#: apps/accounts/models.py:23
+#: apps/accounts/models.py:25
 msgid "bio"
 msgstr ""
 
-#: apps/accounts/models.py:26
+#: apps/accounts/models.py:28
 msgid "email verified"
 msgstr ""
 
-#: apps/accounts/models.py:28 apps/claims/models.py:43 apps/claims/models.py:91
+#: apps/accounts/models.py:30 apps/claims/models.py:43 apps/claims/models.py:91
 msgid "developer"
 msgstr ""
 
-#: apps/accounts/models.py:35
+#: apps/accounts/models.py:37
 msgid "language"
 msgstr ""
 
-#: apps/accounts/models.py:54 apps/achievements/models.py:402
+#: apps/accounts/models.py:55
+msgid "A user with that email already exists."
+msgstr ""
+
+#: apps/accounts/models.py:64 apps/achievements/models.py:402
 #: apps/anticheat/models.py:24 apps/developers/models.py:22
 #: apps/games/models.py:289 apps/games/models.py:358
 #: apps/leaderboards/models.py:105 apps/notifications/models.py:48
@@ -77,11 +85,11 @@ msgstr ""
 msgid "user"
 msgstr ""
 
-#: apps/accounts/models.py:57
+#: apps/accounts/models.py:67
 msgid "friend"
 msgstr ""
 
-#: apps/accounts/models.py:59 apps/achievements/models.py:125
+#: apps/accounts/models.py:69 apps/achievements/models.py:125
 #: apps/achievements/models.py:213 apps/achievements/models.py:291
 #: apps/anticheat/models.py:28 apps/claims/models.py:46
 #: apps/claims/models.py:100 apps/comments/models.py:43
@@ -91,11 +99,11 @@ msgstr ""
 msgid "created at"
 msgstr ""
 
-#: apps/accounts/models.py:62
+#: apps/accounts/models.py:72
 msgid "friendship"
 msgstr ""
 
-#: apps/accounts/models.py:63
+#: apps/accounts/models.py:73
 msgid "friendships"
 msgstr ""
 
@@ -147,19 +155,19 @@ msgstr ""
 msgid "Softcore"
 msgstr ""
 
-#: apps/accounts/views.py:83
-msgid "Email confirmed. Welcome to RetroPlatinas!"
+#: apps/accounts/views.py:100
+msgid "Email confirmed. Log in to start."
 msgstr ""
 
-#: apps/accounts/views.py:145
+#: apps/accounts/views.py:165
 msgid "You cannot follow yourself."
 msgstr ""
 
-#: apps/accounts/views.py:188
+#: apps/accounts/views.py:208
 msgid "Your account was deleted."
 msgstr ""
 
-#: apps/accounts/views.py:209
+#: apps/accounts/views.py:229
 msgid "Unknown ranking mode"
 msgstr ""
 
@@ -1609,6 +1617,35 @@ msgstr ""
 msgid "Unknown ticket state"
 msgstr ""
 
+#: templates/accounts/account-exists-email.txt:1
+#: templates/accounts/password-reset-email.txt:1
+#: templates/accounts/verify-email-email.txt:1
+#, python-format
+msgid "Hello, %(username)s"
+msgstr ""
+
+#: templates/accounts/account-exists-email.txt:3
+msgid ""
+"Someone tried to sign up on RetroPlatinas with this email, which already "
+"belongs to your account."
+msgstr ""
+
+#: templates/accounts/account-exists-email.txt:5
+msgid "If it was you, log in:"
+msgstr ""
+
+#: templates/accounts/account-exists-email.txt:9
+msgid "Forgot your password? Reset it here:"
+msgstr ""
+
+#: templates/accounts/account-exists-email.txt:13
+msgid "If it was not you, ignore this email. Your account did not change."
+msgstr ""
+
+#: templates/accounts/account-exists-subject.txt:1
+msgid "You already have a RetroPlatinas account"
+msgstr ""
+
 #: templates/accounts/delete-account.html:4
 #: templates/accounts/delete-account.html:8
 #: templates/accounts/profile-edit.html:18
@@ -2071,12 +2108,6 @@ msgstr ""
 
 #: templates/accounts/password-reset-done.html:10
 msgid "Back to log in"
-msgstr ""
-
-#: templates/accounts/password-reset-email.txt:1
-#: templates/accounts/verify-email-email.txt:1
-#, python-format
-msgid "Hello, %(username)s"
 msgstr ""
 
 #: templates/accounts/password-reset-email.txt:3

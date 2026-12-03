@@ -118,3 +118,32 @@ def test_a_new_password_ends_the_emulator_sign_in(alice):
     alice.refresh_from_db()
 
     assert (alice.api_token, alice.api_token_expires_at) == (None, None)
+
+
+def test_wrong_passwords_in_the_password_change_form_lock_it(client, alice):
+    client.force_login(alice)
+    for _ in range(LOGIN_FAILURE_LIMIT):
+        client.post(
+            "/password_change/",
+            {"old_password": "wrong", "new_password1": "n3w-pw-789", "new_password2": "n3w-pw-789"},
+        )
+
+    response = client.post(
+        "/password_change/",
+        {"old_password": PASSWORD, "new_password1": "n3w-pw-789", "new_password2": "n3w-pw-789"},
+    )
+
+    assert response.context["form"].has_error("old_password", "throttled")
+    alice.refresh_from_db()
+    assert alice.check_password(PASSWORD)
+
+
+def test_wrong_passwords_in_the_delete_account_form_lock_it(client, alice):
+    client.force_login(alice)
+    for _ in range(LOGIN_FAILURE_LIMIT):
+        client.post("/users/alice/delete/", {"password": "wrong"})
+
+    response = client.post("/users/alice/delete/", {"password": PASSWORD})
+
+    assert response.context["form"].has_error("password", "throttled")
+    assert User.objects.get(pk=alice.pk).is_active

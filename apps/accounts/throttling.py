@@ -85,3 +85,38 @@ def clear_login_failures(request, username):
 def clear_username_failures(username):
     """A new password ends a lockout that guesses from elsewhere put on the username."""
     cache.delete(USERNAME_LOGIN_FAILURES_KEY.format(username=username.lower()))
+
+
+# Emails sent on request (sign-up, verification, password reset), so nobody floods an inbox or
+# spends the provider's quota.
+EMAILS_PER_NETWORK_LIMIT = 10
+EMAILS_PER_RECIPIENT_LIMIT = 3
+EMAIL_WINDOW = timedelta(hours=1)
+EMAILS_PER_NETWORK_KEY = "accounts:emails-network:{network}"
+EMAILS_PER_RECIPIENT_KEY = "accounts:emails-recipient:{email}"
+
+
+def email_allowed(request, email):
+    """Counts one requested email to `email` from this client; whether it is within the limits."""
+    sent_from_network = count_in_window(
+        EMAILS_PER_NETWORK_KEY.format(network=client_network(request)), EMAIL_WINDOW
+    )
+    sent_to_recipient = count_in_window(
+        EMAILS_PER_RECIPIENT_KEY.format(email=email.lower()), EMAIL_WINDOW
+    )
+    return (
+        sent_from_network <= EMAILS_PER_NETWORK_LIMIT
+        and sent_to_recipient <= EMAILS_PER_RECIPIENT_LIMIT
+    )
+
+
+def password_check_locked(request, user, password):
+    """`(locked, right)` for a password typed into a signed-in form, counted with the logins: a
+    stolen session must not become a way around the login throttle."""
+    if login_locked(request, user.get_username()):
+        return True, False
+    elif user.check_password(password):
+        return False, True
+    else:
+        record_login_failure(request, user.get_username())
+        return False, False

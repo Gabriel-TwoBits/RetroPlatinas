@@ -1,10 +1,10 @@
 import pytest
 from django.contrib.auth import get_user_model
+from django.core import mail
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, connection, transaction
 from django.db.migrations.executor import MigrationExecutor
 
-from apps.accounts.forms import RegistrationForm
 from apps.accounts.models import BIO_MAX_LENGTH
 
 User = get_user_model()
@@ -36,34 +36,25 @@ def test_register_creates_an_unverified_user_without_logging_in(client):
 
 
 @pytest.mark.django_db
-def test_register_rejects_duplicate_email():
+@pytest.mark.parametrize("email", ["dup@example.com", "DUP@Example.com"])
+def test_signing_up_with_a_taken_email_answers_as_usual_and_tells_its_owner(client, email):
     User.objects.create_user(username="alice", email="dup@example.com", password="irrelevant")
-    form = RegistrationForm(
-        data={
+
+    response = client.post(
+        "/register/",
+        {
+            "accept_terms": "on",
             "username": "bob",
-            "email": "dup@example.com",
+            "email": email,
             "password1": "very-strong-pw-1",
             "password2": "very-strong-pw-1",
-        }
+        },
     )
-    assert not form.is_valid()
-    assert "email" in form.errors
+
+    assert response.url == "/verify-email/sent/"
     assert not User.objects.filter(username="bob").exists()
-
-
-@pytest.mark.django_db
-def test_register_rejects_email_differing_only_in_case():
-    User.objects.create_user(username="alice", email="dup@example.com", password="irrelevant")
-    form = RegistrationForm(
-        data={
-            "username": "bob",
-            "email": "DUP@Example.com",
-            "password1": "very-strong-pw-1",
-            "password2": "very-strong-pw-1",
-        }
-    )
-    assert not form.is_valid()
-    assert "email" in form.errors
+    assert [message.to for message in mail.outbox] == [["dup@example.com"]]
+    assert "/login/" in mail.outbox[0].body
 
 
 @pytest.mark.django_db

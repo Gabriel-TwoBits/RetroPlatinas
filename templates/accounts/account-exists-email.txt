@@ -1,0 +1,14 @@
+{% load i18n %}{% autoescape off %}{% blocktrans with username=user.get_username %}Hello, {{ username }}{% endblocktrans %}
+
+{% trans "Someone tried to sign up on RetroPlatinas with this email, which already belongs to your account." %}
+
+{% trans "If it was you, log in:" %}
+
+{{ protocol }}://{{ domain }}{% url 'login' %}
+
+{% trans "Forgot your password? Reset it here:" %}
+
+{{ protocol }}://{{ domain }}{% url 'password_reset' %}
+
+{% trans "If it was not you, ignore this email. Your account did not change." %}
+{% endautoescape %}
