@@ -28,8 +28,8 @@ REFUSED_INVALID = "invalid"
 
 REFUSAL_MESSAGES = {
     REFUSED_NO_MATCH: _("No achievement of this game has this id or title."),
-    REFUSED_AMBIGUOUS: _("Several achievements of this game have this title: use the id."),
-    REFUSED_NOT_ALLOWED: _("Only the achievement's author or staff change its badge."),
+    REFUSED_AMBIGUOUS: _("Several achievements of this game have this title. Use the id."),
+    REFUSED_NOT_ALLOWED: _("Only the achievement's author or staff can change its badge."),
     REFUSED_DUPLICATE: _("Another file already goes to this achievement."),
     REFUSED_INVALID: _("Not a valid badge image."),
 }

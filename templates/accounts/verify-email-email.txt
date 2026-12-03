@@ -4,5 +4,5 @@
 
 {{ protocol }}://{{ domain }}{% url 'verify_email' uidb64=uid token=token %}
 
-{% trans "If you did not sign up, ignore this email: no account is activated without this link." %}
+{% trans "If you did not sign up, just ignore this email. No account is activated without this link." %}
 {% endautoescape %}

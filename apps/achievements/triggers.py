@@ -37,7 +37,7 @@ def _not_a_trigger(mem_addr):
 def _unavailable(detail):
     logger.error("mem_addr checker unavailable: %s", detail)
     return ValidationError(
-        _("The condition could not be checked right now; try again later."),
+        _("The condition could not be checked right now. Try again later."),
         code="checker_unavailable",
     )
 
@@ -52,7 +52,7 @@ def validate_trigger(mem_addr):
         )
     if len(mem_addr.encode()) > MAX_TRIGGER_BYTES:
         raise ValidationError(
-            _("The condition is too long: at most %(limit)s bytes."),
+            _("The condition is too long. The limit is %(limit)s bytes."),
             code="trigger_too_long",
             params={"limit": MAX_TRIGGER_BYTES},
         )

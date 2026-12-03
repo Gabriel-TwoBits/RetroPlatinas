@@ -62,21 +62,25 @@ def server_url(request):
 def _messages(url):
     """What the scripts print, in the active language."""
     return {
-        "unsupported": _("This script runs on Linux and macOS; on Windows use the .ps1 one."),
+        "unsupported": _("This script runs on Linux and macOS. On Windows, use the .ps1 one."),
         "not_found": _(
             "DuckStation's settings.ini was not found. Open DuckStation once so it creates it, "
-            "close it and run this again, or pass the path to settings.ini as an argument."
+            "then close it and run this script again. Or pass the path to settings.ini as an "
+            "argument."
         ),
-        "running": _("DuckStation is open. Close it and run this again: it rewrites settings.ini."),
+        "running": _(
+            "DuckStation is open. Close it and run this script again, because it rewrites "
+            "settings.ini."
+        ),
         "using": _("Settings file:"),
         "backup": _("Backup of the previous settings:"),
         "done": _(
-            "Done: DuckStation now plays on %(url)s. Open it, go to Settings → Achievements and "
+            "Done! DuckStation now uses %(url)s. Open it, go to Settings → Achievements and "
             "log in with your RetroPlatinas username and password."
         )
         % {"url": url},
         "undone": _(
-            "Done: DuckStation is back on RetroAchievements. Open it, go to Settings → "
+            "Done! DuckStation is back on RetroAchievements. Open it, go to Settings → "
             "Achievements and log in with your RetroAchievements account."
         ),
         "open_prompt": _("Open DuckStation now? [y/N]"),

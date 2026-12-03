@@ -217,7 +217,7 @@ def game_badges(request, game_id):
                 },
             )
         else:
-            messages.error(request, gettext("No badge to change: choose at least one image."))
+            messages.error(request, gettext("No badge to change. Choose at least one image."))
             return _badges_page(request, game, refusals)
     else:
         return _badges_page(request, game)
@@ -327,7 +327,8 @@ def new_code_note(request, game_id):
         )
         if note is None:
             form.add_error(
-                "address", gettext("This game already has a note at this address: edit it.")
+                "address",
+                gettext("This game already has a note at this address. Edit that one instead."),
             )
             return _code_note_editor(request, game, form)
         else:

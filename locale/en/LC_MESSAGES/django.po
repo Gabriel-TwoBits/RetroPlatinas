@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 13:28-0300\n"
+"POT-Creation-Date: 2026-12-03 16:46-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -33,7 +33,7 @@ msgid "Too many failed sign-ins. Try again in a few minutes."
 msgstr ""
 
 #: apps/accounts/forms.py:44
-msgid "Confirm your email to log in: open the link we sent you."
+msgid "Confirm your email to log in. Open the link we sent you."
 msgstr ""
 
 #: apps/accounts/forms.py:64
@@ -111,30 +111,30 @@ msgstr ""
 msgid "In progress"
 msgstr ""
 
-#: apps/accounts/profile.py:76
+#: apps/accounts/profile.py:71
 #, python-format
 msgid "%(hours)s h"
 msgstr ""
 
-#: apps/accounts/profile.py:78
+#: apps/accounts/profile.py:73
 #, python-format
 msgid "%(minutes)s min"
 msgstr ""
 
-#: apps/accounts/profile.py:84
+#: apps/accounts/profile.py:79
 #, python-format
 msgid ""
 "%(console)s · %(unlocked)s/%(total)s achievements (%(hardcore)s hardcore) · "
 "%(points_unlocked)s/%(points)s pts · %(playtime)s played · %(when)s"
 msgstr ""
 
-#: apps/accounts/profile.py:165
+#: apps/accounts/profile.py:191
 msgid "Total"
 msgstr ""
 
-#: apps/accounts/profile.py:190
+#: apps/accounts/profile.py:216
 #, python-format
-msgid "%(game)s — %(set)s subset"
+msgid "%(game)s · %(set)s subset"
 msgstr ""
 
 #: apps/accounts/ranking.py:19
@@ -223,11 +223,11 @@ msgid "No achievement of this game has this id or title."
 msgstr ""
 
 #: apps/achievements/badges.py:31
-msgid "Several achievements of this game have this title: use the id."
+msgid "Several achievements of this game have this title. Use the id."
 msgstr ""
 
 #: apps/achievements/badges.py:32
-msgid "Only the achievement's author or staff change its badge."
+msgid "Only the achievement's author or staff can change its badge."
 msgstr ""
 
 #: apps/achievements/badges.py:33
@@ -259,7 +259,7 @@ msgstr ""
 #: apps/achievements/forms.py:63
 msgid ""
 "Every player receives both. An official achievement is awarded and worth "
-"points; an unofficial one sits in the emulator's unofficial list and is "
+"points. An unofficial one sits in the emulator's unofficial list and is "
 "never awarded."
 msgstr ""
 
@@ -272,8 +272,8 @@ msgstr ""
 
 #: apps/achievements/forms.py:107
 msgid ""
-"Another developer claimed this game: only they, their collaborators and "
-"staff make its achievements official."
+"Another developer claimed this game. Only they, their collaborators and "
+"staff can make its achievements official."
 msgstr ""
 
 #: apps/achievements/forms.py:131
@@ -282,7 +282,7 @@ msgstr ""
 
 #: apps/achievements/forms.py:133
 msgid ""
-"The core set holds the game's own 100%; a subset holds challenges players "
+"The core set holds the game's own 100%. A subset holds challenges players "
 "opt into."
 msgstr ""
 
@@ -306,7 +306,7 @@ msgid "Note"
 msgstr ""
 
 #: apps/achievements/forms.py:166
-msgid "What the address holds: its size, its values and what they mean."
+msgid "What the address holds, with its size, its values and what they mean."
 msgstr ""
 
 #: apps/achievements/forms.py:174 templates/achievements/code-note-edit.html:16
@@ -447,7 +447,7 @@ msgid "achievements"
 msgstr ""
 
 #: apps/achievements/models.py:228
-msgid "No badge has this name; upload the badge first."
+msgid "No badge has this name. Upload the badge first."
 msgstr ""
 
 #: apps/achievements/models.py:264
@@ -512,12 +512,14 @@ msgstr ""
 msgid "code notes"
 msgstr ""
 
-#: apps/achievements/models.py:461
-msgid "A subset shares its parent game's code notes: note the parent game."
+#: apps/achievements/models.py:463
+msgid ""
+"A subset shares its parent game's code notes. Add the note to the parent "
+"game."
 msgstr ""
 
 #: apps/achievements/triggers.py:40
-msgid "The condition could not be checked right now; try again later."
+msgid "The condition could not be checked right now. Try again later."
 msgstr ""
 
 #: apps/achievements/triggers.py:50
@@ -526,7 +528,7 @@ msgstr ""
 
 #: apps/achievements/triggers.py:55
 #, python-format
-msgid "The condition is too long: at most %(limit)s bytes."
+msgid "The condition is too long. The limit is %(limit)s bytes."
 msgstr ""
 
 #: apps/achievements/triggers.py:77
@@ -543,7 +545,7 @@ msgid "Achievement reverted."
 msgstr ""
 
 #: apps/achievements/views.py:220
-msgid "No badge to change: choose at least one image."
+msgid "No badge to change. Choose at least one image."
 msgstr ""
 
 #: apps/achievements/views.py:233
@@ -557,19 +559,19 @@ msgstr[1] ""
 msgid "Invalid code note search"
 msgstr ""
 
-#: apps/achievements/views.py:330
-msgid "This game already has a note at this address: edit it."
+#: apps/achievements/views.py:331
+msgid "This game already has a note at this address. Edit that one instead."
 msgstr ""
 
-#: apps/achievements/views.py:334
+#: apps/achievements/views.py:335
 msgid "Code note added."
 msgstr ""
 
-#: apps/achievements/views.py:352
+#: apps/achievements/views.py:353
 msgid "Code note saved."
 msgstr ""
 
-#: apps/achievements/views.py:364
+#: apps/achievements/views.py:365
 msgid "Code note deleted."
 msgstr ""
 
@@ -709,7 +711,7 @@ msgid "claim collaborations"
 msgstr ""
 
 #: apps/claims/views.py:12
-msgid "Only developers claim games. Apply to be one first."
+msgid "Only developers can claim games. Apply to be one first."
 msgstr ""
 
 #: apps/claims/views.py:13
@@ -727,7 +729,7 @@ msgid "That claim or request is no longer open."
 msgstr ""
 
 #: apps/claims/views.py:18
-msgid "Only the claim's developer and staff do that."
+msgid "Only the claim's developer and staff can do that."
 msgstr ""
 
 #: apps/claims/views.py:19
@@ -798,56 +800,57 @@ msgid ""
 "hardcore and softcore."
 msgstr ""
 
-#: apps/core/duckstation.py:64
-msgid "This script runs on Linux and macOS; on Windows use the .ps1 one."
+#: apps/core/duckstation.py:65
+msgid "This script runs on Linux and macOS. On Windows, use the .ps1 one."
 msgstr ""
 
-#: apps/core/duckstation.py:66
+#: apps/core/duckstation.py:67
 msgid ""
 "DuckStation's settings.ini was not found. Open DuckStation once so it "
-"creates it, close it and run this again, or pass the path to settings.ini as "
-"an argument."
+"creates it, then close it and run this script again. Or pass the path to "
+"settings.ini as an argument."
 msgstr ""
 
-#: apps/core/duckstation.py:69
+#: apps/core/duckstation.py:72
 msgid ""
-"DuckStation is open. Close it and run this again: it rewrites settings.ini."
+"DuckStation is open. Close it and run this script again, because it rewrites "
+"settings.ini."
 msgstr ""
 
-#: apps/core/duckstation.py:70
+#: apps/core/duckstation.py:75
 msgid "Settings file:"
 msgstr ""
 
-#: apps/core/duckstation.py:71
+#: apps/core/duckstation.py:76
 msgid "Backup of the previous settings:"
 msgstr ""
 
-#: apps/core/duckstation.py:73
+#: apps/core/duckstation.py:78
 #, python-format
 msgid ""
-"Done: DuckStation now plays on %(url)s. Open it, go to Settings → "
-"Achievements and log in with your RetroPlatinas username and password."
-msgstr ""
-
-#: apps/core/duckstation.py:78
-msgid ""
-"Done: DuckStation is back on RetroAchievements. Open it, go to Settings → "
-"Achievements and log in with your RetroAchievements account."
-msgstr ""
-
-#: apps/core/duckstation.py:81
-msgid "Open DuckStation now? [y/N]"
-msgstr ""
-
-#: apps/core/duckstation.py:82
-msgid "y"
+"Done! DuckStation now uses %(url)s. Open it, go to Settings → Achievements "
+"and log in with your RetroPlatinas username and password."
 msgstr ""
 
 #: apps/core/duckstation.py:83
+msgid ""
+"Done! DuckStation is back on RetroAchievements. Open it, go to Settings → "
+"Achievements and log in with your RetroAchievements account."
+msgstr ""
+
+#: apps/core/duckstation.py:86
+msgid "Open DuckStation now? [y/N]"
+msgstr ""
+
+#: apps/core/duckstation.py:87
+msgid "y"
+msgstr ""
+
+#: apps/core/duckstation.py:88
 msgid "Open DuckStation yourself when you want to play."
 msgstr ""
 
-#: apps/core/duckstation.py:84
+#: apps/core/duckstation.py:89
 msgid "Press Enter to close"
 msgstr ""
 
@@ -980,8 +983,7 @@ msgstr ""
 #: apps/games/forms.py:80
 #, python-format
 msgid ""
-"Too long: the subset's game title, the game's title with this one, can have "
-"at most %(max)s characters."
+"Too long. The game's title plus this one can have at most %(max)s characters."
 msgstr ""
 
 #: apps/games/models.py:31
@@ -1049,7 +1051,7 @@ msgid "games"
 msgstr ""
 
 #: apps/games/models.py:185
-msgid "A game with a parent game is a subset: choose its type."
+msgid "A game with a parent game is a subset. Choose its type."
 msgstr ""
 
 #: apps/games/models.py:188
@@ -1074,7 +1076,7 @@ msgstr ""
 
 #: apps/games/models.py:210
 msgid ""
-"A bonus or challenge subset loads with its parent game's discs: move this "
+"A bonus or challenge subset loads with its parent game's discs. Move this "
 "game's hashes to the parent game first."
 msgstr ""
 
@@ -1100,12 +1102,12 @@ msgstr ""
 
 #: apps/games/models.py:247
 #, python-format
-msgid "Enter an MD5 hash: %(digits)s hexadecimal digits."
+msgid "Enter an MD5 hash of %(digits)s hexadecimal digits."
 msgstr ""
 
 #: apps/games/models.py:255
 msgid ""
-"A bonus or challenge subset loads with its parent game's discs: link the "
+"A bonus or challenge subset loads with its parent game's discs. Link the "
 "hash to the parent game."
 msgstr ""
 
@@ -1195,7 +1197,7 @@ msgid "Every achievement unlocked"
 msgstr ""
 
 #: apps/games/page.py:61
-msgid "The game's own 100%: everything the game asks of you to finish it."
+msgid "The game's own 100%, with everything the game asks of you to finish it."
 msgstr ""
 
 #: apps/games/page.py:63
@@ -1398,7 +1400,7 @@ msgid "%(actor)s closed your ticket on “%(achievement)s” without a fix."
 msgstr ""
 
 #: apps/notifications/display.py:55
-msgid "Your developer application was approved: you are now a developer."
+msgid "Your developer application was approved. You are now a developer."
 msgstr ""
 
 #: apps/notifications/display.py:57
@@ -2060,7 +2062,7 @@ msgstr ""
 #: templates/accounts/password-reset-done.html:9
 msgid ""
 "If an account uses that email, a link to choose a new password is on its "
-"way. It can take a few minutes; check the spam folder too."
+"way. It can take a few minutes, so check the spam folder too."
 msgstr ""
 
 #: templates/accounts/password-reset-done.html:10
@@ -2080,7 +2082,8 @@ msgid ""
 msgstr ""
 
 #: templates/accounts/password-reset-email.txt:7
-msgid "If it was not you, ignore this email: your password stays as it is."
+msgid ""
+"If it was not you, just ignore this email. Your password stays as it is."
 msgstr ""
 
 #: templates/accounts/password-reset-form.html:9
@@ -2160,8 +2163,8 @@ msgstr ""
 
 #: templates/accounts/verify-email-email.txt:7
 msgid ""
-"If you did not sign up, ignore this email: no account is activated without "
-"this link."
+"If you did not sign up, just ignore this email. No account is activated "
+"without this link."
 msgstr ""
 
 #: templates/accounts/verify-email-invalid.html:4
@@ -2189,9 +2192,9 @@ msgstr ""
 
 #: templates/accounts/verify-email-sent.html:9
 msgid ""
-"We sent a link to confirm your email. Open it to activate your account; "
-"until then you cannot log in. It can take a few minutes; check the spam "
-"folder too."
+"We sent a link to confirm your email. Open it to activate your account, "
+"because you cannot log in until then. It can take a few minutes, so check "
+"the spam folder too."
 msgstr ""
 
 #: templates/accounts/verify-email-subject.txt:1
@@ -2367,8 +2370,8 @@ msgstr ""
 
 #: templates/achievements/detail.html:39
 msgid ""
-"An unofficial achievement is never awarded: it counts no unlocks until it is "
-"made official."
+"An unofficial achievement is never awarded, so it counts no unlocks until it "
+"is made official."
 msgstr ""
 
 #: templates/achievements/detail.html:42
@@ -2411,7 +2414,7 @@ msgstr ""
 #: templates/achievements/history.html:14
 msgid ""
 "Every change to the achievement, newest first, with what it changed. "
-"Reverting adds a new revision; earlier ones stay."
+"Reverting adds a new revision, and earlier ones stay."
 msgstr ""
 
 #: templates/achievements/history.html:21
@@ -2449,9 +2452,8 @@ msgstr ""
 #: templates/base.html:8
 #, python-format
 msgid ""
-"Retro achievement sets anyone can start: each game's core set is its normal "
-"100%%, without walls of missables and grinds, and challenges are opt-in "
-"subsets."
+"Retro achievement sets anyone can start. Each game's core set is its normal "
+"100%%, without walls of missables and grinds. Challenges are opt-in subsets."
 msgstr ""
 
 #: templates/base.html:42
@@ -2506,7 +2508,8 @@ msgstr ""
 
 #: templates/claims/partials/claim.html:30
 msgid ""
-"Your request to collaborate awaits the developer's and staff's acceptance."
+"Your request to collaborate is waiting for the developer and staff to accept "
+"it."
 msgstr ""
 
 #: templates/claims/partials/claim.html:35
@@ -2611,10 +2614,10 @@ msgstr ""
 
 #: templates/developers/apply.html:9
 msgid ""
-"Anyone logged in writes unofficial achievements for a game nobody claimed. A "
-"developer claims a game for three months: while the claim lasts, only they, "
-"their collaborators and staff add achievements to it. Staff review each "
-"application."
+"Anyone logged in can write unofficial achievements for a game nobody "
+"claimed. A developer can claim a game for three months. While the claim "
+"lasts, only they, their collaborators and staff can add achievements to it. "
+"Staff review each application."
 msgstr ""
 
 #: templates/developers/apply.html:12
@@ -2623,12 +2626,12 @@ msgstr ""
 
 #: templates/developers/apply.html:14
 #, python-format
-msgid "Your application of %(date)s awaits review."
+msgid "Your application from %(date)s is waiting for review."
 msgstr ""
 
 #: templates/developers/apply.html:16
 #, python-format
-msgid "Your application of %(date)s was not approved. You can apply again."
+msgid "Your application from %(date)s was not approved. You can apply again."
 msgstr ""
 
 #: templates/developers/apply.html:25
@@ -2637,11 +2640,12 @@ msgstr ""
 
 #: templates/docs/creating-achievements.html:4
 msgid ""
-"Every logged-in player can write achievements for a game on the site, unless "
-"a developer claimed it: then only they, their collaborators and staff add to "
-"it. Put what the game asks of every player in its core set and the "
-"challenges in a subset. A new achievement starts unofficial: it is never "
-"awarded, so you can test it in the emulator before it counts for anyone."
+"Every logged-in player can write achievements for the games on the site. The "
+"exception is a game a developer claimed, where only they, their "
+"collaborators and staff can add to it. Put what the game asks of every "
+"player in its core set and the challenges in a subset. A new achievement "
+"starts unofficial. It is never awarded, so you can test it in the emulator "
+"before it counts for anyone."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:9
@@ -2659,9 +2663,9 @@ msgstr ""
 msgid ""
 "The game's normal 100%%: stages, bosses, story progress and the collectibles "
 "the game itself counts toward completion. Leave out what can be missed for "
-"good unless the game's own 100%% needs it, and mark that one Missable. In "
-"Crash Bandicoot: clearing each stage, beating a boss, collecting the clear "
-"gems."
+"good, unless the game's own 100%% needs it. In that case, mark it Missable. "
+"In Crash Bandicoot: clearing each stage, beating a boss, collecting the "
+"clear gems."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:17
@@ -2682,8 +2686,8 @@ msgstr ""
 
 #: templates/docs/creating-achievements.html:22
 msgid ""
-"A whole run under one rule, which changes how the game is played from start "
-"to finish: a deathless run, a no-damage run, a single-character run."
+"A whole run under one rule that changes how the game is played from start to "
+"finish, such as a deathless run, a no-damage run or a single-character run."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:25
@@ -2703,7 +2707,7 @@ msgstr ""
 #: templates/docs/creating-achievements.html:30
 msgid ""
 "A disc different enough to stand on its own, such as a prototype or a demo "
-"disc: loading it plays only that subset."
+"disc. Loading it plays only that subset."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:33
@@ -2722,10 +2726,11 @@ msgstr ""
 
 #: templates/docs/creating-achievements.html:41
 msgid ""
-"Log in, open the game's page and press New achievement, or New achievement "
-"in this subset in a subset's section. The editor asks for the set, a title "
-"and a description in English and, optionally, in Portuguese, the points, the "
-"type, a badge image, the condition and the status."
+"Log in, open the game's page and press New achievement. In a subset's "
+"section, the button is New achievement in this subset. The editor asks for "
+"the set, a title and a description in English (and, optionally, in "
+"Portuguese), the points, the type, a badge image, the condition and the "
+"status."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:42
@@ -2739,8 +2744,8 @@ msgstr ""
 #: templates/docs/creating-achievements.html:46
 msgid ""
 "The condition (mem_addr) tells the emulator which memory values unlock the "
-"achievement. The syntax is the same as on RetroAchievements; the pointers "
-"below cover the basics."
+"achievement. The syntax is the same as on RetroAchievements, and the "
+"pointers below cover the basics."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:49
@@ -2751,7 +2756,8 @@ msgstr ""
 msgid ""
 "On save, the editor checks the condition with the same rcheevos parser the "
 "emulators run and refuses a malformed one, showing the parser's reason. A "
-"condition that parses can still be wrong: only the game proves it."
+"condition that parses can still be wrong, and only the game can prove it "
+"works."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:53
@@ -2761,14 +2767,14 @@ msgstr ""
 #: templates/docs/creating-achievements.html:54
 msgid ""
 "Log in to DuckStation, turn on Test Unofficial Achievements in Settings → "
-"Achievements, then close the game and open it again: the emulator only "
+"Achievements, then close the game and open it again. The emulator only "
 "fetches the achievements when a game loads."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:55
 msgid ""
-"Unofficial achievements appear in the achievement list marked (Unofficial); "
-"the pause screen's counter only counts official ones. The pop-up fires when "
+"Unofficial achievements appear in the achievement list marked (Unofficial). "
+"The pause screen's counter only counts official ones. The pop-up fires when "
 "the condition is met, which proves it works, but an unofficial achievement "
 "is never recorded or worth points."
 msgstr ""
@@ -2806,34 +2812,34 @@ msgstr ""
 
 #: templates/docs/creating-achievements.html:72
 msgid ""
-"The 8-bit value at address 0x1234. 0x is 16-bit, 0xW 24-bit and 0xX 32-bit; "
+"The 8-bit value at address 0x1234. 0x is 16-bit, 0xW 24-bit and 0xX 32-bit. "
 "0xM to 0xT read single bits."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:76
-msgid "The delta: the value the address held on the previous frame."
+msgid "The delta, which is the value the address held on the previous frame."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:80
-msgid "Joins conditions: all of them must be true on the same frame."
+msgid "Joins conditions, which must all be true on the same frame."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:84
 msgid ""
-"Starts an alternative group: the core conditions plus any one group must be "
+"Starts an alternative group. The core conditions plus any one group must be "
 "true."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:88
 msgid ""
-"Flags before a condition: ResetIf clears every hit count when it is true, "
-"PauseIf suspends the check while it is true."
+"Flags placed before a condition. ResetIf clears every hit count when it is "
+"true, and PauseIf suspends the check while it is true."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:92
 msgid ""
-"A hit count after a condition: it must be true on that many frames before it "
-"counts."
+"A hit count after a condition. The condition must be true on that many "
+"frames before it counts."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:95
@@ -2870,9 +2876,9 @@ msgstr ""
 
 #: templates/docs/creating-achievements.html:111
 msgid ""
-"Describe the moment something happens, not a state: compare the value with "
-"its delta, as in the example above. A plain comparison can be true for a "
-"frame while the game boots and unlock the achievement on load."
+"Describe the moment something happens, not a state. To do that, compare the "
+"value with its delta, as in the example above. A plain comparison can be "
+"true for a frame while the game boots and unlock the achievement on load."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:112
@@ -2890,14 +2896,14 @@ msgstr ""
 
 #: templates/docs/creating-achievements.html:114
 msgid ""
-"Check each address you rely on: code notes describe what the community "
+"Check each address you rely on. Code notes describe what the community "
 "found, often on another region of the game."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:115
 msgid ""
 "Write the title and the description in Portuguese too. Each player reads "
-"them in the language picked on the site, in the emulator as well; an empty "
+"them in the language picked on the site, in the emulator as well. An empty "
 "translation shows the English text. An edit sent from RAIntegration changes "
 "the text in the language your account receives."
 msgstr ""
@@ -2918,9 +2924,9 @@ msgstr ""
 
 #: templates/docs/faq.html:10
 msgid ""
-"The emulator recognises a game by a hash of its disc: for PlayStation, the "
-"hash of the boot executable named in SYSTEM.CNF. A disc only gets "
-"achievements when its hash is registered for a game here, so another region "
+"The emulator recognises a game by a hash of its disc. For PlayStation, that "
+"is the hash of the boot executable named in SYSTEM.CNF. A disc only gets "
+"achievements when its hash is registered for a game here. So another region "
 "or revision of the same game, with a different executable, is not recognised."
 msgstr ""
 
@@ -2935,10 +2941,10 @@ msgstr ""
 #: templates/docs/faq.html:29
 #, python-format
 msgid ""
-"A game's core set is its normal 100%%: what the game itself asks of you to "
-"finish it. Challenges that go beyond it, such as a deathless run, a no-hit "
-"boss or a long grind, live in subsets, so you only play them if you want to. "
-"The game page lists each subset below the core set."
+"A game's core set is its normal 100%%, everything the game itself asks of "
+"you to finish it. Challenges that go beyond it, such as a deathless run, a "
+"no-hit boss or a long grind, live in subsets, so you only play them if you "
+"want to. The game page lists each subset below the core set."
 msgstr ""
 
 #: templates/docs/faq.html:33
@@ -2948,9 +2954,9 @@ msgstr ""
 #: templates/docs/faq.html:34
 msgid ""
 "Every subset starts off. Log in, open the game page and turn on Play this "
-"subset in the subset's section; it applies the next time you open the game "
-"in the emulator. Turn it off the same way. A specialty or exclusive subset "
-"has no switch: it plays when you load the disc it is made for."
+"subset in the subset's section. The change applies the next time you open "
+"the game in the emulator. Turn it off the same way. A specialty or exclusive "
+"subset has no switch, because it plays when you load the disc it is made for."
 msgstr ""
 
 #: templates/docs/faq.html:38
@@ -2959,7 +2965,7 @@ msgstr ""
 
 #: templates/docs/faq.html:39
 msgid ""
-"Only the core set: unlock every official achievement of a game's core set in "
+"Only the core set. Unlock every official achievement of a game's core set in "
 "hardcore and the game is platinum. A subset completed in hardcore earns its "
 "own Completed seal instead. Points from every set count on your profile and "
 "in the ranking."
@@ -2978,7 +2984,7 @@ msgstr ""
 #: templates/docs/faq.html:46
 #, python-format
 msgid ""
-"The emulator is not connected to this site: check the Host in DuckStation's "
+"The emulator is not connected to this site. Check the Host in DuckStation's "
 "settings.ini and that you are logged in, as the <a href=\"%(start_url)s\" "
 "class=\"text-brand\">getting started guide</a> shows."
 msgstr ""
@@ -2986,12 +2992,13 @@ msgstr ""
 #: templates/docs/faq.html:47
 msgid ""
 "It belongs to a bonus or challenge subset you have not turned on, or you "
-"turned it on while the game was open: close the game and open it again."
+"turned it on while the game was open. In that case, close the game and open "
+"it again."
 msgstr ""
 
 #: templates/docs/faq.html:48
 msgid ""
-"It is unofficial: the emulator lists it only with Test Unofficial "
+"It is unofficial. The emulator lists it only with Test Unofficial "
 "Achievements on, and an unofficial achievement is never recorded or worth "
 "points."
 msgstr ""
@@ -2999,20 +3006,20 @@ msgstr ""
 #: templates/docs/faq.html:49
 msgid ""
 "Its condition was already true when the game loaded, for example from a save "
-"state made after the moment: the emulator holds it back until the condition "
-"turns false and true again."
+"state made after the moment. The emulator holds it back until the condition "
+"turns false and then true again."
 msgstr ""
 
 #: templates/docs/faq.html:50
 msgid ""
-"It changed after you opened the game: the emulator only fetches achievements "
+"It changed after you opened the game. The emulator only fetches achievements "
 "when a game loads, so close the game and open it again."
 msgstr ""
 
 #: templates/docs/faq.html:51
 msgid ""
-"It has a bug. Open a ticket with Report a problem on the achievement's page: "
-"its author is notified and you hear back when it is resolved."
+"It has a bug. Open a ticket with Report a problem on the achievement's page. "
+"Its author is notified, and you hear back when it is resolved."
 msgstr ""
 
 #: templates/docs/faq.html:56
@@ -3022,7 +3029,7 @@ msgstr ""
 #: templates/docs/faq.html:57
 msgid ""
 "Both are worth the same points, and the site shows each total apart. "
-"Hardcore turns off save states, cheats and rewind; an achievement unlocked "
+"Hardcore turns off save states, cheats and rewind. An achievement unlocked "
 "in hardcore also counts in softcore. Leaderboards only run in hardcore."
 msgstr ""
 
@@ -3033,8 +3040,8 @@ msgstr ""
 #: templates/docs/faq.html:62
 msgid ""
 "No. RetroPlatinas speaks the same protocol as RetroAchievements, so the "
-"emulator works unchanged, but accounts, achievements and progress are "
-"separate: log in with your RetroPlatinas account."
+"emulator works unchanged. But accounts, achievements and progress are "
+"separate, so log in with your RetroPlatinas account."
 msgstr ""
 
 #: templates/docs/faq.html:66
@@ -3043,13 +3050,14 @@ msgstr ""
 
 #: templates/docs/faq.html:67
 msgid ""
-"Today DuckStation is the only emulator we test. Others built on rcheevos may "
-"work if they let you change the server address, but they are not supported."
+"For now, DuckStation is the only emulator we test. Others built on rcheevos "
+"may work if they let you change the server address, but we do not support "
+"them."
 msgstr ""
 
 #: templates/docs/getting-started.html:4
 msgid ""
-"RetroPlatinas works with an unmodified DuckStation: point it at this site, "
+"RetroPlatinas works with an unmodified DuckStation. Point it at this site, "
 "log in and play."
 msgstr ""
 
@@ -3063,9 +3071,9 @@ msgstr ""
 
 #: templates/docs/getting-started.html:12
 msgid ""
-"Pick a username and a password: they are the same ones you will type into "
-"the emulator. Then open the link we email you to confirm the address; until "
-"then the account cannot log in."
+"Pick a username and a password. They are what you will type into the "
+"emulator. Then open the link we email you to confirm the address. Until "
+"then, the account cannot log in."
 msgstr ""
 
 #: templates/docs/getting-started.html:14
@@ -3084,7 +3092,7 @@ msgstr ""
 #: templates/docs/getting-started.html:21
 msgid ""
 "Download DuckStation for your system from its official site and open it "
-"once, so it creates its settings file. Today it is the only emulator we "
+"once, so it creates its settings file. For now, it is the only emulator we "
 "test, for PlayStation (PS1) games."
 msgstr ""
 
@@ -3096,7 +3104,7 @@ msgstr ""
 msgid ""
 "Close DuckStation and run the script for your system. It finds DuckStation's "
 "settings.ini, keeps a backup copy beside it, sets this site as the "
-"achievements server and removes the saved login: otherwise DuckStation would "
+"achievements server and removes the saved login. Otherwise DuckStation would "
 "send your RetroAchievements login token to this site."
 msgstr ""
 
@@ -3118,7 +3126,7 @@ msgstr ""
 
 #: templates/docs/getting-started.html:38
 msgid ""
-"Both are plain text: open them in a text editor before running them to read "
+"Both are plain text. Before running them, open them in a text editor to read "
 "what they do, listed step by step at the top. To go back to "
 "RetroAchievements, run the script again with -Undo on Windows or --undo on "
 "Linux and macOS."
@@ -3131,8 +3139,8 @@ msgstr ""
 #: templates/docs/getting-started.html:42
 msgid ""
 "If DuckStation is logged in to RetroAchievements, log out in Settings → "
-"Achievements. Then close DuckStation: it rewrites settings.ini and would "
-"undo the change."
+"Achievements. Then close DuckStation, because it rewrites settings.ini and "
+"would undo the change."
 msgstr ""
 
 #: templates/docs/getting-started.html:44
@@ -3175,9 +3183,9 @@ msgstr ""
 
 #: templates/docs/getting-started.html:59
 msgid ""
-"Load a game that has a set — today, Crash Bandicoot (PS1). Its core set "
-"loads on its own; achievements pop up as you unlock them and show up on your "
-"profile."
+"Load a game that has a set. For now, that is Crash Bandicoot (PS1). Its core "
+"set loads on its own. Achievements pop up as you unlock them and show up on "
+"your profile."
 msgstr ""
 
 #: templates/docs/getting-started.html:65
@@ -3187,17 +3195,17 @@ msgstr ""
 #: templates/docs/getting-started.html:66
 #, python-format
 msgid ""
-"A game's core set is its normal 100%%: what the game itself asks of you to "
-"finish it. Authors keep walls of missables and long grinds out of it, so you "
-"can start it without a guide. Every official achievement of the core set "
-"unlocked in hardcore earns the platinum."
+"A game's core set is its normal 100%%, everything the game itself asks of "
+"you to finish it. Authors keep walls of missables and long grinds out of it, "
+"so you can start it without a guide. Unlocking every official achievement of "
+"the core set in hardcore earns the platinum."
 msgstr ""
 
 #: templates/docs/getting-started.html:67
 msgid ""
 "Challenges such as deathless runs or no-hit bosses live in subsets, each "
 "with its own completion seal. A bonus or challenge subset stays off until "
-"you turn on Play this subset in its section of the game page; the change "
+"you turn on Play this subset in its section of the game page. The change "
 "applies the next time you open the game in the emulator. A specialty or "
 "exclusive subset plays when you load the disc it is made for."
 msgstr ""
@@ -3210,7 +3218,7 @@ msgstr ""
 msgid ""
 "Hardcore Mode, in the same Achievements settings, turns off save states, "
 "cheats and rewind. Unlocks earned that way carry the hardcore seal and are "
-"shown apart from softcore ones; they are worth the same points."
+"shown apart from softcore ones, but they are worth the same points."
 msgstr ""
 
 #: templates/docs/getting-started.html:73
@@ -3226,7 +3234,7 @@ msgstr ""
 
 #: templates/docs/getting-started.html:78
 msgid ""
-"With Hardcore Mode off you play in softcore: save states, cheats and rewind "
+"With Hardcore Mode off, you play in softcore. Save states, cheats and rewind "
 "work, and unlocks count only toward your softcore total."
 msgstr ""
 
@@ -3240,7 +3248,7 @@ msgstr ""
 #: templates/docs/index.html:4 templates/docs/layout.html:9
 #, python-format
 msgid ""
-"How to play on RetroPlatinas and how to write its achievements: the core set "
+"How to play on RetroPlatinas and how to write its achievements. The core set "
 "holds a game's normal 100%%, and subsets hold the challenges."
 msgstr ""
 
@@ -3262,28 +3270,27 @@ msgstr ""
 
 #: templates/docs/leaderboards-and-rich-presence.html:10
 msgid ""
-"A leaderboard starts when its start condition becomes true, is cancelled by "
-"its cancel condition and submits the value it tracks when its submit "
-"condition becomes true. The emulator shows the running value while it is "
-"active."
+"A leaderboard starts when its start condition becomes true and is cancelled "
+"by its cancel condition. When its submit condition becomes true, it submits "
+"the value it tracks. The emulator shows the running value while it is active."
 msgstr ""
 
 #: templates/docs/leaderboards-and-rich-presence.html:11
 msgid ""
-"Leaderboards only run in hardcore mode: in softcore the emulator neither "
+"Leaderboards only run in hardcore mode. In softcore, the emulator neither "
 "tracks nor submits them."
 msgstr ""
 
 #: templates/docs/leaderboards-and-rich-presence.html:12
 msgid ""
-"Each player keeps one entry, their best: the highest score, or the lowest "
-"value when lower is better, as with times. A worse attempt does not replace "
-"it."
+"Each player keeps one entry, their best. That is the highest score, or the "
+"lowest value when lower is better, as with times. A worse attempt does not "
+"replace it."
 msgstr ""
 
 #: templates/docs/leaderboards-and-rich-presence.html:13
 msgid ""
-"The game page's Leaderboards tab lists them; each has its own page with "
+"The game page's Leaderboards tab lists them, and each has its own page with "
 "every rank."
 msgstr ""
 
@@ -3316,8 +3323,8 @@ msgstr ""
 
 #: templates/docs/leaderboards-and-rich-presence.html:25
 msgid ""
-"The emulator sends it about every two minutes, and only fetches the script "
-"when a game loads, so a change shows after the game is opened again."
+"The emulator sends it about every two minutes. It only fetches the script "
+"when a game loads, so a change shows up after the game is opened again."
 msgstr ""
 
 #: templates/docs/leaderboards-and-rich-presence.html:26
@@ -3340,7 +3347,7 @@ msgstr ""
 msgid ""
 "Every achievement is official or unofficial, and belongs to a game's core "
 "set or to one of its subsets. Its status decides whether unlocking it is "
-"recorded and worth points; its set decides who plays it. Sets grow from "
+"recorded and worth points. Its set decides who plays it. Sets grow from "
 "players writing, testing and reviewing them."
 msgstr ""
 
@@ -3375,7 +3382,7 @@ msgstr ""
 #: templates/docs/statuses-and-contributing.html:25
 msgid ""
 "Making an official achievement unofficial keeps everyone's unlocks but takes "
-"its points out of their totals; making it official again counts them again."
+"its points out of their totals. Making it official again counts them again."
 msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:30
@@ -3391,7 +3398,7 @@ msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:33
 msgid ""
-"A bonus or challenge subset is opt-in: each player turns it on in its "
+"A bonus or challenge subset is opt-in, and each player turns it on in its "
 "section of the game page. A specialty or exclusive subset plays when its own "
 "disc is loaded."
 msgstr ""
@@ -3417,8 +3424,8 @@ msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:44
 msgid ""
-"Each game page links its code notes: what the community found at each memory "
-"address."
+"Each game page links its code notes, with what the community found at each "
+"memory address."
 msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:47
@@ -3427,7 +3434,7 @@ msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:48
 msgid ""
-"Follow the creating achievements guide: put it in the core set or a subset, "
+"Follow the creating achievements guide. Put it in the core set or a subset, "
 "and test it in the game before making it official."
 msgstr ""
 
@@ -3454,9 +3461,9 @@ msgstr ""
 #: templates/docs/statuses-and-contributing.html:61
 msgid ""
 "To build a whole set, apply to be a developer. Staff review each "
-"application. A developer claims a game for three months, renewable; while "
-"the claim lasts, only they, the collaborators they and staff accept, and "
-"staff add achievements to it or make them official."
+"application. A developer claims a game for three months, and the claim can "
+"be renewed. While the claim lasts, only they, the collaborators they and "
+"staff accept, and staff can add achievements to it or make them official."
 msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:62
@@ -3465,19 +3472,19 @@ msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:70
 msgid ""
-"A code note describes one memory address of a game: its size, the values it "
-"takes and what they mean."
+"A code note describes one memory address of a game, with its size, the "
+"values it takes and what they mean."
 msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:71
 msgid ""
-"Anyone can read and search them. A logged-in player adds new ones; the "
-"author or staff edit or delete a note."
+"Anyone can read and search them. A logged-in player can add new ones, and "
+"the author or staff can edit or delete a note."
 msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:72
 msgid ""
-"Notes are a starting point, not the truth: many come from RetroAchievements "
+"Notes are a starting point, not the truth. Many come from RetroAchievements "
 "and describe another region or revision of the game. Check each address in "
 "the game before relying on it."
 msgstr ""
@@ -3542,9 +3549,9 @@ msgstr ""
 
 #: templates/games/list.html:10
 msgid ""
-"By default, games with an official achievement; a minimum of 0 achievements "
-"lists every game. Search by title, or narrow the list by console and set "
-"size."
+"By default, the list shows games with an official achievement. A minimum of "
+"0 achievements lists every game. Search by title, or narrow the list by "
+"console and set size."
 msgstr ""
 
 #: templates/games/list.html:11 templates/set-requests/most-requested.html:4
@@ -3693,8 +3700,8 @@ msgstr ""
 #: templates/home.html:20
 #, python-format
 msgid ""
-"A game's core set is its normal 100%%: what the game itself asks of you to "
-"finish it, without walls of missables and grinds."
+"A game's core set is its normal 100%%, everything the game itself asks of "
+"you to finish it, without walls of missables and grinds."
 msgstr ""
 
 #: templates/home.html:21
@@ -3708,7 +3715,7 @@ msgid "New project · under construction"
 msgstr ""
 
 #: templates/home.html:23
-msgid "We're new: every number on this page is real, however small."
+msgid "We're new. Every number on this page is real, however small."
 msgstr ""
 
 #: templates/home.html:27
@@ -3829,7 +3836,7 @@ msgid "The core set loads on its own. Subsets wait until you turn them on."
 msgstr ""
 
 #: templates/home.html:119
-msgid "Today: PlayStation (PS1). More consoles as sets arrive."
+msgid "For now, PlayStation (PS1) only. More consoles as sets arrive."
 msgstr ""
 
 #: templates/home.html:120
@@ -3858,7 +3865,7 @@ msgid "Open source"
 msgstr ""
 
 #: templates/home.html:188
-msgid "GitHub — repository"
+msgid "Repository on GitHub"
 msgstr ""
 
 #: templates/home.html:193
@@ -3920,9 +3927,9 @@ msgstr ""
 
 #: templates/legal/privacy.html:15
 msgid ""
-"Play: what the emulator reports while you play — the achievements you unlock "
-"and in which mode, leaderboard entries, the games you play, your play time "
-"and the rich presence line."
+"Play: what the emulator reports while you play. That covers the achievements "
+"you unlock and in which mode, leaderboard entries, the games you play, your "
+"play time and the rich presence line."
 msgstr ""
 
 #: templates/legal/privacy.html:16
@@ -4007,8 +4014,8 @@ msgstr ""
 
 #: templates/legal/privacy.html:49
 msgid ""
-"Your profile shows your data, and its edit page corrects your bio; staff "
-"correct anything else on request."
+"Your profile shows your data, and you can correct your bio on its edit page. "
+"Staff correct anything else on request."
 msgstr ""
 
 #: templates/legal/privacy.html:50
@@ -4039,7 +4046,7 @@ msgstr ""
 
 #: templates/legal/privacy.html:62
 msgid ""
-"Accounts are for people aged 13 or older; from 13 to 17, with the knowledge "
+"Accounts are for people aged 13 or older. From 13 to 17, with the knowledge "
 "of a parent or guardian. If we learn an account belongs to someone under 13, "
 "we delete it."
 msgstr ""
@@ -4061,7 +4068,7 @@ msgstr ""
 #: templates/legal/terms.html:7
 msgid ""
 "By creating an account you accept these terms and the Privacy policy. "
-"RetroPlatinas is a free community project: it can change, pause or end "
+"RetroPlatinas is a free community project. It can change, pause or end "
 "features at any time, and it comes without guarantees."
 msgstr ""
 
@@ -4071,13 +4078,13 @@ msgstr ""
 
 #: templates/legal/terms.html:13
 msgid ""
-"You must be 13 or older; from 13 to 17, with the knowledge of a parent or "
+"You must be 13 or older. From 13 to 17, with the knowledge of a parent or "
 "guardian."
 msgstr ""
 
 #: templates/legal/terms.html:14
 msgid ""
-"Keep your password to yourself: what is done with your account is your "
+"Keep your password to yourself. What is done with your account is your "
 "responsibility."
 msgstr ""
 
@@ -4126,7 +4133,7 @@ msgstr ""
 
 #: templates/legal/terms.html:33
 msgid ""
-"Be respectful in comments, usernames, bios and achievement texts: no "
+"Be respectful in comments, usernames, bios and achievement texts. No "
 "harassment, hate, spam or illegal content. Staff may remove such content and "
 "suspend accounts that post it."
 msgstr ""
@@ -4191,7 +4198,7 @@ msgstr[1] ""
 #: templates/set-requests/most-requested.html:11
 msgid ""
 "The games players most want achievements for. Ask for a set on a game's "
-"page; each player holds a few requests, more as they earn points."
+"page. Each player holds a few requests, and gets more as they earn points."
 msgstr ""
 
 #: templates/set-requests/most-requested.html:21
@@ -4225,7 +4232,7 @@ msgid "Withdraw my request"
 msgstr ""
 
 #: templates/set-requests/partials/request-control.html:22
-msgid "You have no set requests left: withdraw one, or earn points for more."
+msgid "You have no set requests left. Withdraw one, or earn points for more."
 msgstr ""
 
 #: templates/set-requests/partials/request-control.html:24
@@ -4302,7 +4309,7 @@ msgstr ""
 
 #: templates/tickets/not-played.html:10
 msgid ""
-"Only players who have played this game report its achievements. Load the "
+"Only players who have played this game can report its achievements. Load the "
 "game in your emulator while logged in, then come back."
 msgstr ""
 

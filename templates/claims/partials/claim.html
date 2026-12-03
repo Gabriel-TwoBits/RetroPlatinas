@@ -27,7 +27,7 @@
           <button type="submit" class="rounded-card border border-line2 px-4 py-2 font-display text-sm font-semibold text-txt-muted hover:border-brand hover:text-brand-hi">{% trans "Ask to collaborate" %}</button>
         </form>
       {% elif claim.asked %}
-        <span class="font-data text-xs text-txt-faint">{% trans "Your request to collaborate awaits the developer's and staff's acceptance." %}</span>
+        <span class="font-data text-xs text-txt-faint">{% trans "Your request to collaborate is waiting for the developer and staff to accept it." %}</span>
       {% else %}
         {# A player who is not a developer, or a collaborator already: nothing to do here. #}
       {% endif %}

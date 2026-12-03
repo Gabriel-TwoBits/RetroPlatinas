@@ -9,13 +9,13 @@ from apps.claims.models import ClaimCollaboration, GameClaim
 from apps.games.models import Game
 
 REFUSAL_MESSAGES = {
-    claiming.REFUSED_NOT_DEVELOPER: _("Only developers claim games. Apply to be one first."),
+    claiming.REFUSED_NOT_DEVELOPER: _("Only developers can claim games. Apply to be one first."),
     claiming.REFUSED_ALREADY_CLAIMED: _("Someone else claimed this game first."),
     claiming.REFUSED_CLAIM_LIMIT: _(
         "You already have a claim. Release it, or let it lapse, before claiming another game."
     ),
     claiming.REFUSED_NOT_ACTIVE: _("That claim or request is no longer open."),
-    claiming.REFUSED_NOT_ALLOWED: _("Only the claim's developer and staff do that."),
+    claiming.REFUSED_NOT_ALLOWED: _("Only the claim's developer and staff can do that."),
     claiming.REFUSED_ALREADY_ASKED: _("You already asked to collaborate on this claim."),
 }
 

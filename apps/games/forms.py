@@ -77,8 +77,8 @@ class NewSubsetForm(forms.ModelForm):
                 self.add_error(
                     "set_title",
                     _(
-                        "Too long: the subset's game title, the game's title with this one, "
-                        "can have at most %(max)s characters."
+                        "Too long. The game's title plus this one can have at most %(max)s "
+                        "characters."
                     )
                     % {"max": GAME_TITLE_MAX_LENGTH},
                 )

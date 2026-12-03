@@ -595,7 +595,7 @@ def test_owner_clears_the_bio(client, player):
     ("language", "help_text"),
     [
         ("en", "up to {} characters"),
-        ("pt-br", "com até {} caracteres"),
+        ("pt-br", "Até {} caracteres"),
     ],
 )
 def test_edit_profile_states_and_enforces_the_bio_limit(client, player, language, help_text):

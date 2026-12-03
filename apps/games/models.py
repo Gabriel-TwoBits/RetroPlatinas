@@ -182,7 +182,7 @@ class Game(models.Model):
             return
         elif self.set_type is None:
             raise ValidationError(
-                {"set_type": _("A game with a parent game is a subset: choose its type.")}
+                {"set_type": _("A game with a parent game is a subset. Choose its type.")}
             )
         elif parent is None:
             raise ValidationError({"parent_game": _("A subset needs a parent game.")})
@@ -207,7 +207,7 @@ class Game(models.Model):
             and GameHash.objects.filter(game_id=self.pk).exists()
         ):
             errors["set_type"] = _(
-                "A bonus or challenge subset loads with its parent game's discs: move this "
+                "A bonus or challenge subset loads with its parent game's discs. Move this "
                 "game's hashes to the parent game first."
             )
         else:
@@ -244,7 +244,7 @@ class GameHash(models.Model):
             raise ValidationError(
                 {
                     "md5": ValidationError(
-                        _("Enter an MD5 hash: %(digits)s hexadecimal digits."),
+                        _("Enter an MD5 hash of %(digits)s hexadecimal digits."),
                         params={"digits": MD5_HEX_DIGITS},
                     )
                 }
@@ -252,7 +252,7 @@ class GameHash(models.Model):
         elif self._game_or_none() is not None and self.game.set_type in OPT_IN_SET_TYPES:
             raise ValidationError(
                 _(
-                    "A bonus or challenge subset loads with its parent game's discs: link the "
+                    "A bonus or challenge subset loads with its parent game's discs. Link the "
                     "hash to the parent game."
                 )
             )

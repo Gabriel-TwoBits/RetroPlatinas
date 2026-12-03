@@ -1,7 +1,7 @@
 {% extends "docs/layout.html" %}
 {% load i18n %}
 
-{% block doc_intro %}{% trans "RetroPlatinas works with an unmodified DuckStation: point it at this site, log in and play." %}{% endblock %}
+{% block doc_intro %}{% trans "RetroPlatinas works with an unmodified DuckStation. Point it at this site, log in and play." %}{% endblock %}
 
 {% block doc_body %}
   <div class="mt-8">
@@ -9,7 +9,7 @@
     <ol class="mt-4 flex flex-col gap-6 border-l-2 border-brand-dim pl-4">
       <li>
         <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">1</span>{% trans "Create an account" %}</h3>
-        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Pick a username and a password: they are the same ones you will type into the emulator. Then open the link we email you to confirm the address; until then the account cannot log in." %}</p>
+        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Pick a username and a password. They are what you will type into the emulator. Then open the link we email you to confirm the address. Until then, the account cannot log in." %}</p>
         {% if user.is_authenticated %}
           <p class="mt-1 font-data text-xs text-txt-faint">{% blocktrans with username=user.username %}You're already logged in as {{ username }}.{% endblocktrans %}</p>
         {% else %}
@@ -18,12 +18,12 @@
       </li>
       <li>
         <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">2</span>{% trans "Get DuckStation" %}</h3>
-        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Download DuckStation for your system from its official site and open it once, so it creates its settings file. Today it is the only emulator we test, for PlayStation (PS1) games." %}</p>
+        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Download DuckStation for your system from its official site and open it once, so it creates its settings file. For now, it is the only emulator we test, for PlayStation (PS1) games." %}</p>
         <a href="https://www.duckstation.org/" target="_blank" rel="noopener" class="mt-1 inline-block font-data text-xs text-brand">duckstation.org ↗</a>
       </li>
       <li>
         <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">3</span>{% trans "Point DuckStation at RetroPlatinas" %}</h3>
-        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Close DuckStation and run the script for your system. It finds DuckStation's settings.ini, keeps a backup copy beside it, sets this site as the achievements server and removes the saved login: otherwise DuckStation would send your RetroAchievements login token to this site." %}</p>
+        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Close DuckStation and run the script for your system. It finds DuckStation's settings.ini, keeps a backup copy beside it, sets this site as the achievements server and removes the saved login. Otherwise DuckStation would send your RetroAchievements login token to this site." %}</p>
         <ul class="mt-3 flex flex-col gap-3">
           <li class="text-sm leading-relaxed text-txt-muted">
             <a href="{% url 'duckstation_setup' 'ps1' %}" download class="font-data text-brand">{% trans "Script for Windows (.ps1)" %}</a>
@@ -35,11 +35,11 @@
             <code class="mt-1 block font-mono text-txt">sh retroplatinas-duckstation.sh</code>
           </li>
         </ul>
-        <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Both are plain text: open them in a text editor before running them to read what they do, listed step by step at the top. To go back to RetroAchievements, run the script again with -Undo on Windows or --undo on Linux and macOS." %}</p>
+        <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Both are plain text. Before running them, open them in a text editor to read what they do, listed step by step at the top. To go back to RetroAchievements, run the script again with -Undo on Windows or --undo on Linux and macOS." %}</p>
         <details class="mt-3 border-t border-line">
           <summary class="cursor-pointer py-3 font-display text-sm font-semibold text-txt">{% trans "Prefer to do it by hand?" %}</summary>
           <ol class="flex list-decimal flex-col gap-2 pl-5 text-sm leading-relaxed text-txt-muted">
-            <li>{% trans "If DuckStation is logged in to RetroAchievements, log out in Settings → Achievements. Then close DuckStation: it rewrites settings.ini and would undo the change." %}</li>
+            <li>{% trans "If DuckStation is logged in to RetroAchievements, log out in Settings → Achievements. Then close DuckStation, because it rewrites settings.ini and would undo the change." %}</li>
             <li>
               {% trans "Open settings.ini in a text editor and set the server address in the [Cheevos] section (add the section if it isn't there):" %}
               <pre class="mt-2 overflow-x-auto rounded-card border border-line px-3 py-2 font-mono text-sm text-txt">[Cheevos]
@@ -56,26 +56,26 @@ Host = {{ server_url }}</pre>
       </li>
       <li>
         <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">5</span>{% trans "Play" %}</h3>
-        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Load a game that has a set — today, Crash Bandicoot (PS1). Its core set loads on its own; achievements pop up as you unlock them and show up on your profile." %}</p>
+        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Load a game that has a set. For now, that is Crash Bandicoot (PS1). Its core set loads on its own. Achievements pop up as you unlock them and show up on your profile." %}</p>
       </li>
     </ol>
   </div>
 
   <div class="mt-10">
     {% include "components/section-heading.html" with title=_("Core set and subsets") %}
-    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "A game's core set is its normal 100%: what the game itself asks of you to finish it. Authors keep walls of missables and long grinds out of it, so you can start it without a guide. Every official achievement of the core set unlocked in hardcore earns the platinum." %}</p>
-    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Challenges such as deathless runs or no-hit bosses live in subsets, each with its own completion seal. A bonus or challenge subset stays off until you turn on Play this subset in its section of the game page; the change applies the next time you open the game in the emulator. A specialty or exclusive subset plays when you load the disc it is made for." %}</p>
+    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "A game's core set is its normal 100%, everything the game itself asks of you to finish it. Authors keep walls of missables and long grinds out of it, so you can start it without a guide. Unlocking every official achievement of the core set in hardcore earns the platinum." %}</p>
+    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Challenges such as deathless runs or no-hit bosses live in subsets, each with its own completion seal. A bonus or challenge subset stays off until you turn on Play this subset in its section of the game page. The change applies the next time you open the game in the emulator. A specialty or exclusive subset plays when you load the disc it is made for." %}</p>
   </div>
 
   <div class="mt-10">
     {% include "components/section-heading.html" with title=_("Hardcore mode") accent="state-hardcore" %}
-    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Hardcore Mode, in the same Achievements settings, turns off save states, cheats and rewind. Unlocks earned that way carry the hardcore seal and are shown apart from softcore ones; they are worth the same points." %}</p>
+    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Hardcore Mode, in the same Achievements settings, turns off save states, cheats and rewind. Unlocks earned that way carry the hardcore seal and are shown apart from softcore ones, but they are worth the same points." %}</p>
     <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "An achievement unlocked in hardcore also counts as unlocked in softcore, so its points go to both totals. One unlocked in softcore can still be earned again in hardcore later. Leaderboards only run in hardcore." %}</p>
   </div>
 
   <div class="mt-10">
     {% include "components/section-heading.html" with title=_("Softcore mode") accent="state-softcore" %}
-    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "With Hardcore Mode off you play in softcore: save states, cheats and rewind work, and unlocks count only toward your softcore total." %}</p>
+    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "With Hardcore Mode off, you play in softcore. Save states, cheats and rewind work, and unlocks count only toward your softcore total." %}</p>
   </div>
 
   <p class="mt-10 text-sm leading-relaxed text-txt-muted">

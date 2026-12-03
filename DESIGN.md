@@ -218,7 +218,7 @@ unlock in any mode) inside it.
   statistics → recent progress (heat).
 - **Surfaces** — every block is a ruled section on `bg`. Only the recent-game cards are filled;
   award tiles show the game icon in a 2px `currentColor` border, platinums first, then
-  subset seals (`brand2`, linking the subset's section, titled "*game* — *subset* subset ·
+  subset seals (`brand2`, linking the subset's section, titled "*game* · *subset* subset ·
   Completed"), then beaten games.
 - **Identity banner** — flat, a hairline under it. Identicon, name, bio (escaped, line breaks
   kept) and member since, then the follow control: the follower and following counts (active

@@ -7,7 +7,7 @@
   {% url 'getting_started' as start_url %}
   <div class="mt-8">
     {% include "components/section-heading.html" with title=_("Which discs are supported?") %}
-    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "The emulator recognises a game by a hash of its disc: for PlayStation, the hash of the boot executable named in SYSTEM.CNF. A disc only gets achievements when its hash is registered for a game here, so another region or revision of the same game, with a different executable, is not recognised." %}</p>
+    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "The emulator recognises a game by a hash of its disc. For PlayStation, that is the hash of the boot executable named in SYSTEM.CNF. A disc only gets achievements when its hash is registered for a game here. So another region or revision of the same game, with a different executable, is not recognised." %}</p>
     <ul class="mt-3">
       {% for disc in supported_discs %}
         <li class="border-t border-line py-3 first:border-t-0">
@@ -26,44 +26,44 @@
 
   <div class="mt-10">
     {% include "components/section-heading.html" with title=_("What is a subset?") %}
-    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "A game's core set is its normal 100%: what the game itself asks of you to finish it. Challenges that go beyond it, such as a deathless run, a no-hit boss or a long grind, live in subsets, so you only play them if you want to. The game page lists each subset below the core set." %}</p>
+    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "A game's core set is its normal 100%, everything the game itself asks of you to finish it. Challenges that go beyond it, such as a deathless run, a no-hit boss or a long grind, live in subsets, so you only play them if you want to. The game page lists each subset below the core set." %}</p>
   </div>
 
   <div class="mt-10">
     {% include "components/section-heading.html" with title=_("How do I play a subset?") %}
-    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Every subset starts off. Log in, open the game page and turn on Play this subset in the subset's section; it applies the next time you open the game in the emulator. Turn it off the same way. A specialty or exclusive subset has no switch: it plays when you load the disc it is made for." %}</p>
+    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Every subset starts off. Log in, open the game page and turn on Play this subset in the subset's section. The change applies the next time you open the game in the emulator. Turn it off the same way. A specialty or exclusive subset has no switch, because it plays when you load the disc it is made for." %}</p>
   </div>
 
   <div class="mt-10">
     {% include "components/section-heading.html" with title=_("What counts for the platinum?") accent="state-platinum" %}
-    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Only the core set: unlock every official achievement of a game's core set in hardcore and the game is platinum. A subset completed in hardcore earns its own Completed seal instead. Points from every set count on your profile and in the ranking." %}</p>
+    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Only the core set. Unlock every official achievement of a game's core set in hardcore and the game is platinum. A subset completed in hardcore earns its own Completed seal instead. Points from every set count on your profile and in the ranking." %}</p>
   </div>
 
   <div class="mt-10">
     {% include "components/section-heading.html" with title=_("Why did an achievement not unlock?") %}
     <ul class="mt-1">
       <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "The emulator did not recognise the disc, so it loaded no achievements for it. Check that your disc is in the list above." %}</li>
-      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% blocktrans trimmed %}The emulator is not connected to this site: check the Host in DuckStation's settings.ini and that you are logged in, as the <a href="{{ start_url }}" class="text-brand">getting started guide</a> shows.{% endblocktrans %}</li>
-      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "It belongs to a bonus or challenge subset you have not turned on, or you turned it on while the game was open: close the game and open it again." %}</li>
-      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "It is unofficial: the emulator lists it only with Test Unofficial Achievements on, and an unofficial achievement is never recorded or worth points." %}</li>
-      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "Its condition was already true when the game loaded, for example from a save state made after the moment: the emulator holds it back until the condition turns false and true again." %}</li>
-      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "It changed after you opened the game: the emulator only fetches achievements when a game loads, so close the game and open it again." %}</li>
-      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "It has a bug. Open a ticket with Report a problem on the achievement's page: its author is notified and you hear back when it is resolved." %}</li>
+      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% blocktrans trimmed %}The emulator is not connected to this site. Check the Host in DuckStation's settings.ini and that you are logged in, as the <a href="{{ start_url }}" class="text-brand">getting started guide</a> shows.{% endblocktrans %}</li>
+      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "It belongs to a bonus or challenge subset you have not turned on, or you turned it on while the game was open. In that case, close the game and open it again." %}</li>
+      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "It is unofficial. The emulator lists it only with Test Unofficial Achievements on, and an unofficial achievement is never recorded or worth points." %}</li>
+      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "Its condition was already true when the game loaded, for example from a save state made after the moment. The emulator holds it back until the condition turns false and then true again." %}</li>
+      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "It changed after you opened the game. The emulator only fetches achievements when a game loads, so close the game and open it again." %}</li>
+      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "It has a bug. Open a ticket with Report a problem on the achievement's page. Its author is notified, and you hear back when it is resolved." %}</li>
     </ul>
   </div>
 
   <div class="mt-10">
     {% include "components/section-heading.html" with title=_("Hardcore or softcore?") accent="state-hardcore" %}
-    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Both are worth the same points, and the site shows each total apart. Hardcore turns off save states, cheats and rewind; an achievement unlocked in hardcore also counts in softcore. Leaderboards only run in hardcore." %}</p>
+    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Both are worth the same points, and the site shows each total apart. Hardcore turns off save states, cheats and rewind. An achievement unlocked in hardcore also counts in softcore. Leaderboards only run in hardcore." %}</p>
   </div>
 
   <div class="mt-10">
     {% include "components/section-heading.html" with title=_("Do I need a RetroAchievements account?") %}
-    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "No. RetroPlatinas speaks the same protocol as RetroAchievements, so the emulator works unchanged, but accounts, achievements and progress are separate: log in with your RetroPlatinas account." %}</p>
+    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "No. RetroPlatinas speaks the same protocol as RetroAchievements, so the emulator works unchanged. But accounts, achievements and progress are separate, so log in with your RetroPlatinas account." %}</p>
   </div>
 
   <div class="mt-10">
     {% include "components/section-heading.html" with title=_("Can I use another emulator?") %}
-    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Today DuckStation is the only emulator we test. Others built on rcheevos may work if they let you change the server address, but they are not supported." %}</p>
+    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "For now, DuckStation is the only emulator we test. Others built on rcheevos may work if they let you change the server address, but we do not support them." %}</p>
   </div>
 {% endblock %}

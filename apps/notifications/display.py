@@ -52,7 +52,7 @@ def _ticket_closed_template(notification, in_subset):
 def _application_template(notification):
     state = notification.params["state"]
     if state == DeveloperApplication.Status.APPROVED:
-        return gettext("Your developer application was approved: you are now a developer.")
+        return gettext("Your developer application was approved. You are now a developer.")
     elif state == DeveloperApplication.Status.REJECTED:
         return gettext("Your developer application was not approved.")
     else:

@@ -1,7 +1,7 @@
 {% extends "docs/layout.html" %}
 {% load i18n %}
 
-{% block doc_intro %}{% trans "Every achievement is official or unofficial, and belongs to a game's core set or to one of its subsets. Its status decides whether unlocking it is recorded and worth points; its set decides who plays it. Sets grow from players writing, testing and reviewing them." %}{% endblock %}
+{% block doc_intro %}{% trans "Every achievement is official or unofficial, and belongs to a game's core set or to one of its subsets. Its status decides whether unlocking it is recorded and worth points. Its set decides who plays it. Sets grow from players writing, testing and reviewing them." %}{% endblock %}
 
 {% block doc_body %}
   <div class="mt-8">
@@ -22,7 +22,7 @@
     {% include "components/section-heading.html" with title=_("Who changes a status") %}
     <ul class="mt-1">
       <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "The author or staff make an achievement official or unofficial in the editor." %}</li>
-      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "Making an official achievement unofficial keeps everyone's unlocks but takes its points out of their totals; making it official again counts them again." %}</li>
+      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "Making an official achievement unofficial keeps everyone's unlocks but takes its points out of their totals. Making it official again counts them again." %}</li>
     </ul>
   </div>
 
@@ -30,7 +30,7 @@
     {% include "components/section-heading.html" with title=_("Sets") %}
     <ul class="mt-1">
       <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "A game has one core set, its normal 100%, which every player gets. Challenges go in its subsets: bonus, challenge, specialty and exclusive." %}</li>
-      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "A bonus or challenge subset is opt-in: each player turns it on in its section of the game page. A specialty or exclusive subset plays when its own disc is loaded." %}</li>
+      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "A bonus or challenge subset is opt-in, and each player turns it on in its section of the game page. A specialty or exclusive subset plays when its own disc is loaded." %}</li>
       <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "The platinum is every official achievement of the core set unlocked in hardcore. A subset completed in hardcore earns its own Completed seal. Points from every set count on profiles and in the ranking." %}</li>
     </ul>
     <a href="{% url 'docs_page' 'creating-achievements' %}" class="mt-1 inline-block font-data text-xs text-brand">{% trans "Which set an achievement belongs in →" %}</a>
@@ -41,11 +41,11 @@
     <ol class="mt-4 flex flex-col gap-6 border-l-2 border-brand-dim pl-4">
       <li>
         <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">1</span>{% trans "Read the code notes" %}</h3>
-        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Each game page links its code notes: what the community found at each memory address." %}</p>
+        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Each game page links its code notes, with what the community found at each memory address." %}</p>
       </li>
       <li>
         <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">2</span>{% trans "Write and test it unofficial" %}</h3>
-        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Follow the creating achievements guide: put it in the core set or a subset, and test it in the game before making it official." %}</p>
+        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Follow the creating achievements guide. Put it in the core set or a subset, and test it in the game before making it official." %}</p>
         <a href="{% url 'docs_page' 'creating-achievements' %}" class="mt-1 inline-block font-data text-xs text-brand">{% trans "Creating achievements →" %}</a>
       </li>
       <li>
@@ -58,7 +58,7 @@
       </li>
       <li>
         <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">5</span>{% trans "Become a developer" %}</h3>
-        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "To build a whole set, apply to be a developer. Staff review each application. A developer claims a game for three months, renewable; while the claim lasts, only they, the collaborators they and staff accept, and staff add achievements to it or make them official." %}</p>
+        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "To build a whole set, apply to be a developer. Staff review each application. A developer claims a game for three months, and the claim can be renewed. While the claim lasts, only they, the collaborators they and staff accept, and staff can add achievements to it or make them official." %}</p>
         <a href="{% url 'developer_apply' %}" class="mt-1 inline-block font-data text-xs text-brand">{% trans "Apply to be a developer →" %}</a>
       </li>
     </ol>
@@ -67,9 +67,9 @@
   <div class="mt-10">
     {% include "components/section-heading.html" with title=_("Code notes") %}
     <ul class="mt-1">
-      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "A code note describes one memory address of a game: its size, the values it takes and what they mean." %}</li>
-      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "Anyone can read and search them. A logged-in player adds new ones; the author or staff edit or delete a note." %}</li>
-      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "Notes are a starting point, not the truth: many come from RetroAchievements and describe another region or revision of the game. Check each address in the game before relying on it." %}</li>
+      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "A code note describes one memory address of a game, with its size, the values it takes and what they mean." %}</li>
+      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "Anyone can read and search them. A logged-in player can add new ones, and the author or staff can edit or delete a note." %}</li>
+      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "Notes are a starting point, not the truth. Many come from RetroAchievements and describe another region or revision of the game. Check each address in the game before relying on it." %}</li>
     </ul>
   </div>
 {% endblock %}

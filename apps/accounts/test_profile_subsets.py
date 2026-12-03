@@ -132,7 +132,7 @@ def test_awards_list_subset_seals_after_platinums(client, crash, player, path):
     tones = re.findall(r'class="text-(state-platinum|brand2) block', body)
     assert tones == ["state-platinum", SUBSET_SEAL_TONE]
     assert f'href="/games/{crash.core.pk}/#set-{crash.bonus.pk}"' in body
-    assert 'title="Crash Bandicoot — Bonus subset · Completed"' in body
+    assert 'title="Crash Bandicoot · Bonus subset · Completed"' in body
 
 
 @pytest.mark.django_db

@@ -6,7 +6,7 @@
 {% block content %}
 <div class="mx-auto max-w-sm px-4 py-10">
   <h1 class="border-b border-line2 pb-3 font-display text-2xl font-bold text-txt">{% trans "Check your email" %}</h1>
-  <p class="mt-6 text-sm leading-relaxed text-txt-muted">{% trans "We sent a link to confirm your email. Open it to activate your account; until then you cannot log in. It can take a few minutes; check the spam folder too." %}</p>
+  <p class="mt-6 text-sm leading-relaxed text-txt-muted">{% trans "We sent a link to confirm your email. Open it to activate your account, because you cannot log in until then. It can take a few minutes, so check the spam folder too." %}</p>
   <p class="mt-6 text-sm"><a href="{% url 'verify_email_resend' %}" class="text-brand">{% trans "Didn't get the confirmation email?" %}</a></p>
 </div>
 {% endblock %}

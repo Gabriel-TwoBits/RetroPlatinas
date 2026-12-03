@@ -41,7 +41,7 @@ class LoginForm(AuthenticationForm):
     error_messages = {
         **AuthenticationForm.error_messages,
         "throttled": _("Too many failed sign-ins. Try again in a few minutes."),
-        "unverified": _("Confirm your email to log in: open the link we sent you."),
+        "unverified": _("Confirm your email to log in. Open the link we sent you."),
     }
 
     def clean(self):

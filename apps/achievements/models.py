@@ -225,7 +225,7 @@ class Achievement(TranslatedText, models.Model):
         super().clean()
         if not is_known_badge_name(self.badge_name):
             raise ValidationError(
-                {"badge_name": _("No badge has this name; upload the badge first.")}
+                {"badge_name": _("No badge has this name. Upload the badge first.")}
             )
 
     def save(self, *args, editor=None, **kwargs):
@@ -458,7 +458,12 @@ class CodeNote(models.Model):
         super().clean()
         if self.game_id is not None and self.game.is_subset:
             raise ValidationError(
-                {"game": _("A subset shares its parent game's code notes: note the parent game.")}
+                {
+                    "game": _(
+                        "A subset shares its parent game's code notes. Add the note to the parent "
+                        "game."
+                    )
+                }
             )
         else:
             pass

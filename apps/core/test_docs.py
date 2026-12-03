@@ -172,7 +172,7 @@ def test_each_docs_page_describes_itself_with_its_summary(client, page):
 @pytest.mark.django_db
 def test_docs_index_describes_the_core_set_and_subsets(client):
     body = client.get(DOCS, HTTP_ACCEPT_LANGUAGE="en").content.decode()
-    assert "the core set holds a game's normal 100%" in _meta_description(body)
+    assert "The core set holds a game's normal 100%" in _meta_description(body)
 
 
 @pytest.mark.django_db
@@ -234,7 +234,7 @@ def test_statuses_page_explains_the_sets_and_the_platinum(client):
     ("language", "questions"),
     [
         ("en", ("What is a subset?", "How do I play a subset?", "What counts for the platinum?")),
-        ("pt-br", ("O que é um subset?", "Como jogar um subset?", "O que conta para o platinado?")),
+        ("pt-br", ("O que é um subset?", "Como jogar um subset?", "O que conta para platinar?")),
     ],
 )
 def test_faq_answers_subsets_opting_in_and_the_platinum(client, language, questions):

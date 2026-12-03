@@ -392,7 +392,7 @@ def test_home_is_translated_to_brazilian_portuguese(client, crash, player):
     assert "1 jogador\n" in body
     assert "desbloqueou" in body
     assert "Jogando agora" in body
-    assert "cada número desta página é real" in body
+    assert "Todo número desta página é real" in body
 
 
 @pytest.mark.django_db
@@ -438,7 +438,7 @@ def test_hero_is_translated_to_brazilian_portuguese(client):
 def test_home_describes_the_purpose_to_search_engines(client):
     body = _get(client).content.decode()
 
-    assert '<meta name="description" content="Retro achievement sets anyone can start:' in body
+    assert '<meta name="description" content="Retro achievement sets anyone can start.' in body
 
 
 @pytest.mark.django_db
@@ -462,7 +462,7 @@ def test_home_describes_the_purpose_to_search_engines_in_brazilian_portuguese(cl
             "pt-br",
             "Novidades",
             "Set principal e subsets opcionais",
-            "O platinado é o set principal em hardcore.",
+            "A platina é o set principal em hardcore.",
         ),
     ],
 )

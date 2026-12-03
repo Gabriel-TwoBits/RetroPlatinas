@@ -60,8 +60,8 @@ class AchievementForm(forms.ModelForm):
                 "The trigger in rcheevos syntax, checked with the same parser the emulators run."
             ),
             "status": _(
-                "Every player receives both. An official achievement is awarded and worth points; "
-                "an unofficial one sits in the emulator's unofficial list and is never awarded."
+                "Every player receives both. An official achievement is awarded and worth points. "
+                "An unofficial one sits in the emulator's unofficial list and is never awarded."
             ),
         }
         widgets = {
@@ -104,8 +104,8 @@ class AchievementForm(forms.ModelForm):
         if made_official and not may_build(self.editor, self.instance.game):
             raise forms.ValidationError(
                 _(
-                    "Another developer claimed this game: only they, their collaborators and "
-                    "staff make its achievements official."
+                    "Another developer claimed this game. Only they, their collaborators and "
+                    "staff can make its achievements official."
                 ),
                 code="claimed",
             )
@@ -130,7 +130,7 @@ class SetChoiceField(forms.ModelChoiceField):
             empty_label=None,
             label=_("Set"),
             help_text=_(
-                "The core set holds the game's own 100%; a subset holds challenges players opt "
+                "The core set holds the game's own 100%. A subset holds challenges players opt "
                 "into."
             ),
         )
@@ -163,7 +163,7 @@ class CodeNoteForm(forms.Form):
     note = forms.CharField(
         label=_("Note"),
         widget=forms.Textarea(attrs={"rows": CODE_NOTE_ROWS}),
-        help_text=_("What the address holds: its size, its values and what they mean."),
+        help_text=_("What the address holds, with its size, its values and what they mean."),
     )
 
 

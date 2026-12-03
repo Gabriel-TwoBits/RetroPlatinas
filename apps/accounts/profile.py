@@ -213,7 +213,7 @@ def _subset_seals(games):
     return [
         _award(
             subset["game"],
-            gettext("%(game)s — %(set)s subset")
+            gettext("%(game)s · %(set)s subset")
             % {"game": game["game"].title, "set": subset["game"].set_title},
             SUBSET_SEAL,
             SUBSET_ACCENT,

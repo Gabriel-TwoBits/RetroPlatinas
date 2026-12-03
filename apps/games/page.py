@@ -58,7 +58,7 @@ STATE_LOCKED = "locked"
 UNLOCKED_STATES = (STATE_HARDCORE, STATE_SOFTCORE)
 
 CORE_SET_TITLE = _("Core set")
-CORE_SET_EXPLANATION = _("The game's own 100%: everything the game asks of you to finish it.")
+CORE_SET_EXPLANATION = _("The game's own 100%, with everything the game asks of you to finish it.")
 SET_TYPE_EXPLANATIONS = {
     SET_TYPE_BONUS: _("Bonus subset: challenges you can take on while playing the game normally."),
     SET_TYPE_CHALLENGE: _("Challenge subset: a specific challenge run, such as a deathless run."),
