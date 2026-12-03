@@ -1,6 +1,9 @@
+from datetime import timedelta
+
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext
 from django.views.decorators.http import require_POST
 
 from apps.achievements.editing import can_edit
@@ -8,9 +11,15 @@ from apps.achievements.models import Achievement
 from apps.comments.forms import CommentForm
 from apps.comments.models import Comment, target_fields
 from apps.comments.threads import page_url, thread
+from apps.core.cache import count_in_window
 from apps.core.htmx import is_htmx, login_required
 from apps.games.models import Game
 from apps.notifications.emit import notify_comment
+
+# Plenty for a conversation, too few to flood a page.
+COMMENTS_PER_WINDOW = 10
+COMMENT_WINDOW = timedelta(minutes=10)
+COMMENTS_KEY = "comments:posted:{user_id}"
 
 
 def _answer(request, target, form=None):
@@ -26,15 +35,21 @@ def _answer(request, target, form=None):
 
 def _add(request, target):
     form = CommentForm(request.POST)
-    if form.is_valid():
+    if not form.is_valid():
+        return _answer(request, target, form)
+    elif (
+        count_in_window(COMMENTS_KEY.format(user_id=request.user.pk), COMMENT_WINDOW)
+        > COMMENTS_PER_WINDOW
+    ):
+        form.add_error(None, gettext("Too many comments in a row. Wait a few minutes."))
+        return _answer(request, target, form)
+    else:
         with transaction.atomic():
             comment = Comment.objects.create(
                 author=request.user, content=form.cleaned_data["content"], **target_fields(target)
             )
             notify_comment(comment)
         return _answer(request, target)
-    else:
-        return _answer(request, target, form)
 
 
 @login_required("#comments")

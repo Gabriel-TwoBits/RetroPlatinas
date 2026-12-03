@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 18:36-0300\n"
+"POT-Creation-Date: 2026-12-03 18:37-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -789,6 +789,10 @@ msgstr "comentário"
 #: apps/comments/models.py:66
 msgid "comments"
 msgstr "comentários"
+
+#: apps/comments/views.py:44
+msgid "Too many comments in a row. Wait a few minutes."
+msgstr "Muitos comentários seguidos. Espere alguns minutos."
 
 #: apps/core/docs.py:49 templates/home.html:113
 msgid "How to start playing"
@@ -2925,7 +2929,11 @@ msgid ""
 "subset. The editor asks for the set, a title and a description in English "
 "(and, optionally, in Portuguese), the points, the type, a badge image, the "
 "condition and the status."
-msgstr "Entre com sua conta de desenvolvedor, abra a página do jogo e clique em Nova conquista. Na seção de um subset, o botão é Nova conquista neste subset. O editor pede o set, um título e uma descrição em inglês (e, se quiser, em português), os pontos, o tipo, uma imagem de emblema, a condição e o status."
+msgstr ""
+"Entre com sua conta de desenvolvedor, abra a página do jogo e clique em Nova "
+"conquista. Na seção de um subset, o botão é Nova conquista neste subset. O "
+"editor pede o set, um título e uma descrição em inglês (e, se quiser, em "
+"português), os pontos, o tipo, uma imagem de emblema, a condição e o status."
 
 #: templates/docs/creating-achievements.html:42
 msgid "See the games →"
@@ -3902,7 +3910,9 @@ msgstr ""
 msgid ""
 "Anyone can read and search them. Developers and staff add new ones, and the "
 "author or staff can edit or delete a note."
-msgstr "Qualquer pessoa pode ler e buscar as anotações. Desenvolvedores e a equipe adicionam novas, e o autor ou a equipe pode editar ou apagar cada anotação."
+msgstr ""
+"Qualquer pessoa pode ler e buscar as anotações. Desenvolvedores e a equipe "
+"adicionam novas, e o autor ou a equipe pode editar ou apagar cada anotação."
 
 #: templates/docs/statuses-and-contributing.html:72
 msgid ""

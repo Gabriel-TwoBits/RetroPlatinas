@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 18:36-0300\n"
+"POT-Creation-Date: 2026-12-03 18:37-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -766,6 +766,10 @@ msgstr ""
 
 #: apps/comments/models.py:66
 msgid "comments"
+msgstr ""
+
+#: apps/comments/views.py:44
+msgid "Too many comments in a row. Wait a few minutes."
 msgstr ""
 
 #: apps/core/docs.py:49 templates/home.html:113

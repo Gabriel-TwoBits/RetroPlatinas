@@ -10,6 +10,7 @@ from django.test import Client
 
 from apps.achievements.models import Achievement
 from apps.comments.models import COMMENT_MAX_CHARS, Comment
+from apps.comments.views import COMMENTS_PER_WINDOW
 from apps.games.models import Console, Game
 
 User = get_user_model()
@@ -443,3 +444,15 @@ def test_the_admin_lists_comments_but_does_not_add_them(admin_client, author, ga
     assert "On the achievement" in page
     response = admin_client.get("/admin/comments/comment/add/")
     assert response.status_code == HTTPStatus.FORBIDDEN
+
+
+@pytest.mark.django_db
+def test_comments_past_the_limit_are_refused_for_a_while(client, author, game):
+    client.force_login(author)
+    for number in range(COMMENTS_PER_WINDOW):
+        _post(client, _game_add_url(game), {"content": f"Comment {number}"})
+
+    response = _post(client, _game_add_url(game), {"content": "One too many"})
+
+    assert Comment.objects.count() == COMMENTS_PER_WINDOW
+    assert "Too many comments in a row" in response.content.decode()
