@@ -361,20 +361,18 @@ ACHIEVEMENTS_PT_BR = {
 }
 
 LEADERBOARDS_PT_BR = {
-    "N. Sanity Beach — Fastest Clear": (
-        "N. Sanity Beach — Conclusão Mais Rápida",
+    "N. Sanity Beach - Fastest Clear": (
+        "N. Sanity Beach - Conclusão Mais Rápida",
         (
-            "Conclua N. Sanity Beach o mais rápido que puder, cronometrado a partir do momento "
-            "em que o Crash pode se mexer. Mortes não param o relógio e o menu de pausa para; "
-            "sair ou tomar game over cancela a tentativa."
+            "Conclua N. Sanity Beach o mais rápido que puder. Pausar congela o relógio, morrer "
+            "não; sair ou tomar game over cancela a tentativa."
         ),
     ),
-    "Jungle Rollers — Fastest Clear": (
-        "Jungle Rollers — Conclusão Mais Rápida",
+    "Jungle Rollers - Fastest Clear": (
+        "Jungle Rollers - Conclusão Mais Rápida",
         (
-            "Conclua Jungle Rollers o mais rápido que puder, cronometrado a partir do momento em "
-            "que o Crash pode se mexer. Mortes não param o relógio e o menu de pausa para; sair "
-            "ou tomar game over cancela a tentativa."
+            "Conclua Jungle Rollers o mais rápido que puder. Pausar congela o relógio, morrer "
+            "não; sair ou tomar game over cancela a tentativa."
         ),
     ),
 }

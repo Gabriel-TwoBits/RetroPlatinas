@@ -48,14 +48,13 @@ TIMED_STAGES = (("N. Sanity Beach", INTRO), ("Jungle Rollers", SPIN_IN))
 
 
 def leaderboard_title(stage):
-    return f"{stage} — Fastest Clear"
+    return f"{stage} - Fastest Clear"
 
 
 def build_description(stage):
     return (
-        f"Clear {stage} as fast as you can, timed from the moment Crash can move. "
-        "Deaths keep the clock running and the pause menu stops it; quitting or a game over "
-        "cancels the run."
+        f"Clear {stage} as fast as you can. Pausing freezes the clock, dying doesn't; quitting "
+        "or a game over cancels the run."
     )
 
 

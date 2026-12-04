@@ -1880,7 +1880,7 @@ def game_with_leaderboards(authed_user):
     game = Game.objects.create(title="Crash Bandicoot", console=console)
     lb = Leaderboard.objects.create(
         game=game,
-        title="N. Sanity Beach — Fastest Clear",
+        title="N. Sanity Beach - Fastest Clear",
         description="Fastest time to clear N. Sanity Beach.",
         mem_addr=LEADERBOARD_MEM,
         format="FRAMES",

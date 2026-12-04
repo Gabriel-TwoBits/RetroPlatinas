@@ -14,8 +14,8 @@ Two time trials, one per stage whose clear the harness plays. Titles and descrip
 
 | Title | Stage | Level id (`0x6188d`) | Format | Lower is better |
 | --- | --- | --- | --- | --- |
-| N. Sanity Beach — Fastest Clear | N. Sanity Beach | `09` | `FRAMES` | yes |
-| Jungle Rollers — Fastest Clear | Jungle Rollers | `0c` | `FRAMES` | yes |
+| N. Sanity Beach - Fastest Clear | N. Sanity Beach | `09` | `FRAMES` | yes |
+| Jungle Rollers - Fastest Clear | Jungle Rollers | `0c` | `FRAMES` | yes |
 
 The other first-island stages are left out: the harness has no clear of them (see
 `crash-bandicoot-1-level-achievements.md`), so their submit could not be measured.
