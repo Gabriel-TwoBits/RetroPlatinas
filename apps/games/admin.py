@@ -1,8 +1,12 @@
 from django import forms
 from django.contrib import admin
+from django.db.models import Q
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
+from apps.achievements.admin import UnlockDeletingAdminMixin
+from apps.achievements.models import UserUnlock
+from apps.achievements.scoring import points_recounted
 from apps.games.models import Console, Game, GameHash, PlayerGame, UserSetPreference
 from apps.images.catalog import versioned_game_icon_path
 from apps.images.rendering import ADMIN_LIST_THUMBNAIL_PX, GAME_ICON_SIZE_PX
@@ -77,7 +81,7 @@ class ConsoleAdmin(admin.ModelAdmin):
 
 
 @admin.register(Game)
-class GameAdmin(admin.ModelAdmin):
+class GameAdmin(UnlockDeletingAdminMixin, admin.ModelAdmin):
     list_display = ("icon_thumbnail", "title", "console", "set_type", "parent_game", "created_at")
     list_display_links = ("icon_thumbnail", "title")
     list_filter = ("console", "set_type")
@@ -92,6 +96,20 @@ class GameAdmin(admin.ModelAdmin):
             return [GameHashInline]
         else:
             return [GameHashInline, SubsetInline]
+
+    def deleted_unlocks(self, queryset):
+        """A core game's subsets go with it."""
+        return UserUnlock.objects.filter(
+            Q(achievement__game__in=queryset) | Q(achievement__game__parent_game__in=queryset)
+        )
+
+    def save_formset(self, request, form, formset, change):
+        if formset.model is Game:
+            removed = [subset_form.instance.pk for subset_form in formset.deleted_forms]
+            with points_recounted(self.deleted_unlocks(Game.objects.filter(pk__in=removed))):
+                super().save_formset(request, form, formset, change)
+        else:
+            super().save_formset(request, form, formset, change)
 
     @admin.display(description=_("icon"))
     def icon_thumbnail(self, obj):

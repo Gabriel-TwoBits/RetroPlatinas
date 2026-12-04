@@ -14,7 +14,12 @@ from apps.achievements.models import (
     record_baselines,
     record_revisions,
 )
-from apps.achievements.scoring import recalculate_unlocker_points, record_unlockers_as_players
+from apps.achievements.scoring import (
+    points_recounted,
+    recalculate_player_points,
+    recalculate_unlocker_points,
+    record_unlockers_as_players,
+)
 from apps.images.catalog import badge_path
 from apps.images.rendering import ADMIN_LIST_THUMBNAIL_PX, BADGE_SIZE_PX
 
@@ -35,8 +40,24 @@ def _badge_img(name, locked, size):
     )
 
 
+class UnlockDeletingAdminMixin:
+    """For a model admin whose deletions take unlocks with them: their players' points are
+    recounted. `deleted_unlocks(queryset)` names the unlocks deleting `queryset` takes."""
+
+    def deleted_unlocks(self, queryset):
+        raise NotImplementedError
+
+    def delete_model(self, request, obj):
+        with points_recounted(self.deleted_unlocks(self.model.objects.filter(pk=obj.pk))):
+            super().delete_model(request, obj)
+
+    def delete_queryset(self, request, queryset):
+        with points_recounted(self.deleted_unlocks(queryset)):
+            super().delete_queryset(request, queryset)
+
+
 @admin.register(Achievement)
-class AchievementAdmin(admin.ModelAdmin):
+class AchievementAdmin(UnlockDeletingAdminMixin, admin.ModelAdmin):
     list_display = (
         "badge_thumbnail",
         "title",
@@ -101,6 +122,9 @@ class AchievementAdmin(admin.ModelAdmin):
             recalculate_unlocker_points([obj.pk])
         if "game" in form.changed_data:
             record_unlockers_as_players(UserUnlock.objects.filter(achievement=obj))
+
+    def deleted_unlocks(self, queryset):
+        return UserUnlock.objects.filter(achievement__in=queryset)
 
     def _change_status(self, request, queryset, status):
         """Gives the selected achievements `status`, recounting their unlockers' points; returns
@@ -167,15 +191,21 @@ class BadgeAdmin(admin.ModelAdmin):
 
 
 @admin.register(UserUnlock)
-class UserUnlockAdmin(admin.ModelAdmin):
+class UserUnlockAdmin(UnlockDeletingAdminMixin, admin.ModelAdmin):
     list_display = ("user", "achievement", "hardcore", "unlocked_at")
     list_filter = ("hardcore",)
     search_fields = ("user__username", "achievement__title")
     autocomplete_fields = ("user", "achievement")
 
     def save_model(self, request, obj, form, change):
-        super().save_model(request, obj, form, change)
-        record_unlockers_as_players(UserUnlock.objects.filter(pk=obj.pk))
+        # A change may move the unlock to another player: both totals are recounted.
+        with points_recounted(UserUnlock.objects.filter(pk=obj.pk)):
+            super().save_model(request, obj, form, change)
+            record_unlockers_as_players(UserUnlock.objects.filter(pk=obj.pk))
+            recalculate_player_points([obj.user_id])
+
+    def deleted_unlocks(self, queryset):
+        return queryset
 
 
 @admin.register(CodeNote)

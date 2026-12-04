@@ -1,4 +1,7 @@
+from contextlib import contextmanager
+
 from django.contrib.auth import get_user_model
+from django.db import transaction
 from django.db.models import Max, Min, OuterRef, Subquery, Sum
 from django.db.models.functions import Coalesce
 
@@ -23,22 +26,40 @@ def _official_unlock_points(hardcore):
     return Coalesce(Subquery(points), 0)
 
 
-def recalculate_unlocker_points(achievement_ids):
-    """Recompute the point totals of everyone who unlocked these achievements from their unlocks.
+def recalculate_player_points(user_ids):
+    """Recompute the point totals of these users from their unlocks.
 
-    Only official unlocks count; unlocks are kept, so an unofficial achievement counts again once
-    made official.
-    Must run inside a transaction, which holds the lock on the unlockers' rows.
+    Only official unlocks count. Must run inside a transaction, which holds the lock on the
+    users' rows.
     """
-    unlockers = get_user_model().objects.filter(
-        pk__in=UserUnlock.objects.filter(achievement_id__in=achievement_ids).values("user_id")
-    )
+    players = get_user_model().objects.filter(pk__in=user_ids)
     # handle_awardachievement increments under this row lock, so a concurrent award is not lost.
-    list(unlockers.select_for_update().values_list("pk", flat=True))
-    unlockers.update(
+    list(players.select_for_update().values_list("pk", flat=True))
+    players.update(
         softcore_points=_official_unlock_points(hardcore=False),
         hardcore_points=_official_unlock_points(hardcore=True),
     )
+
+
+def recalculate_unlocker_points(achievement_ids):
+    """Recompute the point totals of everyone who unlocked these achievements from their unlocks.
+
+    Unlocks are kept, so an unofficial achievement counts again once made official.
+    Must run inside a transaction, which holds the lock on the unlockers' rows.
+    """
+    recalculate_player_points(
+        UserUnlock.objects.filter(achievement_id__in=achievement_ids).values("user_id")
+    )
+
+
+@contextmanager
+def points_recounted(unlocks):
+    """Recounts the point totals of the players of the `UserUnlock` queryset `unlocks` once the
+    block, which deletes or changes them, ends; all in one transaction."""
+    with transaction.atomic():
+        player_ids = set(unlocks.values_list("user_id", flat=True))
+        yield
+        recalculate_player_points(player_ids)
 
 
 def record_unlockers_as_players(unlocks):
