@@ -37,6 +37,7 @@ from apps.achievements.management.commands.seed_crash1_advanced_achievements imp
 )
 from apps.achievements.management.commands.seed_crash1_code_notes import load_code_notes
 from apps.achievements.management.commands.seed_crash1_collectible_achievements import (
+    AKU_POINTS,
     AKU_TITLE,
     BONUS_SUBSET_TITLES,
     BRIO_ROUND_POINTS,
@@ -114,7 +115,7 @@ BONUS_SUBSET_COUNT = len(BONUS_SUBSET_TITLES)
 RECORDED_PLAYTIME_SECONDS = 600  # a play record the seed must leave alone
 COLLECTIBLE_POINTS = {
     WUMPA_TITLE: WUMPA_POINTS,
-    AKU_TITLE: CHALLENGE_POINTS,
+    AKU_TITLE: AKU_POINTS,
     LIVES_TITLE: CHALLENGE_POINTS,
     NO_WUMPA_TITLE: CHALLENGE_POINTS,
     TAWNA_ROUND_TITLE: TAWNA_ROUND_POINTS,

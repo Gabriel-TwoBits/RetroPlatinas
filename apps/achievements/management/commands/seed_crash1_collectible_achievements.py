@@ -45,7 +45,8 @@ AKU_INVINCIBLE_LEVEL = 3
 COMMITTED_FRUIT_ADDRESS = "0xH618f5"
 NO_WUMPA_STAGE = "N. Sanity Beach"
 
-WUMPA_POINTS = 5
+WUMPA_POINTS = 3
+AKU_POINTS = 2
 CHALLENGE_POINTS = 10
 
 # Three Tawna or Brio tokens in a stage open its bonus round, a level of its own. Winning it turns
@@ -175,7 +176,7 @@ def collectible_achievements():
             AKU_TITLE,
             "Hold three Aku Aku masks at once and become invincible.",
             build_aku_mem_addr(),
-            CHALLENGE_POINTS,
+            AKU_POINTS,
             Achievement.TYPE_NONE,
         ),
         (

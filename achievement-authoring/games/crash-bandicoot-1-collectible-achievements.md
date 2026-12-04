@@ -12,8 +12,8 @@ own.
 
 | Title | Set | Points | Unlocks when |
 | --- | --- | --- | --- |
-| Fruit Into Life | core | 5 | the Wumpa count passes 100 and turns into an extra life |
-| Mask Stack | core | 10 | Aku Aku gets his third mask at once (Crash turns invincible) |
+| Fruit Into Life | core | 3 | the Wumpa count passes 100 and turns into an extra life |
+| Mask Stack | core | 2 | Aku Aku gets his third mask at once (Crash turns invincible) |
 | Bandicoot Reserve | Bonus subset | 10 | the lives reach 99, the most the game holds |
 | Beach Diet | Bonus subset | 10 | N. Sanity Beach is finished without picking up a single Wumpa |
 | Heart of the Bonus | Bonus subset | 5 | a Tawna bonus round, opened by three Tawna tokens, is won |
