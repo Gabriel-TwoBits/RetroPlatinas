@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 10:50-0300\n"
+"POT-Creation-Date: 2026-12-04 12:02-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -1768,14 +1768,26 @@ msgstr ""
 msgid "Unfollow"
 msgstr ""
 
-#: templates/accounts/partials/friend-row.html:7
-#, python-format
-msgid "%(shown)s hardcore pts"
-msgstr ""
-
 #: templates/accounts/partials/friend-row.html:8
+#: templates/accounts/partials/panel-overview.html:14
+#: templates/accounts/partials/ranking-board.html:39
+#: templates/accounts/partials/sec-heat.html:11
+#: templates/games/partials/panel-achievements.html:22 templates/home.html:80
+#, python-format
+msgid "%(shown)s pt"
+msgid_plural "%(shown)s pts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/accounts/partials/friend-row.html:10
+#: templates/accounts/partials/friend-row.html:13
 #, python-format
 msgid "%(shown)s softcore pts"
+msgstr ""
+
+#: templates/accounts/partials/friend-row.html:12
+#, python-format
+msgid "%(shown)s hardcore pts"
 msgstr ""
 
 #: templates/accounts/partials/identity-header.html:9
@@ -1834,16 +1846,6 @@ msgstr ""
 #, python-format
 msgid "%(days)sd ago"
 msgid_plural "%(days)sd ago"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/accounts/partials/panel-overview.html:14
-#: templates/accounts/partials/ranking-board.html:39
-#: templates/accounts/partials/sec-heat.html:11
-#: templates/games/partials/panel-achievements.html:22 templates/home.html:80
-#, python-format
-msgid "%(shown)s pt"
-msgid_plural "%(shown)s pts"
 msgstr[0] ""
 msgstr[1] ""
 

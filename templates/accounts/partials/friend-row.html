@@ -4,8 +4,14 @@
   <div class="min-w-0 flex-1">
     <a href="{% url 'user_detail' row.user.username %}" class="block truncate font-display text-sm font-semibold text-txt">{{ row.user.username }}</a>
     <div class="mt-1 font-data text-xs text-txt-faint">
-      <span class="text-state-hardcore">{% blocktrans with shown=row.user.hardcore_points|intcomma %}{{ shown }} hardcore pts{% endblocktrans %}</span>
-      · <span class="text-state-softcore">{% blocktrans with shown=row.user.softcore_points|intcomma %}{{ shown }} softcore pts{% endblocktrans %}</span>
+      {% if row.user.hardcore_points == row.user.softcore_points %}
+        <span class="text-state-hardcore">{% blocktrans count points=row.user.hardcore_points with shown=row.user.hardcore_points|intcomma %}{{ shown }} pt{% plural %}{{ shown }} pts{% endblocktrans %}</span>
+      {% elif row.user.hardcore_points == 0 %}
+        <span class="text-state-softcore">{% blocktrans with shown=row.user.softcore_points|intcomma %}{{ shown }} softcore pts{% endblocktrans %}</span>
+      {% else %}
+        <span class="text-state-hardcore">{% blocktrans with shown=row.user.hardcore_points|intcomma %}{{ shown }} hardcore pts{% endblocktrans %}</span>
+        · <span class="text-state-softcore">{% blocktrans with shown=row.user.softcore_points|intcomma %}{{ shown }} softcore pts{% endblocktrans %}</span>
+      {% endif %}
     </div>
   </div>
 </li>

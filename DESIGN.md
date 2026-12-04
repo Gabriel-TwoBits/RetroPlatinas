@@ -279,8 +279,9 @@ is one-way: following someone does not make them follow back.
 
 - **Header** — a ruled section: "*user*'s friends" and a link back to the profile.
 - **Lists** — *Following* and *Followers*, two ruled sections side by side from `lg`, stacked
-  below. Rows (`accounts/partials/friend-row.html`): identicon, profile link, hardcore and
-  softcore points in their state colours; the most recent follow first, active users only,
+  below. Rows (`accounts/partials/friend-row.html`): identicon, profile link, and one point
+  total per mode played in its state colour, by the profile banner's rule (a single *pts* total,
+  *softcore* alone, or *hardcore · softcore*); the most recent follow first, active users only,
   unpaginated. Each list falls back to `empty-state.html`.
 
 ### Delete account

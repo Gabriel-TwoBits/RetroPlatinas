@@ -1,5 +1,6 @@
 """Following other users: the model, the profile's follow control and the friends page."""
 
+import re
 from datetime import timedelta
 from http import HTTPStatus
 
@@ -327,6 +328,35 @@ def test_friends_page_lists_following_and_followers_newest_first(client, alice, 
     assert f'src="{avatar_path("carol")}"' in body
     assert f"{HARDCORE_POINTS:,} hardcore pts" in body
     assert f"{SOFTCORE_POINTS:,} softcore pts" in body
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("hardcore", "softcore", "expected"),
+    [
+        (HARDCORE_POINTS, HARDCORE_POINTS, [("hardcore", f"{HARDCORE_POINTS:,} pts")]),
+        (0, 0, [("hardcore", "0 pts")]),
+        (0, SOFTCORE_POINTS, [("softcore", f"{SOFTCORE_POINTS:,} softcore pts")]),
+        (
+            HARDCORE_POINTS,
+            SOFTCORE_POINTS,
+            [
+                ("hardcore", f"{HARDCORE_POINTS:,} hardcore pts"),
+                ("softcore", f"{SOFTCORE_POINTS:,} softcore pts"),
+            ],
+        ),
+    ],
+)
+def test_friend_rows_show_one_point_total_per_mode_played(
+    client, alice, hardcore, softcore, expected
+):
+    _follow(alice, _user("carol", hardcore_points=hardcore, softcore_points=softcore))
+
+    body = _get(client, FRIENDS_PATH).content.decode()
+
+    assert re.findall(r'<span class="text-state-(hardcore|softcore)">([^<]+)</span>', body) == (
+        expected
+    )
 
 
 @pytest.mark.django_db
