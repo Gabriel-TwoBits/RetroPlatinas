@@ -70,8 +70,6 @@
                 <div class="font-display text-base font-semibold text-txt group-hover:text-brand-hi">{{ s.game.title }}</div>
                 <div class="my-2 flex flex-wrap items-center gap-2 font-data text-xs">
                   {% include "components/console-tag.html" with label=s.game.console.short_name %}
-                  <span class="text-state-hardcore">{% trans "hardcore" %}</span>
-                  <span class="text-state-softcore">{% trans "softcore" %}</span>
                 </div>
                 <div class="font-data text-xs text-txt-faint">
                   {% blocktrans count achievements=s.achievements with shown=s.achievements|intcomma %}{{ shown }} achievement{% plural %}{{ shown }} achievements{% endblocktrans %}
