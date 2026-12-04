@@ -110,12 +110,37 @@ def test_profile_shows_points_and_rank_per_mode_without_inactive_accounts(client
 
     resp = _get(client, "/users/teste/")
 
-    assert resp.context["ranks"] == (2, 2)
-    assert resp.context["ranked_players"] == (2, 3)
+    assert [(t["label"], t["rank"], t["players"]) for t in resp.context["point_totals"]] == [
+        ("Hardcore", 2, 2),
+        ("Softcore", 2, 3),
+    ]
     body = resp.content.decode()
     assert "1,500" in body
     assert "#2 of 2" in body
     assert "#2 of 3" in body
+
+
+def _totals(resp):
+    return [(total["label"], total["points"]) for total in resp.context["point_totals"]]
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("hardcore_points", "softcore_points", "totals"),
+    [
+        (10, 10, [("Points", 10)]),
+        (0, 0, [("Points", 0)]),
+        (0, 7, [("Softcore", 7)]),
+        (10, 15, [("Hardcore", 10), ("Softcore", 15)]),
+    ],
+    ids=["hardcore-only", "never-played", "softcore-only", "both-modes"],
+)
+def test_profile_shows_one_point_total_per_mode_played(
+    client, playstation, hardcore_points, softcore_points, totals
+):
+    _user("teste", hardcore_points=hardcore_points, softcore_points=softcore_points)
+
+    assert _totals(_get(client, "/users/teste/")) == totals
 
 
 @pytest.mark.django_db
@@ -125,7 +150,7 @@ def test_inactive_profile_answers_without_rank(client, playstation):
     resp = _get(client, "/users/banned/")
 
     assert resp.status_code == HTTPStatus.OK
-    assert resp.context["ranks"] == (None, None)
+    assert [total["rank"] for total in resp.context["point_totals"]] == [None, None]
     assert "unranked" in resp.content.decode()
 
 

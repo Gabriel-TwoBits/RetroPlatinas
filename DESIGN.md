@@ -228,9 +228,10 @@ unlock in any mode) inside it.
   follows it. The button posts with HTMX and swaps the whole control
   (`accounts/partials/follow-control.html`), so the follower count follows; a session expired
   meanwhile sends the browser to log in and back to the profile. The owner gets an *Edit profile*
-  link. Hardcore and softcore points
-  sit side by side split by a vertical hairline, each with its global rank (`#N of M`, M being
-  the active users with points in that mode) or *unranked*. Under a hairline, *playing now*
+  link. The points show one total per mode played, each with its global rank (`#N of M`, M
+  being the active users with points in that mode) or *unranked*: *Points* alone (the hardcore
+  total) when every unlock was in hardcore or there is none, *Softcore* alone with no hardcore
+  unlock, and *Hardcore* and *Softcore* side by side, split by a vertical hairline, otherwise. Under a hairline, *playing now*
   (a session pinged within `PLAYING_NOW_TTL`, with its rich presence and mode) or, without
   one, the game played last.
 - **Recent unlocks** — the last 20, newest first: badge through the `/Badge/` route with a

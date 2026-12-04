@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 20:04-0300\n"
+"POT-Creation-Date: 2026-12-04 10:50-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -145,14 +145,17 @@ msgstr ""
 msgid "%(game)s · %(set)s subset"
 msgstr ""
 
-#: apps/accounts/ranking.py:19
-#: templates/accounts/partials/identity-header.html:26
+#: apps/accounts/profile.py:345 apps/accounts/ranking.py:19
 msgid "Hardcore"
 msgstr ""
 
-#: apps/accounts/ranking.py:20
-#: templates/accounts/partials/identity-header.html:37
+#: apps/accounts/profile.py:352 apps/accounts/ranking.py:20
 msgid "Softcore"
+msgstr ""
+
+#: apps/accounts/profile.py:359 apps/achievements/forms.py:48
+#: templates/games/detail.html:23
+msgid "Points"
 msgstr ""
 
 #: apps/accounts/views.py:100
@@ -244,10 +247,6 @@ msgstr ""
 
 #: apps/achievements/badges.py:34
 msgid "Not a valid badge image."
-msgstr ""
-
-#: apps/achievements/forms.py:48 templates/games/detail.html:23
-msgid "Points"
 msgstr ""
 
 #: apps/achievements/forms.py:52 templates/achievements/badges-confirm.html:24
@@ -476,7 +475,7 @@ msgstr ""
 
 #: apps/achievements/models.py:409 apps/achievements/models.py:420
 #: apps/tickets/models.py:49
-#: templates/accounts/partials/identity-header.html:67
+#: templates/accounts/partials/identity-header.html:58
 #: templates/accounts/partials/sec-recent-unlocks.html:15
 #: templates/feed/partials/feed-list.html:14
 #: templates/games/partials/achievement-row.html:18 templates/home.html:75
@@ -497,7 +496,7 @@ msgid "user unlocks"
 msgstr ""
 
 #: apps/achievements/models.py:420
-#: templates/accounts/partials/identity-header.html:67
+#: templates/accounts/partials/identity-header.html:58
 #: templates/accounts/partials/sec-recent-unlocks.html:15
 #: templates/games/partials/achievement-row.html:18 templates/home.html:76
 #: templates/home.html:150 templates/tickets/detail.html:21
@@ -1794,22 +1793,20 @@ msgstr ""
 msgid "Edit profile"
 msgstr ""
 
-#: templates/accounts/partials/identity-header.html:30
-#: templates/accounts/partials/identity-header.html:41
+#: templates/accounts/partials/identity-header.html:31
 #, python-format
 msgid "#%(rank)s of %(players)s"
 msgstr ""
 
-#: templates/accounts/partials/identity-header.html:32
-#: templates/accounts/partials/identity-header.html:43
+#: templates/accounts/partials/identity-header.html:33
 msgid "unranked"
 msgstr ""
 
-#: templates/accounts/partials/identity-header.html:56 templates/home.html:136
+#: templates/accounts/partials/identity-header.html:47 templates/home.html:136
 msgid "Playing now"
 msgstr ""
 
-#: templates/accounts/partials/identity-header.html:56
+#: templates/accounts/partials/identity-header.html:47
 msgid "Last played"
 msgstr ""
 

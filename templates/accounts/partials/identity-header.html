@@ -22,28 +22,19 @@
     </div>
 
     <div class="flex gap-6 sm:text-right">
-      <div>
-        <div class="font-data text-xs uppercase tracking-wide text-state-hardcore">{% trans "Hardcore" %}</div>
-        <div class="font-data text-2xl font-bold leading-tight text-gold">{{ points.hardcore|intcomma }}</div>
-        <div class="font-data text-xs text-txt-faint">
-          {% if ranks.hardcore %}
-            {% blocktrans with rank=ranks.hardcore|intcomma players=ranked_players.hardcore|intcomma %}#{{ rank }} of {{ players }}{% endblocktrans %}
-          {% else %}
-            {% trans "unranked" %}
-          {% endif %}
+      {% for total in point_totals %}
+        <div{% if not forloop.first %} class="border-l border-line pl-6"{% endif %}>
+          <div class="font-data text-xs uppercase tracking-wide text-state-{{ total.mode }}">{{ total.label }}</div>
+          <div class="font-data text-2xl font-bold leading-tight text-gold">{{ total.points|intcomma }}</div>
+          <div class="font-data text-xs text-txt-faint">
+            {% if total.rank %}
+              {% blocktrans with rank=total.rank|intcomma players=total.players|intcomma %}#{{ rank }} of {{ players }}{% endblocktrans %}
+            {% else %}
+              {% trans "unranked" %}
+            {% endif %}
+          </div>
         </div>
-      </div>
-      <div class="border-l border-line pl-6">
-        <div class="font-data text-xs uppercase tracking-wide text-state-softcore">{% trans "Softcore" %}</div>
-        <div class="font-data text-2xl font-bold leading-tight text-gold">{{ points.softcore|intcomma }}</div>
-        <div class="font-data text-xs text-txt-faint">
-          {% if ranks.softcore %}
-            {% blocktrans with rank=ranks.softcore|intcomma players=ranked_players.softcore|intcomma %}#{{ rank }} of {{ players }}{% endblocktrans %}
-          {% else %}
-            {% trans "unranked" %}
-          {% endif %}
-        </div>
-      </div>
+      {% endfor %}
     </div>
   </div>
 

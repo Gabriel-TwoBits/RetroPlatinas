@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 20:04-0300\n"
+"POT-Creation-Date: 2026-12-04 10:50-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -149,15 +149,18 @@ msgstr "Total"
 msgid "%(game)s · %(set)s subset"
 msgstr "%(game)s · subset %(set)s"
 
-#: apps/accounts/ranking.py:19
-#: templates/accounts/partials/identity-header.html:26
+#: apps/accounts/profile.py:345 apps/accounts/ranking.py:19
 msgid "Hardcore"
 msgstr "Hardcore"
 
-#: apps/accounts/ranking.py:20
-#: templates/accounts/partials/identity-header.html:37
+#: apps/accounts/profile.py:352 apps/accounts/ranking.py:20
 msgid "Softcore"
 msgstr "Softcore"
+
+#: apps/accounts/profile.py:359 apps/achievements/forms.py:48
+#: templates/games/detail.html:23
+msgid "Points"
+msgstr "Pontos"
 
 #: apps/accounts/views.py:100
 msgid "Email confirmed. Log in to start."
@@ -249,10 +252,6 @@ msgstr "Já tem outro arquivo indo para essa conquista."
 #: apps/achievements/badges.py:34
 msgid "Not a valid badge image."
 msgstr "Não é uma imagem de emblema válida."
-
-#: apps/achievements/forms.py:48 templates/games/detail.html:23
-msgid "Points"
-msgstr "Pontos"
 
 #: apps/achievements/forms.py:52 templates/achievements/badges-confirm.html:24
 msgid "New badge"
@@ -494,7 +493,7 @@ msgstr "revisões de conquista"
 
 #: apps/achievements/models.py:409 apps/achievements/models.py:420
 #: apps/tickets/models.py:49
-#: templates/accounts/partials/identity-header.html:67
+#: templates/accounts/partials/identity-header.html:58
 #: templates/accounts/partials/sec-recent-unlocks.html:15
 #: templates/feed/partials/feed-list.html:14
 #: templates/games/partials/achievement-row.html:18 templates/home.html:75
@@ -515,7 +514,7 @@ msgid "user unlocks"
 msgstr "desbloqueios de usuário"
 
 #: apps/achievements/models.py:420
-#: templates/accounts/partials/identity-header.html:67
+#: templates/accounts/partials/identity-header.html:58
 #: templates/accounts/partials/sec-recent-unlocks.html:15
 #: templates/games/partials/achievement-row.html:18 templates/home.html:76
 #: templates/home.html:150 templates/tickets/detail.html:21
@@ -1873,22 +1872,20 @@ msgstr "membro desde %(date)s"
 msgid "Edit profile"
 msgstr "Editar perfil"
 
-#: templates/accounts/partials/identity-header.html:30
-#: templates/accounts/partials/identity-header.html:41
+#: templates/accounts/partials/identity-header.html:31
 #, python-format
 msgid "#%(rank)s of %(players)s"
 msgstr "#%(rank)s de %(players)s"
 
-#: templates/accounts/partials/identity-header.html:32
-#: templates/accounts/partials/identity-header.html:43
+#: templates/accounts/partials/identity-header.html:33
 msgid "unranked"
 msgstr "sem ranking"
 
-#: templates/accounts/partials/identity-header.html:56 templates/home.html:136
+#: templates/accounts/partials/identity-header.html:47 templates/home.html:136
 msgid "Playing now"
 msgstr "Jogando agora"
 
-#: templates/accounts/partials/identity-header.html:56
+#: templates/accounts/partials/identity-header.html:47
 msgid "Last played"
 msgstr "Último jogo"
 
@@ -3989,7 +3986,10 @@ msgstr "Novo subset"
 msgid ""
 "The list shows the games with an official set. Search by title to find any "
 "game, including those still without a set, and request one on its page."
-msgstr "A lista mostra os jogos com set oficial. Busque pelo título para achar qualquer jogo, inclusive os que ainda não têm set, e peça um set na página dele."
+msgstr ""
+"A lista mostra os jogos com set oficial. Busque pelo título para achar "
+"qualquer jogo, inclusive os que ainda não têm set, e peça um set na página "
+"dele."
 
 #: templates/games/list.html:11 templates/set-requests/most-requested.html:4
 #: templates/set-requests/most-requested.html:10

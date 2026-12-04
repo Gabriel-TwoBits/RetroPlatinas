@@ -338,19 +338,45 @@ def _recent_unlocks(user):
     ]
 
 
+def _point_totals(points, ranks, ranked_players):
+    """The header's point totals, one per mode played. Softcore counts every unlock, so a player
+    who never unlocked outside hardcore, or never unlocked at all, has a single total."""
+    hardcore = {
+        "label": gettext("Hardcore"),
+        "mode": "hardcore",
+        "points": points.hardcore,
+        "rank": ranks.hardcore,
+        "players": ranked_players.hardcore,
+    }
+    softcore = {
+        "label": gettext("Softcore"),
+        "mode": "softcore",
+        "points": points.softcore,
+        "rank": ranks.softcore,
+        "players": ranked_players.softcore,
+    }
+    if points.hardcore == points.softcore:
+        return [{**hardcore, "label": gettext("Points")}]
+    elif points.hardcore == 0:
+        return [softcore]
+    else:
+        return [hardcore, softcore]
+
+
 def profile_context(profile_user, viewer):
     now = timezone.now()
     games = [_game(progress) for progress in stats.played_games_progress(profile_user)]
     awards = _awards(games)
     short_window_points, long_window_points, points_by_day = _activity(profile_user, now)
     heat, heat_points = _heat(points_by_day, timezone.localdate(now))
+    points = stats.ByMode(profile_user.hardcore_points, profile_user.softcore_points)
     return {
         "profile_user": profile_user,
         "is_owner": viewer.is_authenticated and viewer.pk == profile_user.pk,
         "avatar_url": avatar_path(profile_user.username),
-        "points": stats.ByMode(profile_user.hardcore_points, profile_user.softcore_points),
-        "ranks": stats.global_ranks(profile_user),
-        "ranked_players": stats.ranked_player_counts(),
+        "point_totals": _point_totals(
+            points, stats.global_ranks(profile_user), stats.ranked_player_counts()
+        ),
         "unlocked": stats.unlocked_achievement_counts(profile_user),
         "current_game": _current_game(profile_user, games),
         "games_played": len(games),

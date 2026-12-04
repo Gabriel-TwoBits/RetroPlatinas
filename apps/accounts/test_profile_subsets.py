@@ -201,10 +201,9 @@ def test_points_count_every_set(client, crash, player):
     with transaction.atomic():
         recalculate_unlocker_points([crash.core_one.pk, crash.bonus_one.pk])
 
-    points = _profile(client).context["points"]
+    totals = _profile(client).context["point_totals"]
 
-    assert points.hardcore == CORE_POINTS
-    assert points.softcore == CORE_POINTS + BONUS_POINTS
+    assert [total["points"] for total in totals] == [CORE_POINTS, CORE_POINTS + BONUS_POINTS]
 
 
 @pytest.mark.django_db
