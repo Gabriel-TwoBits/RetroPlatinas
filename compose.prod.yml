@@ -1,10 +1,11 @@
 # Production on one host, reached only through a Cloudflare Tunnel: no service publishes a port.
 # Settings and secrets come from .env, all required; .env.prod.example lists them.
 #   podman-compose -f compose.prod.yml -p retroplatinas-prod up -d --build
+# Every service restarts "always": at boot, podman-restart.service starts only that policy.
 services:
   db:
     image: docker.io/library/postgres:16-alpine
-    restart: unless-stopped
+    restart: always
     volumes:
       # A volume on the host's own disk: Postgres needs file ownership and a reliable fsync,
       # which a disk like NTFS over FUSE does not give. The backup service copies it to DATA_DIR.
@@ -21,7 +22,7 @@ services:
 
   redis:
     image: docker.io/library/redis:7-alpine
-    restart: unless-stopped
+    restart: always
     command: redis-server --appendonly yes
     volumes:
       - redis_data:/data
@@ -35,7 +36,7 @@ services:
     build:
       context: .
       dockerfile: Containerfile
-    restart: unless-stopped
+    restart: always
     userns_mode: keep-id
     command:
       - sh
@@ -76,7 +77,7 @@ services:
 
   backup:
     image: docker.io/library/postgres:16-alpine
-    restart: unless-stopped
+    restart: always
     # A compressed dump a day; dumps older than BACKUP_KEEP_DAYS are deleted.
     command:
       - sh
@@ -113,7 +114,7 @@ services:
   tunnel:
     # Pinned: a new release is taken on purpose, by changing this tag.
     image: docker.io/cloudflare/cloudflared:2026.12.0
-    restart: unless-stopped
+    restart: always
     # The tunnel's public hostname, set in Cloudflare's dashboard, points at http://web:8000.
     command: tunnel --no-autoupdate run
     environment:
