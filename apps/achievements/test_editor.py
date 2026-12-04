@@ -254,7 +254,7 @@ def test_an_author_may_create_an_achievement_already_official(client, author, ot
 def test_a_created_achievement_is_listed_on_the_game_page_for_everyone(client, author, other, game):
     client.force_login(author)
     _post(client, _new_url(game), set=game.pk)
-    panel = reverse("game_panel", args=[game.pk, "achievements"])
+    panel = reverse("game_achievements_panel", args=[game.pk])
 
     authors_view = client.get(panel, {"unofficial": "1"}, HTTP_ACCEPT_LANGUAGE="en")
     client.force_login(other)

@@ -290,8 +290,8 @@ def test_another_users_entry_is_not_highlighted(client, most, player):
 
 
 @pytest.mark.django_db
-def test_game_leaderboards_tab_links_each_board_to_its_page(client, crash, fastest, most):
-    body = _get(client, f"/games/{crash.pk}/panel/leaderboards/").content.decode()
+def test_the_game_page_links_each_board_to_its_page(client, crash, fastest, most):
+    body = _get(client, f"/games/{crash.pk}/").content.decode()
     assert f'href="{_url(fastest)}"' in body
     assert f'href="{_url(most)}"' in body
 

@@ -1,5 +1,5 @@
-"""What the public game page and its HTMX tabs show, built from the achievements, leaderboards
-and sessions of the game's core set and of each of its subsets."""
+"""What the public game page and its HTMX achievements panel show, built from the achievements,
+leaderboards and sessions of the game's core set and of each of its subsets."""
 
 from typing import NamedTuple
 from urllib.parse import urlencode
@@ -26,16 +26,6 @@ from apps.games.models import (
 )
 from apps.images.catalog import avatar_path, badge_path, versioned_game_icon_path
 from apps.set_requests.requesting import request_context
-
-TAB_ACHIEVEMENTS = "achievements"
-TAB_LEADERBOARDS = "leaderboards"
-TAB_PLAYERS = "players"
-TABS = [
-    (TAB_ACHIEVEMENTS, _("Achievements")),
-    (TAB_LEADERBOARDS, _("Leaderboards")),
-    (TAB_PLAYERS, _("Recent players")),
-]
-VALID_TABS = [slug for slug, _label in TABS]
 
 FILTER_ALL = "all"
 FILTER_UNLOCKED = "unlocked"
@@ -69,15 +59,15 @@ EMPTY_TITLES = {
 
 
 class AchievementView(NamedTuple):
-    """How the achievements tab lists each set: which unlock state, in which order, and whether
-    the unofficial achievements show."""
+    """How the game page lists each set's achievements: which unlock state, in which order, and
+    whether the unofficial achievements show."""
 
     filter: str = FILTER_ALL
     order: str = ORDER_ORIGINAL
     unofficial: bool = False
 
     def query(self, **changes):
-        """The tab's query string for this view with `changes` applied."""
+        """The achievements panel's query string for this view with `changes` applied."""
         view = self._replace(**changes)
         if view.unofficial:
             unofficial = SHOW_UNOFFICIAL
@@ -337,8 +327,8 @@ def _leaderboards_panel(sets):
 
 
 def _players_panel(game):
+    # Each row's total is the header's `official_achievements`, the core set's.
     return {
-        "official_achievements": stats.official_achievement_count(game),
         "players": [
             {"played": played, "avatar_url": avatar_path(played.user.username)}
             for played in stats.game_players_with_progress(game, RECENT_PLAYERS_SHOWN)
@@ -346,40 +336,31 @@ def _players_panel(game):
     }
 
 
-def _frame(game, viewer, tab):
+def _frame(game, viewer):
+    return {"game": game, "viewer_tracked": viewer.is_authenticated}
+
+
+def achievements_panel_context(game, viewer, view):
+    """The core `game`'s achievements listed as the `AchievementView` `view` asks, for their
+    HTMX swap."""
+    sets = game_sets(game)
     return {
-        "game": game,
-        "tab": tab,
-        "tabs": TABS,
-        "panel_template": f"games/partials/panel-{tab}.html",
-        "viewer_tracked": viewer.is_authenticated,
+        **_frame(game, viewer),
+        **_achievements_panel(sets, _rows_by_set(sets, viewer), viewer, view),
     }
 
 
-def panel_context(game, viewer, tab, view):
-    """One tab of the core `game`'s page, for its HTMX swap; the `AchievementView` `view`
-    applies to achievements."""
-    sets = game_sets(game)
-    if tab == TAB_ACHIEVEMENTS:
-        panel = _achievements_panel(sets, _rows_by_set(sets, viewer), viewer, view)
-    elif tab == TAB_LEADERBOARDS:
-        panel = _leaderboards_panel(sets)
-    elif tab == TAB_PLAYERS:
-        panel = _players_panel(game)
-    else:
-        raise ValueError(f"Unknown game tab: {tab}")
-    return {**_frame(game, viewer, tab), **panel}
-
-
 def game_context(game, viewer):
-    """The core `game`'s full page: its header with the core set's totals, its achievements tab
-    unfiltered, and its comments."""
+    """The core `game`'s full page: its header with the core set's totals, its achievements
+    unfiltered, its leaderboards, its recent players and its comments."""
     sets = game_sets(game)
     rows_by_set = _rows_by_set(sets, viewer)
     official = _official(rows_by_set[game.pk])
     return {
-        **_frame(game, viewer, TAB_ACHIEVEMENTS),
+        **_frame(game, viewer),
         **_achievements_panel(sets, rows_by_set, viewer, AchievementView()),
+        **_leaderboards_panel(sets),
+        **_players_panel(game),
         "icon_url": versioned_game_icon_path(game),
         "official_achievements": len(official),
         "official_points": sum(row["achievement"].points for row in official),

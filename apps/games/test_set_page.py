@@ -182,7 +182,7 @@ def test_each_set_lists_its_own_achievements(client, sets):
 @pytest.mark.django_db
 def test_the_header_totals_count_the_core_set(client, sets):
     body = _page(client, sets.core)
-    header = body[: body.index('id="game-tabs"')]
+    header = body[: body.index('id="game-achievements"')]
     assert 'text-txt">1</div>' in header
     assert f'text-gold">{POINTS}</div>' in header
 
@@ -406,16 +406,14 @@ def test_opting_in_only_answers_posts(client, sets, player):
     assert response.status_code == HTTPStatus.METHOD_NOT_ALLOWED
 
 
-# --- Leaderboards tab ---
+# --- Leaderboards ---
 
 
 @pytest.mark.django_db
-def test_the_leaderboards_tab_lists_the_subsets_boards_after_the_core_ones(client, sets):
+def test_the_leaderboards_section_lists_the_subsets_boards_after_the_core_ones(client, sets):
     Leaderboard.objects.create(game=sets.bonus, title="Bonus board", mem_addr="STA:0=1")
     Leaderboard.objects.create(game=sets.core, title="Core board", mem_addr="STA:0=1")
-    body = client.get(
-        f"/games/{sets.core.pk}/panel/leaderboards/", HTTP_ACCEPT_LANGUAGE="en"
-    ).content.decode()
+    body = _page(client, sets.core)
     assert body.index("Core board") < body.index("Bonus board")
     bonus_row = body[body.index("Bonus board") :]
     assert ">Bonus subset</span>" in bonus_row[: bonus_row.index("</div>")]

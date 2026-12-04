@@ -79,14 +79,12 @@ def game_detail(request, game_id):
 
 
 @require_safe
-def game_panel(request, game_id, tab):
+def game_achievements_panel(request, game_id):
     game = _core_game(game_id)
     achievement_filter = request.GET.get("filter", page.FILTER_ALL)
     order = request.GET.get("order", page.ORDER_ORIGINAL)
     unofficial = request.GET.get("unofficial", page.HIDE_UNOFFICIAL)
-    if tab not in page.VALID_TABS:
-        raise Http404("Unknown game tab")
-    elif achievement_filter not in page.VALID_FILTERS:
+    if achievement_filter not in page.VALID_FILTERS:
         return HttpResponseBadRequest(gettext("Unknown achievement filter"))
     elif order not in page.VALID_ORDERS:
         return HttpResponseBadRequest(gettext("Unknown achievement order"))
@@ -98,8 +96,8 @@ def game_panel(request, game_id, tab):
             order=order,
             unofficial=unofficial == page.SHOW_UNOFFICIAL,
         )
-        context = page.panel_context(game, request.user, tab, view)
-        return render(request, "games/partials/tabs.html", context)
+        context = page.achievements_panel_context(game, request.user, view)
+        return render(request, "games/partials/panel-achievements.html", context)
 
 
 @require_POST

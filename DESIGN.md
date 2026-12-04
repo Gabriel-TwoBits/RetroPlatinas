@@ -370,9 +370,10 @@ links to the full guide.
 
 `/games/<id>/` (`templates/games/detail.html`), built by `apps/games/page.py`; an unknown game
 answers 404. Every game title on the home, the profile and the games list links here. From `lg`
-the page splits in two: the header (with the set request and the claim) is the left third, the
-tabs the right two thirds, so the achievement rows stay a readable width; the comments run the
-full width under both. Below `lg` they stack.
+the page splits in two: the left third holds the header (with the set request and the claim),
+then the *Leaderboards* and *Recent players* sections; the right two thirds hold the
+achievements, so their rows stay a readable width. The comments run the full width under both.
+Below `lg` they stack: header, achievements, leaderboards, recent players. There are no tabs.
 
 - **Header** — a ruled section (unruled from `lg`, where it is a column): the icon through the `/Images/` route (a game object, so it sits
   on `bg-surface`), title, console tag and name, then the core set's official achievements and
@@ -392,10 +393,6 @@ full width under both. Below `lg` they stack.
   request*) swapped in place by HTMX (`set-requests/partials/request-control.html`), the
   viewer's requests left, and a *Most requested* link. A visitor gets *Log in to request a set*;
   a player out of requests gets a faint line saying how to get more.
-- **Tabs** — underline tabs (`.rp-tab`): *Achievements*, *Leaderboards*, *Recent players*.
-  Each loads through HTMX from `/games/<id>/panel/<tab>/`, which answers the tab bar with its
-  tab active plus the panel, swapped into `#game-tabs`; the active state is rendered by the
-  server, no client script. A subset has no panel route (404).
 - **Achievements** — one ruled section per set (`<section id="set-<id>">`, `scroll-mt-20` so the
   sticky header leaves the anchor visible), in site order (see *Sets and subsets*):
   - **Heading** — *Core set* (`brand` strip) or the subset's title (`brand2` strip).
@@ -431,20 +428,22 @@ full width under both. Below `lg` they stack.
     achievement page. Under the points, an *Edit* link in `brand` on the rows the viewer may edit
     (their own, or every row for staff), and a *History* link on every row. A set with nothing
     to show says so (`empty-state.html`).
-- **Controls** — outlined chips over the sets, each reloading the panel through the same HTMX
-  route with every choice in the query (`?filter=&order=&unofficial=`), so changing one keeps
-  the others; an unknown value answers 400. Logged-in viewers get *All / Unlocked / Locked* and
-  *Original order / Unlocked first* (the unlocked rows first, each part in the original order),
-  the active chip in `brand`. Everyone gets *Show unofficial* with the game's unofficial count,
-  `gold` when on, when the game has any; off by default. The filter and order apply to every
-  set, official and unofficial rows alike. Each set has its own empty state per filter.
-- **Leaderboards** — a row per leaderboard, the core set's first, then each subset's with its
-  subset chip: title (linking to its leaderboard page), description and its entries by active
-  users. Scores and ranks belong to the leaderboard page.
-- **Recent players** — the 20 active users who played the core game last: identicon, profile
-  link, the core set's official achievements unlocked (and how many in hardcore) and when they
-  last played.
-- **Comments** — under the tabs, the shared comments section (see *Comments*).
+- **Controls** — outlined chips over the sets, each reloading the achievements
+  (`#game-achievements`) through HTMX from `/games/<id>/panel/achievements/` with every choice in
+  the query (`?filter=&order=&unofficial=`), so changing one keeps the others; an unknown value
+  answers 400 and a subset has no panel route (404). Logged-in viewers get *All / Unlocked /
+  Locked* and *Original order / Unlocked first* (the unlocked rows first, each part in the
+  original order), the active chip in `brand`. Everyone gets *Show unofficial* with the game's
+  unofficial count, `gold` when on, when the game has any; off by default. The filter and order
+  apply to every set, official and unofficial rows alike. Each set has its own empty state per
+  filter.
+- **Leaderboards** — a ruled section heading, then a row per leaderboard, the core set's first,
+  then each subset's with its subset chip: title (linking to its leaderboard page), description
+  and its entries by active users. Scores and ranks belong to the leaderboard page.
+- **Recent players** — a ruled section heading, then the 20 active users who played the core
+  game last: identicon, profile link, the core set's official achievements unlocked (and how many
+  in hardcore) and when they last played.
+- **Comments** — under both columns, the shared comments section (see *Comments*).
 
 ### New subset
 

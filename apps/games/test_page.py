@@ -19,7 +19,7 @@ from apps.api.handlers import (
     API_TOKEN_LIFETIME,
 )
 from apps.games.models import Console, Game, PlayerGame
-from apps.games.page import RECENT_PLAYERS_SHOWN, VALID_FILTERS, VALID_TABS
+from apps.games.page import RECENT_PLAYERS_SHOWN, VALID_FILTERS
 from apps.images.catalog import avatar_path, badge_path, versioned_game_icon_path
 from apps.leaderboards.models import Leaderboard, LeaderboardEntry
 
@@ -544,55 +544,43 @@ def test_unknown_filter_answers_400_in_the_viewer_language(client, crash, player
     assert response.content.decode() == "Filtro de conquistas desconhecido"
 
 
-# --- Tabs ---
+# --- Layout ---
 
 
 @pytest.mark.django_db
-def test_tabs_load_each_panel_through_htmx_with_achievements_active(client, crash):
+def test_leaderboards_and_players_sit_beside_the_achievements(client, crash, achievements):
     body = _page(client, crash)
-    for tab in VALID_TABS:
-        assert f'hx-get="/games/{crash.pk}/panel/{tab}/" hx-target="#game-tabs"' in body
-    assert body.count('aria-selected="true"') == 1
-    selected = body.index('aria-selected="true"')
-    assert "panel/achievements/" in body[selected : body.index("</button>", selected)]
+    assert "tablist" not in body
+    header = body.index("<h1")
+    leaderboards = body.index('bg-brand"></span>Leaderboards\n')
+    players = body.index('bg-brand"></span>Recent players\n')
+    assert header < leaderboards < players < body.index('id="game-achievements"')
+    assert body.index('id="game-achievements"') < body.index(">Official one<")
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("tab", VALID_TABS)
-def test_panel_returns_the_tab_bar_with_its_tab_active(client, crash, tab):
-    body = _panel(client, crash, tab)
-    assert "<!DOCTYPE" not in body
-    selected = body.index('aria-selected="true"')
-    assert f"panel/{tab}/" in body[selected : body.index("</button>", selected)]
-
-
-@pytest.mark.django_db
-@pytest.mark.parametrize("tab", ["wall", "bogus"])
-def test_unknown_tab_answers_404(client, crash, tab):
-    assert client.get(f"/games/{crash.pk}/panel/{tab}/").status_code == HTTPStatus.NOT_FOUND
+@pytest.mark.parametrize("panel", ["leaderboards", "players", "bogus"])
+def test_only_the_achievements_have_a_panel_route(client, crash, panel):
+    assert client.get(f"/games/{crash.pk}/panel/{panel}/").status_code == HTTPStatus.NOT_FOUND
 
 
 @pytest.mark.django_db
 @pytest.mark.parametrize(
-    ("tab", "english", "portuguese"),
+    ("language", "expected"),
     [
-        ("achievements", "No achievements yet", "Nenhuma conquista ainda"),
-        ("leaderboards", "No leaderboards yet", "Nenhum placar ainda"),
-        ("players", "Nobody has played it yet", "Ninguém jogou ainda"),
+        ("en", ["No achievements yet", "No leaderboards yet", "Nobody has played it yet"]),
+        ("pt-br", ["Nenhuma conquista ainda", "Nenhum placar ainda", "Ninguém jogou ainda"]),
     ],
 )
-@pytest.mark.parametrize("language", ["en", "pt-br"])
-def test_panels_render_in_each_language(client, crash, tab, english, portuguese, language):
-    response = client.get(f"/games/{crash.pk}/panel/{tab}/", HTTP_ACCEPT_LANGUAGE=language)
+def test_empty_sections_render_in_each_language(client, crash, language, expected):
+    response = client.get(f"/games/{crash.pk}/", HTTP_ACCEPT_LANGUAGE=language)
     assert response.status_code == HTTPStatus.OK
-    if language == "en":
-        assert english in response.content.decode()
-    else:
-        assert portuguese in response.content.decode()
+    for text in expected:
+        assert text in response.content.decode()
 
 
 @pytest.mark.django_db
-def test_leaderboards_tab_lists_the_games_boards_with_active_entries(
+def test_the_leaderboards_section_lists_the_games_boards_with_active_entries(
     client, crash, playstation, player
 ):
     fastest = Leaderboard.objects.create(
@@ -605,7 +593,7 @@ def test_leaderboards_tab_lists_the_games_boards_with_active_entries(
     LeaderboardEntry.objects.create(
         leaderboard=fastest, user=User.objects.get(username=SYSTEM_ACCOUNT), score=ENTRY_SCORE
     )
-    body = _panel(client, crash, "leaderboards")
+    body = _page(client, crash)
     assert body.index("Fastest beach") < body.index("Most wumpa")
     assert "Clear the beach" in body
     assert "1 entry" in body
@@ -614,7 +602,9 @@ def test_leaderboards_tab_lists_the_games_boards_with_active_entries(
 
 
 @pytest.mark.django_db
-def test_players_tab_lists_active_players_most_recent_first(client, crash, achievements, player):
+def test_the_players_section_lists_active_players_most_recent_first(
+    client, crash, achievements, player
+):
     now = timezone.now()
     rival = _user("rival")
     PlayerGame.objects.create(user=player, game=crash, last_played_at=now - timedelta(days=1))
@@ -628,7 +618,7 @@ def test_players_tab_lists_active_players_most_recent_first(client, crash, achie
         _unlock(player, achievement, hardcore=False)
     _achievement(crash, "Unofficial", status=Achievement.STATUS_UNOFFICIAL, author=player)
     unlocked = len(hardcore_unlocks) + len(softcore_unlocks)
-    body = _panel(client, crash, "players")
+    body = _page(client, crash)
     assert body.index(">rival<") < body.index(">teste<")
     assert 'href="/users/teste/"' in body
     assert avatar_path("teste") in body
@@ -638,13 +628,13 @@ def test_players_tab_lists_active_players_most_recent_first(client, crash, achie
 
 
 @pytest.mark.django_db
-def test_players_tab_shows_only_the_latest_players(client, crash):
+def test_the_players_section_shows_only_the_latest_players(client, crash):
     now = timezone.now()
     for index in range(RECENT_PLAYERS_SHOWN + EXTRA_ROWS):
         PlayerGame.objects.create(
             user=_user(f"player-{index}"), game=crash, last_played_at=now - timedelta(minutes=index)
         )
-    body = _panel(client, crash, "players")
+    body = _page(client, crash)
     assert body.count('href="/users/player-') == RECENT_PLAYERS_SHOWN
     assert ">player-0<" in body
     assert f">player-{RECENT_PLAYERS_SHOWN}<" not in body

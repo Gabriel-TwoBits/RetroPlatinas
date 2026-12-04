@@ -6,21 +6,21 @@
         {% for slug, label, query in filters %}
           <button type="button" aria-pressed="{% if slug == view.filter %}true{% else %}false{% endif %}"
                   class="rounded-chip border px-3 py-1 font-data text-xs {% if slug == view.filter %}border-brand text-brand{% else %}border-line2 text-txt-muted hover:text-brand-hi{% endif %}"
-                  hx-get="{% url 'game_panel' game.pk 'achievements' %}?{{ query }}" hx-target="#game-tabs">{{ label }}</button>
+                  hx-get="{% url 'game_achievements_panel' game.pk %}?{{ query }}" hx-target="#game-achievements">{{ label }}</button>
         {% endfor %}
       </div>
       <div role="group" aria-label="{% trans 'Order achievements' %}" class="flex flex-wrap gap-2">
         {% for slug, label, query in orders %}
           <button type="button" aria-pressed="{% if slug == view.order %}true{% else %}false{% endif %}"
                   class="rounded-chip border px-3 py-1 font-data text-xs {% if slug == view.order %}border-brand text-brand{% else %}border-line2 text-txt-muted hover:text-brand-hi{% endif %}"
-                  hx-get="{% url 'game_panel' game.pk 'achievements' %}?{{ query }}" hx-target="#game-tabs">{{ label }}</button>
+                  hx-get="{% url 'game_achievements_panel' game.pk %}?{{ query }}" hx-target="#game-achievements">{{ label }}</button>
         {% endfor %}
       </div>
     {% endif %}
     {% if unofficial_count %}
       <button type="button" aria-pressed="{% if view.unofficial %}true{% else %}false{% endif %}"
               class="rounded-chip border px-3 py-1 font-data text-xs {% if view.unofficial %}border-gold text-gold{% else %}border-line2 text-txt-muted hover:text-brand-hi{% endif %}"
-              hx-get="{% url 'game_panel' game.pk 'achievements' %}?{{ unofficial_query }}" hx-target="#game-tabs">{% trans "Show unofficial" %} <span class="text-txt-faint">{{ unofficial_count|intcomma }}</span></button>
+              hx-get="{% url 'game_achievements_panel' game.pk %}?{{ unofficial_query }}" hx-target="#game-achievements">{% trans "Show unofficial" %} <span class="text-txt-faint">{{ unofficial_count|intcomma }}</span></button>
     {% endif %}
   </div>
 {% endif %}

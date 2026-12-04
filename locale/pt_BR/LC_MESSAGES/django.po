@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 14:27-0300\n"
+"POT-Creation-Date: 2026-12-04 14:39-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -109,7 +109,7 @@ msgstr "amizade"
 msgid "friendships"
 msgstr "amizades"
 
-#: apps/accounts/profile.py:45 apps/games/page.py:110
+#: apps/accounts/profile.py:45 apps/games/page.py:99
 msgid "Platinum"
 msgstr "Platinado"
 
@@ -158,7 +158,7 @@ msgid "Softcore"
 msgstr "Softcore"
 
 #: apps/accounts/profile.py:359 apps/achievements/forms.py:48
-#: templates/games/detail.html:25
+#: templates/games/detail.html:27
 msgid "Points"
 msgstr "Pontos"
 
@@ -344,7 +344,7 @@ msgstr ""
 msgid "%(title)s (%(type)s subset)"
 msgstr "%(title)s (subset %(type)s)"
 
-#: apps/achievements/forms.py:159 apps/games/page.py:96
+#: apps/achievements/forms.py:159 apps/games/page.py:85
 #: templates/docs/creating-achievements.html:13
 msgid "Core set"
 msgstr "Set principal"
@@ -1250,68 +1250,55 @@ msgstr "preferência de subset"
 msgid "subset preferences"
 msgstr "preferências de subset"
 
-#: apps/games/page.py:34 templates/accounts/partials/sec-completion.html:7
-#: templates/games/detail.html:21 templates/home.html:6
-msgid "Achievements"
-msgstr "Conquistas"
-
-#: apps/games/page.py:35 templates/docs/leaderboards-and-rich-presence.html:8
-msgid "Leaderboards"
-msgstr "Placares"
-
-#: apps/games/page.py:36
-msgid "Recent players"
-msgstr "Jogadores recentes"
-
-#: apps/games/page.py:44
+#: apps/games/page.py:34
 msgid "All"
 msgstr "Todas"
 
-#: apps/games/page.py:45
+#: apps/games/page.py:35
 msgid "Unlocked"
 msgstr "Desbloqueadas"
 
-#: apps/games/page.py:46
+#: apps/games/page.py:36
 msgid "Locked"
 msgstr "Bloqueadas"
 
-#: apps/games/page.py:53
+#: apps/games/page.py:43
 msgid "Original order"
 msgstr "Ordem original"
 
-#: apps/games/page.py:54
+#: apps/games/page.py:44
 msgid "Unlocked first"
 msgstr "Desbloqueadas primeiro"
 
-#: apps/games/page.py:65
+#: apps/games/page.py:55
 msgid "No achievements yet"
 msgstr "Nenhuma conquista ainda"
 
-#: apps/games/page.py:66 templates/accounts/reset-progress.html:34
+#: apps/games/page.py:56 templates/accounts/reset-progress.html:34
 msgid "No achievements unlocked yet"
 msgstr "Nenhuma conquista desbloqueada ainda"
 
-#: apps/games/page.py:67
+#: apps/games/page.py:57
 msgid "Every achievement unlocked"
 msgstr "Todas as conquistas desbloqueadas"
 
-#: apps/games/page.py:97
+#: apps/games/page.py:86
 msgid "The game's own 100%, with everything the game asks of you to finish it."
 msgstr "Os 100% do jogo em si, com tudo o que ele pede para você terminar."
 
-#: apps/games/page.py:99
+#: apps/games/page.py:88
 msgid ""
 "Bonus subset: challenges you can take on while playing the game normally."
 msgstr ""
 "Subset bônus: desafios que você pode encarar enquanto joga normalmente."
 
-#: apps/games/page.py:100
+#: apps/games/page.py:89
 msgid "Challenge subset: a specific challenge run, such as a deathless run."
 msgstr ""
 "Subset de desafio: uma run com um desafio específico, como terminar sem "
 "morrer."
 
-#: apps/games/page.py:102
+#: apps/games/page.py:91
 msgid ""
 "Specialty subset: needs a different disc or version of the game, and plays "
 "alongside the core set."
@@ -1319,7 +1306,7 @@ msgstr ""
 "Subset especial: precisa de outro disco ou versão do jogo e é jogado junto "
 "com o set principal."
 
-#: apps/games/page.py:106
+#: apps/games/page.py:95
 msgid ""
 "Exclusive subset: needs a different disc or version of the game, and plays "
 "on its own."
@@ -1327,7 +1314,7 @@ msgstr ""
 "Subset exclusivo: precisa de outro disco ou versão do jogo e é jogado "
 "sozinho."
 
-#: apps/games/page.py:111
+#: apps/games/page.py:100
 msgctxt "subset seal"
 msgid "Completed"
 msgstr "Concluído"
@@ -1336,23 +1323,23 @@ msgstr "Concluído"
 msgid "Invalid games filter"
 msgstr "Filtro de jogos inválido"
 
-#: apps/games/views.py:90
+#: apps/games/views.py:88
 msgid "Unknown achievement filter"
 msgstr "Filtro de conquistas desconhecido"
 
-#: apps/games/views.py:92
+#: apps/games/views.py:90
 msgid "Unknown achievement order"
 msgstr "Ordem de conquistas desconhecida"
 
-#: apps/games/views.py:94
+#: apps/games/views.py:92
 msgid "Choose whether to show unofficial achievements."
 msgstr "Escolha se as conquistas não oficiais aparecem."
 
-#: apps/games/views.py:117
+#: apps/games/views.py:115
 msgid "Choose whether to play the subset."
 msgstr "Escolha se quer jogar o subset."
 
-#: apps/games/views.py:145
+#: apps/games/views.py:143
 msgid "Subset added."
 msgstr "Subset adicionado."
 
@@ -2066,6 +2053,11 @@ msgstr "Próxima"
 msgid "Platinums & awards"
 msgstr "Platinas & prêmios"
 
+#: templates/accounts/partials/sec-completion.html:7
+#: templates/games/detail.html:23 templates/home.html:6
+msgid "Achievements"
+msgstr "Conquistas"
+
 #: templates/accounts/partials/sec-completion.html:8
 msgid "Completion"
 msgstr "Conclusão"
@@ -2476,7 +2468,7 @@ msgstr "Revisar emblemas"
 
 #: templates/achievements/badges-confirm.html:9
 #: templates/achievements/badges.html:4 templates/achievements/badges.html:10
-#: templates/games/detail.html:41
+#: templates/games/detail.html:43
 msgid "Badges"
 msgstr "Emblemas"
 
@@ -2572,7 +2564,7 @@ msgstr "Voltar às anotações de código"
 #: templates/achievements/code-notes.html:4
 #: templates/achievements/code-notes.html:10
 #: templates/docs/statuses-and-contributing.html:68
-#: templates/games/detail.html:43
+#: templates/games/detail.html:45
 msgid "Code notes"
 msgstr "Anotações de código"
 
@@ -2664,7 +2656,7 @@ msgid "Players of the game"
 msgstr "Jogadores do jogo"
 
 #: templates/achievements/edit.html:4 templates/achievements/edit.html:9
-#: templates/games/detail.html:38
+#: templates/games/detail.html:40
 msgid "New achievement"
 msgstr "Nova conquista"
 
@@ -3750,6 +3742,11 @@ msgstr ""
 "tempos, e um script de rich presence, que mostra aos outros o que você está "
 "fazendo no jogo."
 
+#: templates/docs/leaderboards-and-rich-presence.html:8
+#: templates/games/detail.html:54
+msgid "Leaderboards"
+msgstr "Placares"
+
 #: templates/docs/leaderboards-and-rich-presence.html:10
 msgid ""
 "A leaderboard starts when its start condition becomes true and is cancelled "
@@ -4103,10 +4100,14 @@ msgstr "Assim que alguém jogar, os desbloqueios vão aparecer aqui."
 msgid "Be the first to play →"
 msgstr "Seja o primeiro a jogar →"
 
-#: templates/games/detail.html:45 templates/games/subset-new.html:4
+#: templates/games/detail.html:47 templates/games/subset-new.html:4
 #: templates/games/subset-new.html:9
 msgid "New subset"
 msgstr "Novo subset"
+
+#: templates/games/detail.html:58
+msgid "Recent players"
+msgstr "Jogadores recentes"
 
 #: templates/games/list.html:10
 msgid ""
@@ -4129,6 +4130,18 @@ msgstr "Buscar pelo título"
 #: templates/games/list.html:31
 msgid "Apply filters"
 msgstr "Aplicar filtros"
+
+#: templates/games/partials/leaderboards.html:15
+#: templates/leaderboards/detail.html:18
+#, python-format
+msgid "%(shown)s entry"
+msgid_plural "%(shown)s entries"
+msgstr[0] "%(shown)s entrada"
+msgstr[1] "%(shown)s entradas"
+
+#: templates/games/partials/leaderboards.html:19
+msgid "No leaderboards yet"
+msgstr "Nenhum placar ainda"
 
 #: templates/games/partials/opt-in.html:14
 #: templates/games/partials/opt-in.html:20
@@ -4188,24 +4201,12 @@ msgstr "Nenhum disco está vinculado a este subset ainda."
 msgid "New achievement in this subset"
 msgstr "Nova conquista neste subset"
 
-#: templates/games/partials/panel-leaderboards.html:15
-#: templates/leaderboards/detail.html:18
-#, python-format
-msgid "%(shown)s entry"
-msgid_plural "%(shown)s entries"
-msgstr[0] "%(shown)s entrada"
-msgstr[1] "%(shown)s entradas"
-
-#: templates/games/partials/panel-leaderboards.html:19
-msgid "No leaderboards yet"
-msgstr "Nenhum placar ainda"
-
-#: templates/games/partials/panel-players.html:10
+#: templates/games/partials/players.html:10
 #, python-format
 msgid "%(unlocked)s/%(total)s achievements (%(hardcore)s hardcore)"
 msgstr "%(unlocked)s/%(total)s conquistas (%(hardcore)s hardcore)"
 
-#: templates/games/partials/panel-players.html:17
+#: templates/games/partials/players.html:17
 msgid "Nobody has played it yet"
 msgstr "Ninguém jogou ainda"
 
@@ -4235,10 +4236,6 @@ msgstr "Um jogo aparece aqui assim que tiver uma conquista oficial."
 #: templates/games/partials/results.html:38
 msgid "Games pages"
 msgstr "Páginas de jogos"
-
-#: templates/games/partials/tabs.html:2
-msgid "Game sections"
-msgstr "Seções do jogo"
 
 #: templates/games/subset-new.html:18
 msgid "Link a specialty or exclusive subset's disc hash in the admin."
@@ -4990,6 +4987,9 @@ msgstr "Jogue este jogo para poder reportar problemas nas conquistas dele."
 #: templates/tickets/section.html:31
 msgid "Log in to report a problem"
 msgstr "Entre para reportar um problema"
+
+#~ msgid "Game sections"
+#~ msgstr "Seções do jogo"
 
 #~ msgctxt "achievement section"
 #~ msgid "Unofficial"
