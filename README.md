@@ -64,6 +64,9 @@ podman-compose exec web uv add package-name
 
 http://localhost:8000/admin/ → log in with the superuser created above.
 
+Players' point totals follow every unlock the admin adds, moves or deletes, directly or along with
+the achievements, games and subsets that hold them.
+
 ## Accounts and email
 
 - **Failed logins:** five wrong passwords for one username from one network (an IPv4 address, or
