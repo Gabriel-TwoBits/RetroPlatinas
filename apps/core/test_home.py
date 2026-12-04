@@ -414,7 +414,7 @@ def _hero(body):
 def test_hero_says_the_core_set_is_the_normal_100_and_challenges_are_opt_in(client):
     body = _get(client).content.decode()
 
-    assert "<title>RetroPlatinas · retro achievement sets anyone can start</title>" in body
+    assert "<title>RetroPlatinas</title>" in body
     hero = _hero(body)
     assert "Retro achievement sets anyone can start." in hero
     assert "core set is its normal 100%" in hero
@@ -426,8 +426,7 @@ def test_hero_says_the_core_set_is_the_normal_100_and_challenges_are_opt_in(clie
 def test_hero_is_translated_to_brazilian_portuguese(client):
     body = _get(client, "pt-br").content.decode()
 
-    title = "RetroPlatinas · sets de conquistas retrô que qualquer um pode começar"
-    assert f"<title>{title}</title>" in body
+    assert "<title>RetroPlatinas</title>" in body
     hero = _hero(body)
     assert "Sets de conquistas retrô que qualquer um pode começar." in hero
     assert "o 100% normal dele" in hero
