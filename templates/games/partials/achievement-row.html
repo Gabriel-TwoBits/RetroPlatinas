@@ -10,7 +10,7 @@
     <div class="min-w-0 flex-1">
       <div class="flex flex-wrap items-baseline gap-x-2 text-sm font-semibold {% if row.state == 'locked' %}text-txt-muted{% else %}text-txt{% endif %}">
         <a href="{% url 'achievement_detail' achievement.game_id achievement.pk %}" class="break-words hover:text-brand-hi">{{ achievement.display_title }}</a>
-        {% include "components/status-chip.html" %}
+        {% if achievement.status != "official" %}{% include "components/status-chip.html" %}{% endif %}
       </div>
       <div class="mt-1 break-words text-xs leading-snug {% if row.state == 'locked' %}text-txt-faint{% else %}text-txt-muted{% endif %}">{{ achievement.display_description }}</div>
       {% if row.unlocked_at %}

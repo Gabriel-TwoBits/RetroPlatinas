@@ -188,12 +188,15 @@ def test_the_header_totals_count_the_core_set(client, sets):
 
 
 @pytest.mark.django_db
-def test_each_set_keeps_its_unofficial_achievements_collapsed(client, sets, author):
+def test_each_set_lists_its_own_unofficial_achievements_when_asked(client, sets, author):
     _achievement(sets.bonus, author, "Bonus draft", status=Achievement.STATUS_UNOFFICIAL)
-    body = _page(client, sets.core)
-    bonus = _section(body, sets.bonus)
-    assert bonus.index(f'<details id="unofficial-{sets.bonus.pk}"') < bonus.index(">Bonus draft<")
-    assert "<details" not in _section(body, sets.core)
+    assert ">Bonus draft<" not in _page(client, sets.core)
+
+    body = client.get(
+        f"/games/{sets.core.pk}/panel/achievements/", {"unofficial": "1"}, HTTP_ACCEPT_LANGUAGE="en"
+    ).content.decode()
+    assert ">Bonus draft<" in _section(body, sets.bonus)
+    assert ">Bonus draft<" not in _section(body, sets.core)
 
 
 @pytest.mark.django_db

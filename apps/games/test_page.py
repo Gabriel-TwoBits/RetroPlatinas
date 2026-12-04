@@ -244,33 +244,39 @@ def _served_flags(client, requester, token, game):
 
 @pytest.mark.django_db
 @pytest.mark.parametrize("viewer", VIEWERS)
-def test_every_viewer_sees_unofficial_achievements_collapsed_after_the_official_ones(
+def test_every_viewer_sees_unofficial_achievements_after_the_official_ones_when_asked(
     client, crash, achievements, authors_unofficial, view_as, viewer
 ):
     view_as(viewer)
-    body = _page(client, crash)
+    assert f">{UNOFFICIAL_TITLE}<" not in _page(client, crash)
+
+    body = _panel(client, crash, "achievements", unofficial="1")
     core = body.index(">Core set\n")
-    unofficial = body.index(f'<details id="unofficial-{crash.pk}"')
-    assert core < body.index(">Official one<") < unofficial
-    assert body.index(">Official one<") < body.index(">Official two<")
-    assert body.index(">Official three<") < unofficial < body.index(f">{UNOFFICIAL_TITLE}<")
-    assert f'<details id="unofficial-{crash.pk}" class="border-t border-line">' in body
+    assert core < body.index(">Official one<") < body.index(">Official two<")
+    assert body.index(">Official three<") < body.index(f">{UNOFFICIAL_TITLE}<")
 
 
 @pytest.mark.django_db
-def test_a_set_without_unofficial_achievements_has_no_unofficial_part(client, crash, achievements):
+def test_a_game_without_unofficial_achievements_offers_no_unofficial_switch(
+    client, crash, achievements
+):
     body = _page(client, crash)
-    assert "unofficial-" not in body
+    assert "Show unofficial" not in body
     assert ">Official one<" in body
 
 
 @pytest.mark.django_db
-def test_a_set_with_only_unofficial_achievements_lists_them_collapsed(
+def test_a_set_with_only_unofficial_achievements_lists_them_when_asked(
     client, crash, authors_unofficial
 ):
     body = _page(client, crash)
-    assert body.index(f'<details id="unofficial-{crash.pk}"') < body.index(f">{UNOFFICIAL_TITLE}<")
-    assert "No achievements yet" not in body
+    assert f">{UNOFFICIAL_TITLE}<" not in body
+    assert re.search(r'aria-pressed="false"[^>]*>Show unofficial <span[^>]*>1</span>', body, re.S)
+
+    shown = _panel(client, crash, "achievements", unofficial="1")
+    assert f">{UNOFFICIAL_TITLE}<" in shown
+    assert "No achievements yet" not in shown
+    assert re.search(r'aria-pressed="true"[^>]*>Show unofficial', shown, re.S)
 
 
 @pytest.mark.django_db
@@ -293,28 +299,32 @@ def test_unofficial_achievements_stay_out_of_the_totals(
 
 
 @pytest.mark.django_db
-def test_every_achievement_carries_its_status_chip(client, crash, achievements, authors_unofficial):
-    body = _page(client, crash)
+def test_only_unofficial_achievements_carry_a_status_chip(
+    client, crash, achievements, authors_unofficial
+):
+    body = _panel(client, crash, "achievements", unofficial="1")
     for title in ("Official one", "Official two", "Official three"):
-        assert 'text-brand">Official</span>' in _status_chip(body, title)
+        assert "rounded-chip" not in _status_chip(body, title)
     assert 'text-gold">Unofficial</span>' in _status_chip(body, UNOFFICIAL_TITLE)
 
 
 @pytest.mark.django_db
 @pytest.mark.parametrize(
-    ("language", "core", "unofficial", "chip"),
+    ("language", "core", "switch", "chip"),
     [
-        ("en", "Core set", "Unofficial", "Official"),
-        ("pt-br", "Set principal", "Não oficiais", "Oficial"),
+        ("en", "Core set", "Show unofficial", "Unofficial"),
+        ("pt-br", "Set principal", "Mostrar não oficiais", "Não oficial"),
     ],
 )
-def test_sections_and_chips_follow_the_viewer_language(
-    client, crash, achievements, authors_unofficial, language, core, unofficial, chip
+def test_sections_switch_and_chip_follow_the_viewer_language(
+    client, crash, achievements, authors_unofficial, language, core, switch, chip
 ):
-    body = client.get(f"/games/{crash.pk}/", HTTP_ACCEPT_LANGUAGE=language).content.decode()
+    body = client.get(
+        f"/games/{crash.pk}/panel/achievements/", {"unofficial": "1"}, HTTP_ACCEPT_LANGUAGE=language
+    ).content.decode()
     assert re.search(rf'bg-brand"></span>{core}\s*</h2>', body)
-    assert re.search(rf'text-gold">{unofficial} <span', body)
-    assert f">{chip}</span>" in _status_chip(body, "Official one")
+    assert f">{switch} <span" in body
+    assert f">{chip}</span>" in _status_chip(body, UNOFFICIAL_TITLE)
 
 
 @pytest.mark.django_db
@@ -331,8 +341,8 @@ def test_making_an_achievement_official_moves_it_and_serves_it_as_core(
     )
 
     body = _page(client, crash)
-    assert "unofficial-" not in body
-    assert ">Official</span>" in _status_chip(body, UNOFFICIAL_TITLE)
+    assert "Show unofficial" not in body
+    assert "rounded-chip" not in _status_chip(body, UNOFFICIAL_TITLE)
     assert _served_flags(client, rival, RIVAL_TOKEN, crash) == {
         UNOFFICIAL_TITLE: ACHIEVEMENT_FLAGS_CORE
     }
@@ -344,12 +354,14 @@ def test_the_filter_applies_to_both_sections(client, crash, achievements, player
     _unlock(player, achievements["first"], hardcore=True)
     client.force_login(player)
 
-    locked = _panel(client, crash, "achievements", filter="locked")
-    unlocked = _panel(client, crash, "achievements", filter="unlocked")
+    locked = _panel(client, crash, "achievements", filter="locked", unofficial="1")
+    unlocked = _panel(client, crash, "achievements", filter="unlocked", unofficial="1")
 
     assert ">Unofficial one<" in locked and ">Official one<" not in locked
     assert ">Official one<" in unlocked and ">Unofficial one<" not in unlocked
-    assert _pressed(locked, FILTERS_GROUP) == f"/games/{crash.pk}/panel/achievements/?filter=locked"
+    assert _pressed(locked, FILTERS_GROUP) == (
+        f"/games/{crash.pk}/panel/achievements/?filter=locked&amp;order=original&amp;unofficial=1"
+    )
 
 
 # --- Achievements: the viewer's unlocks ---
@@ -410,8 +422,9 @@ def test_logged_in_user_gets_the_filters_with_all_active(client, crash, achievem
     client.force_login(player)
     body = _page(client, crash)
     for slug in VALID_FILTERS:
-        assert f'"/games/{crash.pk}/panel/achievements/?filter={slug}"' in body
-    assert _pressed(body, FILTERS_GROUP).endswith("filter=all")
+        query = f"filter={slug}&amp;order=original&amp;unofficial=0"
+        assert f'"/games/{crash.pk}/panel/achievements/?{query}"' in body
+    assert "?filter=all&amp;" in _pressed(body, FILTERS_GROUP)
 
 
 @pytest.mark.django_db
@@ -436,7 +449,62 @@ def test_filter_returns_a_fragment_with_the_matching_achievements(
         assert f">{title}<" in body
     for title in hidden:
         assert f">{title}<" not in body
-    assert _pressed(body, FILTERS_GROUP).endswith(f"filter={achievement_filter}")
+    assert f"?filter={achievement_filter}&amp;" in _pressed(body, FILTERS_GROUP)
+
+
+ORDER_GROUP = "Order achievements"
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("order", "titles"),
+    [
+        ("original", ["Official one", "Official two", "Official three"]),
+        ("unlocked-first", ["Official three", "Official one", "Official two"]),
+    ],
+)
+def test_unlocked_first_lists_the_unlocked_ones_first_in_their_order(
+    client, crash, achievements, player, order, titles
+):
+    _unlock(player, achievements["third"], hardcore=False)
+    client.force_login(player)
+
+    body = _panel(client, crash, "achievements", order=order)
+
+    positions = [body.index(f">{title}<") for title in titles]
+    assert positions == sorted(positions)
+    assert f"order={order}&amp;" in _pressed(body, ORDER_GROUP)
+
+
+@pytest.mark.django_db
+def test_each_control_keeps_the_other_choices(client, crash, achievements, authors_unofficial):
+    client.force_login(authors_unofficial.author)
+
+    body = _panel(client, crash, "achievements", filter="locked", order="unlocked-first")
+
+    panel = f"/games/{crash.pk}/panel/achievements/?"
+    assert f'"{panel}filter=unlocked&amp;order=unlocked-first&amp;unofficial=0"' in body
+    assert f'"{panel}filter=locked&amp;order=original&amp;unofficial=0"' in body
+    assert f'"{panel}filter=locked&amp;order=unlocked-first&amp;unofficial=1"' in body
+
+
+@pytest.mark.django_db
+def test_an_anonymous_visitor_gets_the_unofficial_switch_alone(
+    client, crash, achievements, authors_unofficial
+):
+    body = _page(client, crash)
+
+    assert "Show unofficial" in body
+    assert ORDER_GROUP not in body
+    assert FILTERS_GROUP not in body
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("params", [{"order": "newest"}, {"unofficial": "yes"}])
+def test_an_unknown_order_or_unofficial_switch_answers_400(client, crash, params):
+    response = _get(client, f"/games/{crash.pk}/panel/achievements/", **params)
+
+    assert response.status_code == HTTPStatus.BAD_REQUEST
 
 
 @pytest.mark.django_db

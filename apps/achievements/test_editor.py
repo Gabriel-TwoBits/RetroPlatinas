@@ -256,9 +256,9 @@ def test_a_created_achievement_is_listed_on_the_game_page_for_everyone(client, a
     _post(client, _new_url(game), set=game.pk)
     panel = reverse("game_panel", args=[game.pk, "achievements"])
 
-    authors_view = client.get(panel, HTTP_ACCEPT_LANGUAGE="en")
+    authors_view = client.get(panel, {"unofficial": "1"}, HTTP_ACCEPT_LANGUAGE="en")
     client.force_login(other)
-    others_view = client.get(panel, HTTP_ACCEPT_LANGUAGE="en")
+    others_view = client.get(panel, {"unofficial": "1"}, HTTP_ACCEPT_LANGUAGE="en")
 
     assert "Beach" in authors_view.content.decode()
     assert "Beach" in others_view.content.decode()

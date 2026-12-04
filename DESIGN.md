@@ -130,7 +130,7 @@ Each is a small `{% include ... with ... %}` partial, reused across screens:
 | `progress-bar-segmented.html` | `not_pct, beaten_pct, plat_pct, height` | console progression (desktop and mobile) |
 | `console-tag.html` | `label, variant` (table/default), `tone` | console progression, home sets |
 | `stat-line.html` | `label, value, sub` | profile statistics, home numbers, achievement page unlocks |
-| `status-chip.html` | `achievement` | game page achievement rows, achievement page header |
+| `status-chip.html` | `achievement` | unofficial rows on the game page, achievement page header |
 | `set-chip.html` | `game` | anything of a subset listed outside its section: leaderboard rows, unlock rows, achievement and leaderboard headers, profile subset rows |
 | `set-game-link.html` | `game, link_class` | unlock rows (home, feed, profile), achievement editor header |
 | `subset-progress.html` | `subsets` | profile games played (desktop cards and completion, mobile cards and completion) |
@@ -403,7 +403,8 @@ full width under both. Below `lg` they stack.
     challenges taken on while playing normally; a challenge subset, a specific challenge run; a
     specialty or exclusive subset needs a different disc or version (alongside the core set, or
     on its own). A subset's description (escaped) follows.
-  - **Totals** — a `font-data` line: the set's official achievements and their points (`gold`).
+  - **Totals** — a `font-data` line: the set's achievements and their points (`gold`), counting
+    only the official ones.
   - **Progress** — for a logged-in viewer, on a set with official achievements: a bar
     (`state-progress`, or the seal's colour once complete), "*n*/*total* unlocked (*h* hardcore)
     · *pct*%" (floored), and the outlined seal chip when earned: *Platinum* on the core set,
@@ -420,21 +421,23 @@ full width under both. Below `lg` they stack.
     each hash's label and its MD5 in `font-mono`, or a line saying none is linked yet.
   - **New achievement in this subset** — a `brand` link for a logged-in viewer, opening the editor
     with that subset chosen.
-  - **Rows** — the set's official achievements in the order the emulator receives them, then its
-    unofficial ones collapsed in a native `<details id="unofficial-<id>">` whose summary is
-    *Unofficial* in `gold` (pt-BR *Não oficiais*, `achievement section` context) with their count;
-    hidden when the set has none. Every row carries an outlined status chip after its title:
-    *Official* in `brand`, *Unofficial* in `gold`. For a logged-in viewer an unlocked badge has a
+  - **Rows** — the set's official achievements in the order the emulator receives them, then,
+    only while *Show unofficial* is on, its unofficial ones. An official row carries no status
+    chip; an unofficial one has the outlined *Unofficial* chip in `gold` after its title. For a
+    logged-in viewer an unlocked badge has a
     2px `state-hardcore` or `state-softcore` border with the mode and local date under the
     description; a locked one comes from the `_lock` route, faded, with muted text. An anonymous
     visitor sees the plain badges, no progress and no unlock filters. Each title links to the
     achievement page. Under the points, an *Edit* link in `brand` on the rows the viewer may edit
     (their own, or every row for staff), and a *History* link on every row. A set with nothing
     to show says so (`empty-state.html`).
-- **Filters** — logged-in viewers get *All / Unlocked / Locked* outlined chips over the sets, the
-  active one in `brand`; each reloads the panel through the same HTMX route (`?filter=`) and
-  applies to every set, official and unofficial rows alike. Each set has its own empty state per
-  filter.
+- **Controls** — outlined chips over the sets, each reloading the panel through the same HTMX
+  route with every choice in the query (`?filter=&order=&unofficial=`), so changing one keeps
+  the others; an unknown value answers 400. Logged-in viewers get *All / Unlocked / Locked* and
+  *Original order / Unlocked first* (the unlocked rows first, each part in the original order),
+  the active chip in `brand`. Everyone gets *Show unofficial* with the game's unofficial count,
+  `gold` when on, when the game has any; off by default. The filter and order apply to every
+  set, official and unofficial rows alike. Each set has its own empty state per filter.
 - **Leaderboards** — a row per leaderboard, the core set's first, then each subset's with its
   subset chip: title (linking to its leaderboard page), description and its entries by active
   users. Scores and ranks belong to the leaderboard page.

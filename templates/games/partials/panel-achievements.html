@@ -1,11 +1,27 @@
 {% load i18n humanize %}
-{% if viewer_tracked %}
-  <div role="group" aria-label="{% trans 'Filter achievements' %}" class="mb-4 flex flex-wrap gap-2">
-    {% for slug, label in filters %}
-      <button type="button" aria-pressed="{% if slug == achievement_filter %}true{% else %}false{% endif %}"
-              class="rounded-chip border px-3 py-1 font-data text-xs {% if slug == achievement_filter %}border-brand text-brand{% else %}border-line2 text-txt-muted hover:text-brand-hi{% endif %}"
-              hx-get="{% url 'game_panel' game.pk 'achievements' %}?filter={{ slug }}" hx-target="#game-tabs">{{ label }}</button>
-    {% endfor %}
+{% if viewer_tracked or unofficial_count %}
+  <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+    {% if viewer_tracked %}
+      <div role="group" aria-label="{% trans 'Filter achievements' %}" class="flex flex-wrap gap-2">
+        {% for slug, label, query in filters %}
+          <button type="button" aria-pressed="{% if slug == view.filter %}true{% else %}false{% endif %}"
+                  class="rounded-chip border px-3 py-1 font-data text-xs {% if slug == view.filter %}border-brand text-brand{% else %}border-line2 text-txt-muted hover:text-brand-hi{% endif %}"
+                  hx-get="{% url 'game_panel' game.pk 'achievements' %}?{{ query }}" hx-target="#game-tabs">{{ label }}</button>
+        {% endfor %}
+      </div>
+      <div role="group" aria-label="{% trans 'Order achievements' %}" class="flex flex-wrap gap-2">
+        {% for slug, label, query in orders %}
+          <button type="button" aria-pressed="{% if slug == view.order %}true{% else %}false{% endif %}"
+                  class="rounded-chip border px-3 py-1 font-data text-xs {% if slug == view.order %}border-brand text-brand{% else %}border-line2 text-txt-muted hover:text-brand-hi{% endif %}"
+                  hx-get="{% url 'game_panel' game.pk 'achievements' %}?{{ query }}" hx-target="#game-tabs">{{ label }}</button>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if unofficial_count %}
+      <button type="button" aria-pressed="{% if view.unofficial %}true{% else %}false{% endif %}"
+              class="rounded-chip border px-3 py-1 font-data text-xs {% if view.unofficial %}border-gold text-gold{% else %}border-line2 text-txt-muted hover:text-brand-hi{% endif %}"
+              hx-get="{% url 'game_panel' game.pk 'achievements' %}?{{ unofficial_query }}" hx-target="#game-tabs">{% trans "Show unofficial" %} <span class="text-txt-faint">{{ unofficial_count|intcomma }}</span></button>
+    {% endif %}
   </div>
 {% endif %}
 <div class="flex flex-col gap-10">
@@ -18,7 +34,7 @@
           <p class="whitespace-pre-line break-words text-sm leading-relaxed text-txt-muted">{{ set.game.description }}</p>
         {% endif %}
         <div class="font-data text-xs text-txt-faint">
-          {% blocktrans count achievements=set.official_achievements with shown=set.official_achievements|intcomma %}{{ shown }} official achievement{% plural %}{{ shown }} official achievements{% endblocktrans %}
+          {% blocktrans count achievements=set.official_achievements with shown=set.official_achievements|intcomma %}{{ shown }} achievement{% plural %}{{ shown }} achievements{% endblocktrans %}
           · <span class="text-gold">{% blocktrans count points=set.official_points with shown=set.official_points|intcomma %}{{ shown }} pt{% plural %}{{ shown }} pts{% endblocktrans %}</span>
         </div>
         {% if set.progress and set.official_achievements %}
@@ -59,16 +75,9 @@
         {% for row in set.official_rows %}
           {% include "games/partials/achievement-row.html" %}
         {% endfor %}
-        {% if set.unofficial_rows %}
-          <details id="unofficial-{{ set.game.pk }}" class="border-t border-line">
-            <summary class="cursor-pointer py-3 font-display text-sm font-semibold text-gold">{% translate "Unofficial" context "achievement section" %} <span class="font-data text-xs font-normal text-txt-faint">{{ set.unofficial_rows|length }}</span></summary>
-            <div>
-              {% for row in set.unofficial_rows %}
-                {% include "games/partials/achievement-row.html" %}
-              {% endfor %}
-            </div>
-          </details>
-        {% endif %}
+        {% for row in set.unofficial_rows %}
+          {% include "games/partials/achievement-row.html" %}
+        {% endfor %}
         {% if not set.official_rows and not set.unofficial_rows %}
           {% include "components/empty-state.html" with title=set.empty_title %}
         {% endif %}

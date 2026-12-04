@@ -1,6 +1,9 @@
 """What the public game page and its HTMX tabs show, built from the achievements, leaderboards
 and sessions of the game's core set and of each of its subsets."""
 
+from typing import NamedTuple
+from urllib.parse import urlencode
+
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import pgettext_lazy
 
@@ -44,12 +47,44 @@ FILTERS = [
 ]
 VALID_FILTERS = [slug for slug, _label in FILTERS]
 
+ORDER_ORIGINAL = "original"
+ORDER_UNLOCKED_FIRST = "unlocked-first"
+ORDERS = [
+    (ORDER_ORIGINAL, _("Original order")),
+    (ORDER_UNLOCKED_FIRST, _("Unlocked first")),
+]
+VALID_ORDERS = [slug for slug, _label in ORDERS]
+
+# The `unofficial` parameter: unofficial achievements are listed only when it is SHOW.
+SHOW_UNOFFICIAL = "1"
+HIDE_UNOFFICIAL = "0"
+VALID_UNOFFICIAL = [HIDE_UNOFFICIAL, SHOW_UNOFFICIAL]
+
 # A set with no achievement is empty under every unlock filter.
 EMPTY_TITLES = {
     FILTER_ALL: _("No achievements yet"),
     FILTER_UNLOCKED: _("No achievements unlocked yet"),
     FILTER_LOCKED: _("Every achievement unlocked"),
 }
+
+
+class AchievementView(NamedTuple):
+    """How the achievements tab lists each set: which unlock state, in which order, and whether
+    the unofficial achievements show."""
+
+    filter: str = FILTER_ALL
+    order: str = ORDER_ORIGINAL
+    unofficial: bool = False
+
+    def query(self, **changes):
+        """The tab's query string for this view with `changes` applied."""
+        view = self._replace(**changes)
+        if view.unofficial:
+            unofficial = SHOW_UNOFFICIAL
+        else:
+            unofficial = HIDE_UNOFFICIAL
+        return urlencode({"filter": view.filter, "order": view.order, "unofficial": unofficial})
+
 
 # The viewer's state on an achievement; an anonymous visitor's rows carry none.
 STATE_HARDCORE = "hardcore"
@@ -143,6 +178,16 @@ def _matches(row, achievement_filter):
         raise ValueError(f"Unknown achievement filter: {achievement_filter}")
 
 
+def _ordered(rows, order):
+    """`rows` in the view's order; unlocked first keeps the original order within each part."""
+    if order == ORDER_ORIGINAL:
+        return rows
+    elif order == ORDER_UNLOCKED_FIRST:
+        return sorted(rows, key=lambda row: row["state"] not in UNLOCKED_STATES)
+    else:
+        raise ValueError(f"Unknown achievement order: {order}")
+
+
 def _official(rows):
     return [row for row in rows if row["achievement"].status == Achievement.STATUS_OFFICIAL]
 
@@ -208,12 +253,16 @@ def opt_in_context(subset, opted_in):
     return {"subset": subset, "opted_in": opted_in}
 
 
-def _set_section(set_game, rows, viewer, achievement_filter, opted_in_ids, discs):
+def _set_section(set_game, rows, viewer, view, opted_in_ids, discs):
     official = _official(rows)
     progress = _progress(set_game, official, viewer)
-    shown = [row for row in rows if _matches(row, achievement_filter)]
-    if rows:
-        empty_title = EMPTY_TITLES[achievement_filter]
+    if view.unofficial:
+        listed = rows
+    else:
+        listed = official
+    shown = _ordered([row for row in listed if _matches(row, view.filter)], view.order)
+    if listed:
+        empty_title = EMPTY_TITLES[view.filter]
     else:
         empty_title = EMPTY_TITLES[FILTER_ALL]
     if set_game.is_subset:
@@ -251,12 +300,16 @@ def _set_section(set_game, rows, viewer, achievement_filter, opted_in_ids, discs
     }
 
 
-def _achievements_panel(sets, rows_by_set, viewer, achievement_filter):
+def _achievements_panel(sets, rows_by_set, viewer, view):
     opted_in_ids = _opted_in_ids(sets, viewer)
     discs = _discs(sets)
+    rows = [row for set_rows in rows_by_set.values() for row in set_rows]
     return {
-        "achievement_filter": achievement_filter,
-        "filters": FILTERS,
+        "view": view,
+        "filters": [(slug, label, view.query(filter=slug)) for slug, label in FILTERS],
+        "orders": [(slug, label, view.query(order=slug)) for slug, label in ORDERS],
+        "unofficial_count": len(_unofficial(rows)),
+        "unofficial_query": view.query(unofficial=not view.unofficial),
         # The sets share one core game, which a claim covers whole.
         "can_build": may_build(viewer, sets[0]),
         "sets": [
@@ -264,7 +317,7 @@ def _achievements_panel(sets, rows_by_set, viewer, achievement_filter):
                 set_game,
                 rows_by_set[set_game.pk],
                 viewer,
-                achievement_filter,
+                view,
                 opted_in_ids,
                 discs,
             )
@@ -303,12 +356,12 @@ def _frame(game, viewer, tab):
     }
 
 
-def panel_context(game, viewer, tab, achievement_filter):
-    """One tab of the core `game`'s page, for its HTMX swap; `achievement_filter` applies to
-    achievements."""
+def panel_context(game, viewer, tab, view):
+    """One tab of the core `game`'s page, for its HTMX swap; the `AchievementView` `view`
+    applies to achievements."""
     sets = game_sets(game)
     if tab == TAB_ACHIEVEMENTS:
-        panel = _achievements_panel(sets, _rows_by_set(sets, viewer), viewer, achievement_filter)
+        panel = _achievements_panel(sets, _rows_by_set(sets, viewer), viewer, view)
     elif tab == TAB_LEADERBOARDS:
         panel = _leaderboards_panel(sets)
     elif tab == TAB_PLAYERS:
@@ -326,7 +379,7 @@ def game_context(game, viewer):
     official = _official(rows_by_set[game.pk])
     return {
         **_frame(game, viewer, TAB_ACHIEVEMENTS),
-        **_achievements_panel(sets, rows_by_set, viewer, FILTER_ALL),
+        **_achievements_panel(sets, rows_by_set, viewer, AchievementView()),
         "icon_url": versioned_game_icon_path(game),
         "official_achievements": len(official),
         "official_points": sum(row["achievement"].points for row in official),
