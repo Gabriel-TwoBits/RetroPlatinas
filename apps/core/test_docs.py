@@ -19,6 +19,7 @@ PLAYSTATION_RA_ID = 12
 # Each page's title in English and in Brazilian Portuguese.
 TITLES = {
     DOCS: ("Documentation", "Documentação"),
+    "/docs/why-retroplatinas/": ("Why RetroPlatinas exists", "Por que o RetroPlatinas existe"),
     "/docs/getting-started/": ("How to start playing", "Como começar a jogar"),
     "/docs/creating-achievements/": ("Creating achievements", "Criando conquistas"),
     "/docs/statuses-and-contributing/": (
@@ -266,3 +267,41 @@ def test_faq_names_a_subset_left_off_as_a_reason_an_achievement_did_not_unlock(
     start = article.index(heading)
     reasons = article[start : article.index("</ul>", start)]
     assert reason in reasons
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("language", "phrases"),
+    [
+        (
+            "en",
+            [
+                "It is not here to replace it.",
+                "</span>The core set is the game's 100%",
+                "Side quests, secrets and extra items are usually part of a game's 100%",
+                "beating a boss without dying",
+                "finishing Zelda with only the three starting hearts",
+            ],
+        ),
+        (
+            "pt-br",
+            [
+                "Ele não está aqui para substituí-lo.",
+                "</span>O set principal é o 100% do jogo",
+                "Missões secundárias, segredos e itens extras costumam fazer parte",
+                "derrotar um chefe sem morrer",
+                "zerar o Zelda só com os três corações iniciais",
+            ],
+        ),
+    ],
+)
+def test_why_page_explains_the_philosophy(client, language, phrases):
+    body = client.get("/docs/why-retroplatinas/", HTTP_ACCEPT_LANGUAGE=language).content.decode()
+    article = _article(body)
+    for phrase in phrases:
+        assert phrase in article
+
+
+@pytest.mark.django_db
+def test_why_page_comes_first_in_the_docs(client):
+    assert DOC_PAGES[0].slug == "why-retroplatinas"

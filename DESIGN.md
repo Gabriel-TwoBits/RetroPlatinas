@@ -310,8 +310,9 @@ field, a full-width `danger` *Delete my account for good*, and *Keep my account*
 queries: only official achievements count, inactive accounts are left out, and a hardcore
 unlock's softcore twin is not counted again.
 
-- **Hero strip** — headline, sub, a `font-data` status line and the dual CTA, over a `border-line2`
-  rule. One strip, never a full-height hero.
+- **Hero strip** — headline, sub, a `brand` link to *Why RetroPlatinas exists* (the first docs
+  page), a `font-data` status line and the dual CTA, over a `border-line2` rule. One strip, never
+  a full-height hero.
 - **Changelog entry** — a `font-data` category label in its colour + title + body, as a ruled row.
   The new-set entry shows only once a set has an official achievement.
 - **Set card** — a game object, so it is filled (`bg-surface`). One per core game with an

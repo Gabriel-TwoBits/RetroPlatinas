@@ -420,6 +420,7 @@ def test_hero_says_the_core_set_is_the_normal_100_and_challenges_are_opt_in(clie
     assert "core set is its normal 100%" in hero
     assert "without walls of missables and grinds" in hero
     assert "Each one stays off until you turn it on." in hero
+    assert '<a href="/docs/why-retroplatinas/"' in hero
 
 
 @pytest.mark.django_db
@@ -431,6 +432,7 @@ def test_hero_is_translated_to_brazilian_portuguese(client):
     assert "Sets de conquistas retrô que qualquer um pode começar." in hero
     assert "o 100% normal dele" in hero
     assert "Cada um fica desligado até você ligar." in hero
+    assert "Por que o RetroPlatinas existe →</a>" in hero
 
 
 @pytest.mark.django_db

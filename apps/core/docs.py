@@ -45,6 +45,11 @@ class DocPage:
 
 DOC_PAGES = (
     DocPage(
+        "why-retroplatinas",
+        _("Why RetroPlatinas exists"),
+        _("Not to replace RetroAchievements, but to try a different way of designing sets."),
+    ),
+    DocPage(
         GETTING_STARTED,
         _("How to start playing"),
         _("Create an account, point DuckStation at this site, log in and play the core set."),

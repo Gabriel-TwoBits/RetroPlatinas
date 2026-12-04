@@ -1,0 +1,26 @@
+{% extends "docs/layout.html" %}
+{% load i18n %}
+
+{% block doc_intro %}{% trans "RetroPlatinas builds on RetroAchievements: the same protocol, the same emulators, the same way of writing conditions. It is not here to replace it. It exists to try a different philosophy for designing a game's achievements." %}{% endblock %}
+
+{% block doc_body %}
+  <div class="mt-8">
+    {% trans "The core set is the game's 100%" as core_title %}
+    {% include "components/section-heading.html" with title=core_title %}
+    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "A game's core set covers everything the game itself asks of you to reach 100%: the story, the stages, the collectibles. Optional content counts too. Side quests, secrets and extra items are usually part of a game's 100%, so they belong in the core set. Unlocking every official achievement of the core set in hardcore earns the platinum." %}</p>
+  </div>
+
+  <div class="mt-10">
+    {% include "components/section-heading.html" with title=_("Challenges live in subsets") accent="brand2" %}
+    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "A challenge is a goal the game never sets: a rule you add on top of it. Challenges go in subsets, which stay off until you turn them on." %}</p>
+    <ul class="mt-3">
+      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "A bonus subset holds challenges taken on while playing normally, alongside the core set: beating a boss without dying, clearing a stage without taking damage." %}</li>
+      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "A challenge subset holds a whole playthrough under its own rule: finishing Zelda with only the three starting hearts, never picking up another, or finishing a game under a tight speedrun time." %}</li>
+    </ul>
+  </div>
+
+  <div class="mt-10">
+    {% include "components/section-heading.html" with title=_("Why split them") accent="gold" %}
+    <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "So anyone can start a game's set and reach its platinum by playing the game to its 100%. Whoever wants more difficulty still has it, in subsets that stay out of the way until turned on." %}</p>
+  </div>
+{% endblock %}

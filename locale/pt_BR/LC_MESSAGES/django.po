@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 14:39-0300\n"
+"POT-Creation-Date: 2026-12-04 15:27-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -158,7 +158,7 @@ msgid "Softcore"
 msgstr "Softcore"
 
 #: apps/accounts/profile.py:359 apps/achievements/forms.py:48
-#: templates/games/detail.html:27
+#: templates/games/detail.html:28
 msgid "Points"
 msgstr "Pontos"
 
@@ -522,7 +522,7 @@ msgstr "revisões de conquista"
 #: templates/accounts/partials/identity-header.html:58
 #: templates/accounts/partials/sec-recent-unlocks.html:15
 #: templates/feed/partials/feed-list.html:14
-#: templates/games/partials/achievement-row.html:18 templates/home.html:146
+#: templates/games/partials/achievement-row.html:18 templates/home.html:147
 #: templates/tickets/detail.html:21
 msgid "hardcore"
 msgstr "hardcore"
@@ -542,7 +542,7 @@ msgstr "desbloqueios de usuário"
 #: apps/achievements/models.py:420
 #: templates/accounts/partials/identity-header.html:58
 #: templates/accounts/partials/sec-recent-unlocks.html:15
-#: templates/games/partials/achievement-row.html:18 templates/home.html:146
+#: templates/games/partials/achievement-row.html:18 templates/home.html:147
 #: templates/tickets/detail.html:21
 msgid "softcore"
 msgstr "softcore"
@@ -819,11 +819,23 @@ msgstr "comentários"
 msgid "Too many comments in a row. Wait a few minutes."
 msgstr "Muitos comentários seguidos. Espere alguns minutos."
 
-#: apps/core/docs.py:49 templates/home.html:109
+#: apps/core/docs.py:49 templates/home.html:20
+msgid "Why RetroPlatinas exists"
+msgstr "Por que o RetroPlatinas existe"
+
+#: apps/core/docs.py:50
+msgid ""
+"Not to replace RetroAchievements, but to try a different way of designing "
+"sets."
+msgstr ""
+"Não para substituir o RetroAchievements, mas para propor outro jeito de "
+"montar os sets."
+
+#: apps/core/docs.py:54 templates/home.html:110
 msgid "How to start playing"
 msgstr "Como começar a jogar"
 
-#: apps/core/docs.py:50
+#: apps/core/docs.py:55
 msgid ""
 "Create an account, point DuckStation at this site, log in and play the core "
 "set."
@@ -831,11 +843,11 @@ msgstr ""
 "Crie uma conta, aponte o DuckStation para este site, entre e jogue o set "
 "principal."
 
-#: apps/core/docs.py:55
+#: apps/core/docs.py:60
 msgid "Creating achievements"
 msgstr "Criando conquistas"
 
-#: apps/core/docs.py:57
+#: apps/core/docs.py:62
 msgid ""
 "Choose the set an achievement belongs in, write its condition, test it "
 "unofficial and make it official."
@@ -843,11 +855,11 @@ msgstr ""
 "Escolha o set da conquista, escreva a condição, teste como não oficial e "
 "depois torne oficial."
 
-#: apps/core/docs.py:63
+#: apps/core/docs.py:68
 msgid "Statuses, sets and contributing"
 msgstr "Status, sets e como contribuir"
 
-#: apps/core/docs.py:65
+#: apps/core/docs.py:70
 msgid ""
 "What official and unofficial mean, how a core set and its subsets fit "
 "together, and how code notes help."
@@ -855,21 +867,21 @@ msgstr ""
 "O que significam oficial e não oficial, como o set principal e os subsets se "
 "encaixam e como as anotações de código ajudam."
 
-#: apps/core/docs.py:72
+#: apps/core/docs.py:77
 msgid "Leaderboards and rich presence"
 msgstr "Placares e rich presence"
 
-#: apps/core/docs.py:73
+#: apps/core/docs.py:78
 msgid "How scores and times are ranked, and what the playing-now line shows."
 msgstr ""
 "Como as pontuações e os tempos são ordenados e o que aparece na linha "
 "“jogando agora”."
 
-#: apps/core/docs.py:77
+#: apps/core/docs.py:82
 msgid "Frequently asked questions"
 msgstr "Perguntas frequentes"
 
-#: apps/core/docs.py:79
+#: apps/core/docs.py:84
 msgid ""
 "Supported discs, subsets and the platinum, achievements that did not unlock, "
 "hardcore and softcore."
@@ -1880,7 +1892,7 @@ msgstr "Deixar de seguir"
 #: templates/accounts/partials/panel-overview.html:14
 #: templates/accounts/partials/ranking-board.html:39
 #: templates/accounts/partials/sec-heat.html:11
-#: templates/games/partials/panel-achievements.html:38 templates/home.html:76
+#: templates/games/partials/panel-achievements.html:38 templates/home.html:77
 #, python-format
 msgid "%(shown)s pt"
 msgid_plural "%(shown)s pts"
@@ -1922,7 +1934,7 @@ msgstr "#%(rank)s de %(players)s"
 msgid "unranked"
 msgstr "sem ranking"
 
-#: templates/accounts/partials/identity-header.html:47 templates/home.html:132
+#: templates/accounts/partials/identity-header.html:47 templates/home.html:133
 msgid "Playing now"
 msgstr "Jogando agora"
 
@@ -2015,7 +2027,7 @@ msgstr[1] "%(shown)s jogadores no ranking"
 
 #: templates/accounts/partials/ranking-board.html:34
 #: templates/games/partials/panel-achievements.html:37
-#: templates/games/partials/results.html:21 templates/home.html:75
+#: templates/games/partials/results.html:21 templates/home.html:76
 #, python-format
 msgid "%(shown)s achievement"
 msgid_plural "%(shown)s achievements"
@@ -2054,7 +2066,7 @@ msgid "Platinums & awards"
 msgstr "Platinas & prêmios"
 
 #: templates/accounts/partials/sec-completion.html:7
-#: templates/games/detail.html:23 templates/home.html:6
+#: templates/games/detail.html:24 templates/home.html:6
 msgid "Achievements"
 msgstr "Conquistas"
 
@@ -2078,7 +2090,7 @@ msgstr[1] "%(points)s pts"
 
 #: templates/accounts/partials/sec-recent-unlocks.html:22
 #: templates/accounts/partials/sec-recent-unlocks.html:24
-#: templates/feed/partials/feed-list.html:24 templates/home.html:175
+#: templates/feed/partials/feed-list.html:24 templates/home.html:176
 msgid "No unlocks yet"
 msgstr "Nenhum desbloqueio ainda"
 
@@ -2304,7 +2316,7 @@ msgstr[1] ""
 "Jogadores ordenados pelos pontos das conquistas oficiais. Atualiza a cada "
 "%(minutes)s minutos."
 
-#: templates/accounts/register.html:8 templates/home.html:24
+#: templates/accounts/register.html:8 templates/home.html:25
 msgid "Create account"
 msgstr "Criar conta"
 
@@ -2468,7 +2480,7 @@ msgstr "Revisar emblemas"
 
 #: templates/achievements/badges-confirm.html:9
 #: templates/achievements/badges.html:4 templates/achievements/badges.html:10
-#: templates/games/detail.html:43
+#: templates/games/detail.html:44
 msgid "Badges"
 msgstr "Emblemas"
 
@@ -2564,7 +2576,7 @@ msgstr "Voltar às anotações de código"
 #: templates/achievements/code-notes.html:4
 #: templates/achievements/code-notes.html:10
 #: templates/docs/statuses-and-contributing.html:68
-#: templates/games/detail.html:45
+#: templates/games/detail.html:46
 msgid "Code notes"
 msgstr "Anotações de código"
 
@@ -2656,7 +2668,7 @@ msgid "Players of the game"
 msgstr "Jogadores do jogo"
 
 #: templates/achievements/edit.html:4 templates/achievements/edit.html:9
-#: templates/games/detail.html:40
+#: templates/games/detail.html:41
 msgid "New achievement"
 msgstr "Nova conquista"
 
@@ -3743,7 +3755,7 @@ msgstr ""
 "fazendo no jogo."
 
 #: templates/docs/leaderboards-and-rich-presence.html:8
-#: templates/games/detail.html:54
+#: templates/games/detail.html:55
 msgid "Leaderboards"
 msgstr "Placares"
 
@@ -3943,7 +3955,7 @@ msgstr ""
 msgid "Which set an achievement belongs in →"
 msgstr "Em qual set uma conquista entra →"
 
-#: templates/docs/statuses-and-contributing.html:40 templates/home.html:89
+#: templates/docs/statuses-and-contributing.html:40 templates/home.html:90
 msgid "How to contribute"
 msgstr "Como contribuir"
 
@@ -3961,7 +3973,7 @@ msgstr ""
 "colaboradores aceitos por ele e pela equipe, e a própria equipe podem "
 "adicionar conquistas ao jogo ou torná-las oficiais."
 
-#: templates/docs/statuses-and-contributing.html:45 templates/home.html:95
+#: templates/docs/statuses-and-contributing.html:45 templates/home.html:96
 msgid "Apply to be a developer →"
 msgstr "Candidate-se a desenvolvedor →"
 
@@ -4040,6 +4052,83 @@ msgstr ""
 "RetroAchievements e descrevem outra região ou revisão do jogo. Confira cada "
 "endereço no jogo antes de confiar nele."
 
+#: templates/docs/why-retroplatinas.html:4
+msgid ""
+"RetroPlatinas builds on RetroAchievements: the same protocol, the same "
+"emulators, the same way of writing conditions. It is not here to replace it. "
+"It exists to try a different philosophy for designing a game's achievements."
+msgstr ""
+"O RetroPlatinas se baseia no RetroAchievements: o mesmo protocolo, os mesmos "
+"emuladores, o mesmo jeito de escrever as condições. Ele não está aqui para "
+"substituí-lo. Ele existe para propor outra filosofia na hora de criar as "
+"conquistas de um jogo."
+
+#: templates/docs/why-retroplatinas.html:8
+#, python-format
+msgid "The core set is the game's 100%%"
+msgstr "O set principal é o 100%% do jogo"
+
+#: templates/docs/why-retroplatinas.html:10
+#, python-format
+msgid ""
+"A game's core set covers everything the game itself asks of you to reach "
+"100%%: the story, the stages, the collectibles. Optional content counts too. "
+"Side quests, secrets and extra items are usually part of a game's 100%%, so "
+"they belong in the core set. Unlocking every official achievement of the "
+"core set in hardcore earns the platinum."
+msgstr ""
+"O set principal de um jogo cobre tudo o que o próprio jogo pede para chegar "
+"aos 100%%: a história, as fases, os colecionáveis. O conteúdo opcional "
+"também entra. Missões secundárias, segredos e itens extras costumam fazer "
+"parte dos 100%% do jogo, então ficam no set principal. Desbloquear no "
+"hardcore todas as conquistas oficiais do set principal dá a platina."
+
+#: templates/docs/why-retroplatinas.html:14
+msgid "Challenges live in subsets"
+msgstr "Os desafios ficam nos subsets"
+
+#: templates/docs/why-retroplatinas.html:15
+msgid ""
+"A challenge is a goal the game never sets: a rule you add on top of it. "
+"Challenges go in subsets, which stay off until you turn them on."
+msgstr ""
+"Um desafio é uma meta que o jogo nunca pede: uma regra que você coloca por "
+"cima dele. Os desafios ficam em subsets, que ficam desligados até você ligar."
+
+#: templates/docs/why-retroplatinas.html:17
+msgid ""
+"A bonus subset holds challenges taken on while playing normally, alongside "
+"the core set: beating a boss without dying, clearing a stage without taking "
+"damage."
+msgstr ""
+"Um subset bônus guarda desafios feitos jogando normalmente, junto com o set "
+"principal: derrotar um chefe sem morrer, passar uma fase sem tomar dano."
+
+#: templates/docs/why-retroplatinas.html:18
+msgid ""
+"A challenge subset holds a whole playthrough under its own rule: finishing "
+"Zelda with only the three starting hearts, never picking up another, or "
+"finishing a game under a tight speedrun time."
+msgstr ""
+"Um subset de desafio guarda uma partida inteira com uma regra própria: zerar "
+"o Zelda só com os três corações iniciais, sem pegar nenhum a mais, ou zerar "
+"um jogo abaixo de um tempo de speedrun apertado."
+
+#: templates/docs/why-retroplatinas.html:23
+msgid "Why split them"
+msgstr "Por que separar"
+
+#: templates/docs/why-retroplatinas.html:24
+#, python-format
+msgid ""
+"So anyone can start a game's set and reach its platinum by playing the game "
+"to its 100%%. Whoever wants more difficulty still has it, in subsets that "
+"stay out of the way until turned on."
+msgstr ""
+"Para que qualquer pessoa possa começar o set de um jogo e chegar à platina "
+"jogando o jogo até os 100%%. Quem quer mais dificuldade continua tendo, em "
+"subsets que não atrapalham até serem ligados."
+
 #: templates/feed/feed.html:12
 #, python-format
 msgid ""
@@ -4071,7 +4160,7 @@ msgstr[1] ""
 msgid "Feed filter"
 msgstr "Filtro do feed"
 
-#: templates/feed/partials/feed-list.html:10 templates/home.html:168
+#: templates/feed/partials/feed-list.html:10 templates/home.html:169
 msgid "unlocked"
 msgstr "desbloqueou"
 
@@ -4092,20 +4181,20 @@ msgstr "Siga jogadores pelo perfil deles e os desbloqueios vão aparecer aqui."
 msgid "Find players in the ranking →"
 msgstr "Encontre jogadores no ranking →"
 
-#: templates/feed/partials/feed-list.html:24 templates/home.html:175
+#: templates/feed/partials/feed-list.html:24 templates/home.html:176
 msgid "As soon as someone plays, their unlocks show up here."
 msgstr "Assim que alguém jogar, os desbloqueios vão aparecer aqui."
 
-#: templates/feed/partials/feed-list.html:24 templates/home.html:175
+#: templates/feed/partials/feed-list.html:24 templates/home.html:176
 msgid "Be the first to play →"
 msgstr "Seja o primeiro a jogar →"
 
-#: templates/games/detail.html:47 templates/games/subset-new.html:4
+#: templates/games/detail.html:48 templates/games/subset-new.html:4
 #: templates/games/subset-new.html:9
 msgid "New subset"
 msgstr "Novo subset"
 
-#: templates/games/detail.html:58
+#: templates/games/detail.html:59
 msgid "Recent players"
 msgstr "Jogadores recentes"
 
@@ -4225,11 +4314,11 @@ msgstr "Nenhum jogo encontrado com esses filtros"
 msgid "Clear the filters →"
 msgstr "Limpar os filtros →"
 
-#: templates/games/partials/results.html:33 templates/home.html:83
+#: templates/games/partials/results.html:33 templates/home.html:84
 msgid "No official sets yet"
 msgstr "Nenhum set oficial ainda"
 
-#: templates/games/partials/results.html:33 templates/home.html:83
+#: templates/games/partials/results.html:33 templates/home.html:84
 msgid "A game shows up here as soon as it has an official achievement."
 msgstr "Um jogo aparece aqui assim que tiver uma conquista oficial."
 
@@ -4270,43 +4359,43 @@ msgstr ""
 "Terminar sem morrer, vencer chefes sem levar dano e outros desafios ficam em "
 "subsets. Cada um fica desligado até você ligar."
 
-#: templates/home.html:20
+#: templates/home.html:21
 msgid "New project · under construction"
 msgstr "Projeto novo · em construção"
 
-#: templates/home.html:21
+#: templates/home.html:22
 msgid "We're new. Every number on this page is real, however small."
 msgstr "Somos novos. Todo número desta página é real, por menor que seja."
 
-#: templates/home.html:25
+#: templates/home.html:26
 msgid "See the games"
 msgstr "Ver os jogos"
 
-#: templates/home.html:36
+#: templates/home.html:37
 msgid "What's new"
 msgstr "Novidades"
 
-#: templates/home.html:40
+#: templates/home.html:41
 msgid "New set"
 msgstr "Novo set"
 
-#: templates/home.html:41
+#: templates/home.html:42
 msgid "First set: Crash Bandicoot (PS1)"
 msgstr "Primeiro set: Crash Bandicoot (PS1)"
 
-#: templates/home.html:42
+#: templates/home.html:43
 msgid "Our first set, with hardcore and softcore seals."
 msgstr "Nosso primeiro set, com selos hardcore e softcore."
 
-#: templates/home.html:46 templates/home.html:51
+#: templates/home.html:47 templates/home.html:52
 msgid "Platform"
 msgstr "Plataforma"
 
-#: templates/home.html:47
+#: templates/home.html:48
 msgid "Core set and opt-in subsets"
 msgstr "Set principal e subsets opcionais"
 
-#: templates/home.html:48
+#: templates/home.html:49
 msgid ""
 "The platinum is the core set in hardcore. Challenges are subsets you turn on "
 "in the game page, each with its own seal."
@@ -4314,11 +4403,11 @@ msgstr ""
 "A platina é o set principal em hardcore. Os desafios são subsets que você "
 "liga na página do jogo, cada um com o próprio selo."
 
-#: templates/home.html:52
+#: templates/home.html:53
 msgid "Hardcore & softcore"
 msgstr "Hardcore & softcore"
 
-#: templates/home.html:53
+#: templates/home.html:54
 msgid ""
 "Unlocks without save states get the hardcore seal, shown apart from softcore "
 "ones."
@@ -4326,41 +4415,41 @@ msgstr ""
 "Desbloqueios sem save state ganham o selo hardcore e aparecem separados dos "
 "softcore."
 
-#: templates/home.html:56
+#: templates/home.html:57
 msgid "Community"
 msgstr "Comunidade"
 
-#: templates/home.html:57
+#: templates/home.html:58
 msgid "Open source on GitHub"
 msgstr "Código aberto no GitHub"
 
-#: templates/home.html:58
+#: templates/home.html:59
 msgid "RetroPlatinas is AGPL-3.0. Issues and roadmap are public."
 msgstr "O RetroPlatinas é AGPL-3.0. Issues e roadmap são públicos."
 
-#: templates/home.html:64
+#: templates/home.html:65
 msgid "Available sets"
 msgstr "Sets disponíveis"
 
-#: templates/home.html:77
+#: templates/home.html:78
 #, python-format
 msgid "%(shown)s player"
 msgid_plural "%(shown)s players"
 msgstr[0] "%(shown)s jogador"
 msgstr[1] "%(shown)s jogadores"
 
-#: templates/home.html:78
+#: templates/home.html:79
 #, python-format
 msgid "%(shown)s subset"
 msgid_plural "%(shown)s subsets"
 msgstr[0] "%(shown)s subset"
 msgstr[1] "%(shown)s subsets"
 
-#: templates/home.html:92
+#: templates/home.html:93
 msgid "Write achievements"
 msgstr "Escreva conquistas"
 
-#: templates/home.html:93
+#: templates/home.html:94
 msgid ""
 "Put what the game asks of every player in its core set, and the challenges "
 "in a subset. Approved developers write achievements, test them unofficial "
@@ -4370,75 +4459,75 @@ msgstr ""
 "num subset. Desenvolvedores aprovados escrevem as conquistas, testam como "
 "não oficiais e depois tornam oficiais."
 
-#: templates/home.html:94
+#: templates/home.html:95
 msgid "How to write achievements →"
 msgstr "Como escrever conquistas →"
 
-#: templates/home.html:98
+#: templates/home.html:99
 msgid "Contribute code"
 msgstr "Contribuir com código"
 
-#: templates/home.html:99
+#: templates/home.html:100
 msgid "AGPL-3.0 on GitHub. Bugs, features and roadmap are open."
 msgstr "AGPL-3.0 no GitHub. Bugs, features e roadmap são abertos."
 
-#: templates/home.html:100
+#: templates/home.html:101
 msgid "See the repository →"
 msgstr "Ver o repositório →"
 
-#: templates/home.html:111
+#: templates/home.html:112
 msgid "Get a compatible emulator (DuckStation)"
 msgstr "Baixe um emulador compatível (DuckStation)"
 
-#: templates/home.html:112
+#: templates/home.html:113
 msgid "Create your account and sign in from the emulator"
 msgstr "Crie sua conta e entre pelo emulador"
 
-#: templates/home.html:113
+#: templates/home.html:114
 msgid "Load the game and start unlocking"
 msgstr "Carregue o jogo e comece a desbloquear"
 
-#: templates/home.html:115
+#: templates/home.html:116
 msgid "The core set loads on its own. Subsets wait until you turn them on."
 msgstr ""
 "O set principal carrega sozinho. Os subsets ficam esperando você ligar."
 
-#: templates/home.html:116
+#: templates/home.html:117
 msgid "For now, PlayStation (PS1) only. More consoles as sets arrive."
 msgstr ""
 "Por enquanto, só PlayStation (PS1). Mais consoles vêm conforme os sets "
 "chegarem."
 
-#: templates/home.html:117
+#: templates/home.html:118
 msgid "Step-by-step guide →"
 msgstr "Guia passo a passo →"
 
-#: templates/home.html:121
+#: templates/home.html:122
 msgid "The project in numbers"
 msgstr "O projeto em números"
 
-#: templates/home.html:153
+#: templates/home.html:154
 #, python-format
 msgid "%(total)s playing in all"
 msgstr "%(total)s jogando no total"
 
-#: templates/home.html:161
+#: templates/home.html:162
 msgid "Recent activity"
 msgstr "Atividade recente"
 
-#: templates/home.html:171
+#: templates/home.html:172
 msgid "HC"
 msgstr "HC"
 
-#: templates/home.html:181
+#: templates/home.html:182
 msgid "Open source"
 msgstr "Código aberto"
 
-#: templates/home.html:185
+#: templates/home.html:186
 msgid "Repository on GitHub"
 msgstr "Repositório no GitHub"
 
-#: templates/home.html:190
+#: templates/home.html:191
 msgid "Licensed under AGPL-3.0"
 msgstr "Licenciado sob a AGPL-3.0"
 
