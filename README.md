@@ -440,6 +440,11 @@ podman-compose down -v        # stop AND delete volumes (full reset)
 `compose.prod.yml` runs the site on one host that no one reaches directly: a Cloudflare Tunnel
 (the `tunnel` service) carries every request to `web`, and no service publishes a port.
 
+- **Host user:** run it as a dedicated user without `sudo`, whose home no other user reads, so a
+  container escape lands in an account that holds nothing else. Rootless podman needs the user's
+  `/etc/subuid` and `/etc/subgid` ranges (`useradd` allocates them); `loginctl enable-linger
+  <user>` keeps its services running without a login, and `systemctl --user enable
+  podman-restart.service` brings the containers back at boot.
 - **Settings:** copy `.env.prod.example` to `.env` beside `compose.prod.yml` and fill in every
   line; the compose file refuses to start with one missing. The database and the cache live in
   podman volumes; `DATA_DIR` holds the uploads (`media/`) and the `backup` service's daily
