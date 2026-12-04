@@ -92,6 +92,10 @@ the achievements, games and subsets that hold them.
 - **Privacy and terms:** `/privacy/` and `/terms/` (linked in the footer, accepted at sign-up)
   name `PRIVACY_CONTACT_EMAIL` as the address for data requests. Production refuses to start
   without it; never commit a real address.
+- **Resetting progress:** *Reset the progress of an achievement or a set* on the profile's edit
+  page picks a game among those the player unlocked in (each subset on its own), then one of its
+  unlocked achievements or the whole set; after a confirmation page the unlocks go in both modes
+  and the player's points are recounted. Leaderboard entries and play records stay.
 - **Deleting an account:** *Delete my account* on the profile's edit page asks for the password,
   then deletes the player's unlocks, leaderboard entries, comments, tickets, set requests,
   developer applications, game claims, follows, notifications and play records and wipes the

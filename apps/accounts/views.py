@@ -23,6 +23,7 @@ from apps.accounts.forms import (
 from apps.accounts.friends import follow_context, friends_context
 from apps.accounts.models import Friendship
 from apps.accounts.profile import VALID_TABS, profile_context
+from apps.accounts.progress_reset import ResetProgressForm
 from apps.accounts.ranking import BOARD_CACHE_MINUTES, MODE_HARDCORE, VALID_MODES, board_html
 from apps.accounts.throttling import email_allowed
 from apps.accounts.verification import (
@@ -212,6 +213,54 @@ def delete_account(request, username):
             request,
             "accounts/delete-account.html",
             {"form": form, "profile_user": profile_user},
+        )
+
+
+def _owner(request, username):
+    profile_user = get_object_or_404(User, username=username)
+    if request.user.pk != profile_user.pk:
+        raise PermissionDenied("Only the owner resets their progress.")
+    else:
+        return profile_user
+
+
+@login_required
+@require_safe
+def reset_progress(request, username):
+    """Picks what to reset: a set, then one of its achievements or all of them. HTMX swaps the
+    second select in when the set changes."""
+    profile_user = _owner(request, username)
+    form = ResetProgressForm(profile_user, request.GET or None)
+    return render(
+        request,
+        "accounts/reset-progress.html",
+        {"profile_user": profile_user, "form": form, "chosen_set": form.chosen_set()},
+    )
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def reset_progress_confirm(request, username):
+    """Asks before a reset (GET) and makes it (POST); a target the player has no unlock of 404s."""
+    profile_user = _owner(request, username)
+    data = request.POST if request.method == "POST" else request.GET
+    form = ResetProgressForm(profile_user, data)
+    if not form.is_valid():
+        raise Http404("Nothing of yours to reset")
+    elif request.method == "POST":
+        form.reset()
+        messages.success(request, gettext("Your progress was reset."))
+        return redirect("reset_progress", username=profile_user.username)
+    else:
+        return render(
+            request,
+            "accounts/reset-progress-confirm.html",
+            {
+                "profile_user": profile_user,
+                "game": form.cleaned_data["game"],
+                "achievement": form.cleaned_data["achievement"],
+                "achievement_count": form.achievement_count(),
+            },
         )
 
 

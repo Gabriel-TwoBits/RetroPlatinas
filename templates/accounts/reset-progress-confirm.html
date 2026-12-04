@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Reset progress" %} · RetroPlatinas{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-sm px-4 py-10">
+  <h1 class="border-b border-line2 pb-3 font-display text-2xl font-bold text-txt">{% trans "Reset progress" %}</h1>
+  {% if achievement %}
+    <p class="mt-6 text-sm leading-relaxed text-txt-muted">{% blocktrans with title=achievement.display_title %}This deletes your unlock of “{{ title }}”, in hardcore and softcore, and takes its points out of your totals.{% endblocktrans %}</p>
+  {% else %}
+    <p class="mt-6 text-sm leading-relaxed text-txt-muted">
+      {% if game.is_subset %}
+        {% blocktrans count count=achievement_count with game_title=game.core_game.title set_title=game.set_title %}This deletes your unlock of {{ count }} achievement in the {{ set_title }} subset of {{ game_title }}, in hardcore and softcore, and takes its points out of your totals.{% plural %}This deletes your unlocks of {{ count }} achievements in the {{ set_title }} subset of {{ game_title }}, in hardcore and softcore, and takes their points out of your totals.{% endblocktrans %}
+      {% else %}
+        {% blocktrans count count=achievement_count with game_title=game.title %}This deletes your unlock of {{ count }} achievement in {{ game_title }}, in hardcore and softcore, and takes its points out of your totals.{% plural %}This deletes your unlocks of {{ count }} achievements in {{ game_title }}, in hardcore and softcore, and takes their points out of your totals.{% endblocktrans %}
+      {% endif %}
+    </p>
+  {% endif %}
+  <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "This cannot be undone: to get them back you unlock them again in the game." %}</p>
+  <form method="post" action="{% url 'reset_progress_confirm' profile_user.username %}" class="mt-6">
+    {% csrf_token %}
+    <input type="hidden" name="game" value="{{ game.pk }}">
+    {% if achievement %}<input type="hidden" name="achievement" value="{{ achievement.pk }}">{% endif %}
+    <button type="submit" class="w-full rounded-tile bg-danger px-4 py-2.5 font-display text-sm font-bold text-bg">{% trans "Reset for good" %}</button>
+  </form>
+  <div class="mt-6 border-t border-line pt-4 text-sm">
+    <a href="{% url 'reset_progress' profile_user.username %}?game={{ game.pk }}" class="text-brand">{% trans "Keep my progress" %}</a>
+  </div>
+</div>
+{% endblock %}

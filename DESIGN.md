@@ -284,10 +284,24 @@ is one-way: following someone does not make them follow back.
   *softcore* alone, or *hardcore · softcore*); the most recent follow first, active users only,
   unpaginated. Each list falls back to `empty-state.html`.
 
+### Reset progress
+
+`/users/<username>/reset-progress/`, the owner only, linked in `danger` under a hairline at the
+bottom of *Edit profile* as *Reset the progress of an achievement or a set*, above *Delete my
+account*. The auth-page shape: one muted line on what goes and what stays, then two `.rp-form`
+selects, never a list, so the page stays one screen however many games the player has. *Game*
+offers each set the player unlocked in (by its core game's title with its console, the core set
+before its subsets, a subset named after its game); choosing one swaps in (HTMX, `hx-select` of
+`#reset-target`, the URL pushed as `?game=`) *Achievement*: *All achievements (whole set)* first,
+then the set's unlocked achievements, and an outlined `danger` *Continue*. Without JavaScript a
+*Choose* button submits the first select. `empty-state.html` when nothing is unlocked.
+*Continue* leads to `/users/<username>/reset-progress/confirm/?game=[&achievement=]`: what goes,
+that it cannot be undone, a full-width `danger` *Reset for good*, and *Keep my progress* under a
+hairline. A set or achievement the player has no unlock of answers 404.
+
 ### Delete account
 
-`/users/<username>/delete/`, the owner only, linked in `danger` under a hairline at the bottom of
-*Edit profile*. The auth-page shape: two muted lines on what goes and what stays, the password
+`/users/<username>/delete/`, the owner only, linked in `danger` at the bottom of *Edit profile*. The auth-page shape: two muted lines on what goes and what stays, the password
 field, a full-width `danger` *Delete my account for good*, and *Keep my account* under a hairline.
 
 ## Home landing page

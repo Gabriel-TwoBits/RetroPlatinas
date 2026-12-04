@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 12:02-0300\n"
+"POT-Creation-Date: 2026-12-04 13:47-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -158,73 +158,99 @@ msgstr ""
 msgid "Points"
 msgstr ""
 
-#: apps/accounts/views.py:100
+#: apps/accounts/progress_reset.py:25 templates/components/set-chip.html:7
+#, python-format
+msgid "%(name)s subset"
+msgstr ""
+
+#: apps/accounts/progress_reset.py:49
+#: templates/accounts/partials/sec-completion.html:5
+msgid "Game"
+msgstr ""
+
+#: apps/accounts/progress_reset.py:51
+msgid "Achievement"
+msgstr ""
+
+#: apps/accounts/progress_reset.py:59
+msgid "Choose a game"
+msgstr ""
+
+#: apps/accounts/progress_reset.py:63
+msgid "All achievements (whole set)"
+msgstr ""
+
+#: apps/accounts/views.py:101
 msgid "Email confirmed. Log in to start."
 msgstr ""
 
-#: apps/accounts/views.py:165
+#: apps/accounts/views.py:166
 msgid "You cannot follow yourself."
 msgstr ""
 
-#: apps/accounts/views.py:208
+#: apps/accounts/views.py:209
 msgid "Your account was deleted."
 msgstr ""
 
-#: apps/accounts/views.py:229
+#: apps/accounts/views.py:252
+msgid "Your progress was reset."
+msgstr ""
+
+#: apps/accounts/views.py:278
 msgid "Unknown ranking mode"
 msgstr ""
 
-#: apps/achievements/admin.py:28
+#: apps/achievements/admin.py:33
 msgid "Locked badge"
 msgstr ""
 
-#: apps/achievements/admin.py:28
+#: apps/achievements/admin.py:33
 msgid "Badge"
 msgstr ""
 
-#: apps/achievements/admin.py:57 apps/achievements/models.py:204
+#: apps/achievements/admin.py:78 apps/achievements/models.py:204
 #: apps/achievements/models.py:282 apps/claims/models.py:97
 #: apps/developers/models.py:29
 msgid "status"
 msgstr ""
 
-#: apps/achievements/admin.py:63 apps/achievements/admin.py:125
+#: apps/achievements/admin.py:84 apps/achievements/admin.py:149
 #: apps/achievements/models.py:130
 msgid "badge"
 msgstr ""
 
-#: apps/achievements/admin.py:67
+#: apps/achievements/admin.py:88
 msgid "badge preview"
 msgstr ""
 
-#: apps/achievements/admin.py:71 apps/games/admin.py:104
+#: apps/achievements/admin.py:92 apps/games/admin.py:122
 #: apps/images/tests.py:392
 msgid "Available after saving."
 msgstr ""
 
-#: apps/achievements/admin.py:79
+#: apps/achievements/admin.py:100
 msgid "Make selected achievements official"
 msgstr ""
 
-#: apps/achievements/admin.py:83
+#: apps/achievements/admin.py:104
 #, python-format
 msgid "%(count)d achievement made official."
 msgid_plural "%(count)d achievements made official."
 msgstr[0] ""
 msgstr[1] ""
 
-#: apps/achievements/admin.py:87
+#: apps/achievements/admin.py:108
 msgid "Make selected achievements unofficial"
 msgstr ""
 
-#: apps/achievements/admin.py:92
+#: apps/achievements/admin.py:113
 #, python-format
 msgid "%(count)d achievement made unofficial."
 msgid_plural "%(count)d achievements made unofficial."
 msgstr[0] ""
 msgstr[1] ""
 
-#: apps/achievements/admin.py:129 apps/achievements/models.py:197
+#: apps/achievements/admin.py:153 apps/achievements/models.py:197
 #: apps/achievements/models.py:278
 msgid "badge name"
 msgstr ""
@@ -947,23 +973,23 @@ msgstr ""
 msgid "Your application was sent. Staff will review it."
 msgstr ""
 
-#: apps/games/admin.py:15
+#: apps/games/admin.py:19
 msgid "Game icon"
 msgstr ""
 
-#: apps/games/admin.py:68 apps/games/models.py:365
+#: apps/games/admin.py:72 apps/games/models.py:365
 msgid "subset"
 msgstr ""
 
-#: apps/games/admin.py:69
+#: apps/games/admin.py:73
 msgid "subsets"
 msgstr ""
 
-#: apps/games/admin.py:96 apps/games/models.py:91
+#: apps/games/admin.py:114 apps/games/models.py:91
 msgid "icon"
 msgstr ""
 
-#: apps/games/admin.py:100
+#: apps/games/admin.py:118
 msgid "icon preview"
 msgstr ""
 
@@ -1203,7 +1229,7 @@ msgstr ""
 msgid "No achievements yet"
 msgstr ""
 
-#: apps/games/page.py:50
+#: apps/games/page.py:50 templates/accounts/reset-progress.html:34
 msgid "No achievements unlocked yet"
 msgstr ""
 
@@ -1651,7 +1677,7 @@ msgstr ""
 
 #: templates/accounts/delete-account.html:4
 #: templates/accounts/delete-account.html:8
-#: templates/accounts/profile-edit.html:18
+#: templates/accounts/profile-edit.html:21
 msgid "Delete my account"
 msgstr ""
 
@@ -1944,10 +1970,6 @@ msgstr ""
 msgid "Platinums & awards"
 msgstr ""
 
-#: templates/accounts/partials/sec-completion.html:5
-msgid "Game"
-msgstr ""
-
 #: templates/accounts/partials/sec-completion.html:8
 msgid "Completion"
 msgstr ""
@@ -2146,6 +2168,10 @@ msgstr ""
 msgid "Back to your profile"
 msgstr ""
 
+#: templates/accounts/profile-edit.html:18
+msgid "Reset the progress of an achievement or a set"
+msgstr ""
+
 #: templates/accounts/profile.html:29
 msgid "Overview"
 msgstr ""
@@ -2193,6 +2219,76 @@ msgstr ""
 
 #: templates/accounts/register.html:16
 msgid "Already have an account?"
+msgstr ""
+
+#: templates/accounts/reset-progress-confirm.html:4
+#: templates/accounts/reset-progress-confirm.html:8
+#: templates/accounts/reset-progress.html:4
+#: templates/accounts/reset-progress.html:8
+msgid "Reset progress"
+msgstr ""
+
+#: templates/accounts/reset-progress-confirm.html:10
+#, python-format
+msgid ""
+"This deletes your unlock of “%(title)s”, in hardcore and softcore, and takes "
+"its points out of your totals."
+msgstr ""
+
+#: templates/accounts/reset-progress-confirm.html:14
+#, python-format
+msgid ""
+"This deletes your unlock of %(count)s achievement in the %(set_title)s "
+"subset of %(game_title)s, in hardcore and softcore, and takes its points out "
+"of your totals."
+msgid_plural ""
+"This deletes your unlocks of %(count)s achievements in the %(set_title)s "
+"subset of %(game_title)s, in hardcore and softcore, and takes their points "
+"out of your totals."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/accounts/reset-progress-confirm.html:16
+#, python-format
+msgid ""
+"This deletes your unlock of %(count)s achievement in %(game_title)s, in "
+"hardcore and softcore, and takes its points out of your totals."
+msgid_plural ""
+"This deletes your unlocks of %(count)s achievements in %(game_title)s, in "
+"hardcore and softcore, and takes their points out of your totals."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/accounts/reset-progress-confirm.html:20
+msgid ""
+"This cannot be undone: to get them back you unlock them again in the game."
+msgstr ""
+
+#: templates/accounts/reset-progress-confirm.html:25
+msgid "Reset for good"
+msgstr ""
+
+#: templates/accounts/reset-progress-confirm.html:28
+msgid "Keep my progress"
+msgstr ""
+
+#: templates/accounts/reset-progress.html:9
+msgid ""
+"Choose a game, then one of its achievements or the whole set. Resetting "
+"deletes the unlocks in hardcore and softcore and takes their points out of "
+"your totals. Your leaderboard entries and play time stay."
+msgstr ""
+
+#: templates/accounts/reset-progress.html:18
+msgid "Choose"
+msgstr ""
+
+#: templates/accounts/reset-progress.html:28
+msgid "Continue"
+msgstr ""
+
+#: templates/accounts/reset-progress.html:40
+msgid "Back to editing your profile"
 msgstr ""
 
 #: templates/accounts/verify-email-email.txt:3
@@ -2618,11 +2714,6 @@ msgstr ""
 
 #: templates/components/logo.html:10
 msgid "RetroPlatinas"
-msgstr ""
-
-#: templates/components/set-chip.html:7
-#, python-format
-msgid "%(name)s subset"
 msgstr ""
 
 #: templates/components/site-menu.html:7

@@ -63,6 +63,12 @@ urlpatterns = [
     path("users/<str:username>/", views.user_detail, name="user_detail"),
     path("users/<str:username>/edit/", views.edit_profile, name="edit_profile"),
     path("users/<str:username>/delete/", views.delete_account, name="delete_account"),
+    path("users/<str:username>/reset-progress/", views.reset_progress, name="reset_progress"),
+    path(
+        "users/<str:username>/reset-progress/confirm/",
+        views.reset_progress_confirm,
+        name="reset_progress_confirm",
+    ),
     path("users/<str:username>/friends/", views.user_friends, name="user_friends"),
     path("users/<str:username>/follow/", views.follow, name="user_follow"),
     path("users/<str:username>/unfollow/", views.unfollow, name="user_unfollow"),
