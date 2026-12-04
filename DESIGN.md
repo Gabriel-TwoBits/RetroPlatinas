@@ -369,9 +369,12 @@ links to the full guide.
 ## Game page
 
 `/games/<id>/` (`templates/games/detail.html`), built by `apps/games/page.py`; an unknown game
-answers 404. Every game title on the home, the profile and the games list links here.
+answers 404. Every game title on the home, the profile and the games list links here. From `lg`
+the page splits in two: the header (with the set request and the claim) is the left third, the
+tabs the right two thirds, so the achievement rows stay a readable width; the comments run the
+full width under both. Below `lg` they stack.
 
-- **Header** — a ruled section: the icon through the `/Images/` route (a game object, so it sits
+- **Header** — a ruled section (unruled from `lg`, where it is a column): the icon through the `/Images/` route (a game object, so it sits
   on `bg-surface`), title, console tag and name, then the core set's official achievements and
   their points side by side split by a vertical hairline, and the description (escaped, line
   breaks kept). Unofficial achievements never count. Outlined buttons under it: *New achievement*
