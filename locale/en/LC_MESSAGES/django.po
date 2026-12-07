@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 15:27-0300\n"
+"POT-Creation-Date: 2026-12-07 10:50-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -16,43 +16,43 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/forms.py:21
+#: apps/accounts/forms.py:24
 msgid "I am 13 or older and accept the Terms of use and the Privacy policy."
 msgstr ""
 
-#: apps/accounts/forms.py:32
+#: apps/accounts/forms.py:35
 msgid "This username is reserved."
 msgstr ""
 
-#: apps/accounts/forms.py:53
+#: apps/accounts/forms.py:56
 msgid "Too many failed sign-ins. Try again in a few minutes."
 msgstr ""
 
-#: apps/accounts/forms.py:54
+#: apps/accounts/forms.py:57
 msgid "Confirm your email to log in. Open the link we sent you."
 msgstr ""
 
-#: apps/accounts/forms.py:72
+#: apps/accounts/forms.py:76
 msgid "Too many wrong passwords. Try again in a few minutes."
 msgstr ""
 
-#: apps/accounts/forms.py:73
+#: apps/accounts/forms.py:77
 msgid "Too many emails were asked for. Try again in an hour."
 msgstr ""
 
-#: apps/accounts/forms.py:78
+#: apps/accounts/forms.py:82
 msgid "Your password"
 msgstr ""
 
-#: apps/accounts/forms.py:92
+#: apps/accounts/forms.py:96
 msgid "The password is not right."
 msgstr ""
 
-#: apps/accounts/forms.py:129
+#: apps/accounts/forms.py:136
 msgid "Email"
 msgstr ""
 
-#: apps/accounts/forms.py:149
+#: apps/accounts/forms.py:156
 #, python-format
 msgid "Shown on your profile, up to %(limit)s characters."
 msgstr ""
@@ -180,23 +180,23 @@ msgstr ""
 msgid "All achievements (whole set)"
 msgstr ""
 
-#: apps/accounts/views.py:101
+#: apps/accounts/views.py:115
 msgid "Email confirmed. Log in to start."
 msgstr ""
 
-#: apps/accounts/views.py:166
+#: apps/accounts/views.py:180
 msgid "You cannot follow yourself."
 msgstr ""
 
-#: apps/accounts/views.py:209
+#: apps/accounts/views.py:225
 msgid "Your account was deleted."
 msgstr ""
 
-#: apps/accounts/views.py:252
+#: apps/accounts/views.py:276
 msgid "Your progress was reset."
 msgstr ""
 
-#: apps/accounts/views.py:278
+#: apps/accounts/views.py:302
 msgid "Unknown ranking mode"
 msgstr ""
 
@@ -919,15 +919,15 @@ msgctxt "feed filter"
 msgid "Friends"
 msgstr ""
 
-#: apps/core/views.py:51
+#: apps/core/views.py:52
 msgid "Privacy policy"
 msgstr ""
 
-#: apps/core/views.py:61
+#: apps/core/views.py:62
 msgid "Terms of use"
 msgstr ""
 
-#: apps/core/views.py:77
+#: apps/core/views.py:78
 msgid "Unknown feed filter"
 msgstr ""
 
@@ -4147,55 +4147,63 @@ msgid ""
 "block password guessing, and the records the anti-cheat checks flag."
 msgstr ""
 
-#: templates/legal/privacy.html:22
+#: templates/legal/privacy.html:18
+msgid ""
+"Server logs: for each page you open and each request your emulator makes, "
+"your network address, your username when you are logged in, the address "
+"asked for and the name of your browser or emulator. They are kept for 90 "
+"days, to investigate attacks, abuse and errors."
+msgstr ""
+
+#: templates/legal/privacy.html:23
 msgid "Why we use it"
 msgstr ""
 
-#: templates/legal/privacy.html:24
+#: templates/legal/privacy.html:25
 msgid ""
 "To run the service you signed up for: your account, your progress, the "
 "rankings and the sets (LGPD art. 7, V)."
 msgstr ""
 
-#: templates/legal/privacy.html:25
+#: templates/legal/privacy.html:26
 msgid ""
-"To keep the site safe and the rankings fair: login limits and the anti-cheat "
-"checks (legitimate interest, LGPD art. 7, IX)."
+"To keep the site safe and the rankings fair: login limits, the server logs "
+"and the anti-cheat checks (legitimate interest, LGPD art. 7, IX)."
 msgstr ""
 
-#: templates/legal/privacy.html:26
+#: templates/legal/privacy.html:27
 msgid ""
 "Your email only confirms your account and resets your password. We send no "
 "newsletters or advertising."
 msgstr ""
 
-#: templates/legal/privacy.html:31
+#: templates/legal/privacy.html:32
 msgid "What is public"
 msgstr ""
 
-#: templates/legal/privacy.html:32
+#: templates/legal/privacy.html:33
 msgid ""
 "Your profile is public: your username, bio, avatar, points, rank, unlocks, "
 "recent games and the players you follow, as are your comments and "
 "contributions. Your email address and password are never shown."
 msgstr ""
 
-#: templates/legal/privacy.html:36
+#: templates/legal/privacy.html:37
 msgid "Who else sees it"
 msgstr ""
 
-#: templates/legal/privacy.html:37
+#: templates/legal/privacy.html:38
 msgid ""
 "We do not sell or rent personal data. Only the providers the site needs to "
 "work handle it on our behalf: the server hosting and the service that sends "
 "our emails."
 msgstr ""
 
-#: templates/legal/privacy.html:41
+#: templates/legal/privacy.html:42
 msgid "How long we keep it"
 msgstr ""
 
-#: templates/legal/privacy.html:42
+#: templates/legal/privacy.html:43
 msgid ""
 "As long as your account exists. When you delete it, your unlocks, points, "
 "leaderboard entries, comments, tickets, set requests, developer "
@@ -4205,60 +4213,66 @@ msgid ""
 "Terms of use)."
 msgstr ""
 
-#: templates/legal/privacy.html:46
+#: templates/legal/privacy.html:44
+msgid ""
+"Server logs are the exception: they are deleted 90 days after they are "
+"written, whether or not your account still exists."
+msgstr ""
+
+#: templates/legal/privacy.html:48
 msgid "Your rights"
 msgstr ""
 
-#: templates/legal/privacy.html:47
+#: templates/legal/privacy.html:49
 msgid ""
 "The LGPD (art. 18) gives you the right to confirm we process your data, to "
 "access, correct, delete and port it, and to know who it is shared with."
 msgstr ""
 
-#: templates/legal/privacy.html:49
+#: templates/legal/privacy.html:51
 msgid ""
 "Your profile shows your data, and you can correct your bio on its edit page. "
 "Staff correct anything else on request."
 msgstr ""
 
-#: templates/legal/privacy.html:50
+#: templates/legal/privacy.html:52
 msgid "Delete your account yourself from your profile's edit page."
 msgstr ""
 
-#: templates/legal/privacy.html:51
+#: templates/legal/privacy.html:53
 #, python-format
 msgid ""
 "For a copy of your data or any other request, write to <a href=\"mailto:"
 "%(contact_email)s\" class=\"text-brand\">%(contact_email)s</a>."
 msgstr ""
 
-#: templates/legal/privacy.html:56
+#: templates/legal/privacy.html:58
 msgid "Cookies"
 msgstr ""
 
-#: templates/legal/privacy.html:57
+#: templates/legal/privacy.html:59
 msgid ""
 "Only the cookies the site needs: one that keeps you logged in, one that "
 "protects forms against forgery and one that remembers the language you "
 "chose. No analytics, no advertising, no tracking."
 msgstr ""
 
-#: templates/legal/privacy.html:61
+#: templates/legal/privacy.html:63
 msgid "Children"
 msgstr ""
 
-#: templates/legal/privacy.html:62
+#: templates/legal/privacy.html:64
 msgid ""
 "Accounts are for people aged 13 or older. From 13 to 17, with the knowledge "
 "of a parent or guardian. If we learn an account belongs to someone under 13, "
 "we delete it."
 msgstr ""
 
-#: templates/legal/privacy.html:66
+#: templates/legal/privacy.html:68
 msgid "Changes"
 msgstr ""
 
-#: templates/legal/privacy.html:67
+#: templates/legal/privacy.html:69
 msgid ""
 "When this policy changes in substance, the date at the top of this page "
 "changes."

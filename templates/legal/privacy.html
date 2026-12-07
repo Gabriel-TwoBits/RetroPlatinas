@@ -15,6 +15,7 @@
     <li class="border-t border-line py-3 first:border-t-0">{% trans "Play: what the emulator reports while you play. That covers the achievements you unlock and in which mode, leaderboard entries, the games you play, your play time and the rich presence line." %}</li>
     <li class="border-t border-line py-3 first:border-t-0">{% trans "Contributions: the achievements, code notes, leaderboards, comments, tickets and developer applications you write, and the sets you request." %}</li>
     <li class="border-t border-line py-3 first:border-t-0">{% trans "Security: the network address of a failed login, kept for 15 minutes to block password guessing, and the records the anti-cheat checks flag." %}</li>
+    <li class="border-t border-line py-3 first:border-t-0">{% trans "Server logs: for each page you open and each request your emulator makes, your network address, your username when you are logged in, the address asked for and the name of your browser or emulator. They are kept for 90 days, to investigate attacks, abuse and errors." %}</li>
   </ul>
 </section>
 
@@ -22,7 +23,7 @@
   {% include "components/section-heading.html" with title=_("Why we use it") %}
   <ul class="mt-1">
     <li class="border-t border-line py-3 first:border-t-0">{% trans "To run the service you signed up for: your account, your progress, the rankings and the sets (LGPD art. 7, V)." %}</li>
-    <li class="border-t border-line py-3 first:border-t-0">{% trans "To keep the site safe and the rankings fair: login limits and the anti-cheat checks (legitimate interest, LGPD art. 7, IX)." %}</li>
+    <li class="border-t border-line py-3 first:border-t-0">{% trans "To keep the site safe and the rankings fair: login limits, the server logs and the anti-cheat checks (legitimate interest, LGPD art. 7, IX)." %}</li>
     <li class="border-t border-line py-3 first:border-t-0">{% trans "Your email only confirms your account and resets your password. We send no newsletters or advertising." %}</li>
   </ul>
 </section>
@@ -40,6 +41,7 @@
 <section>
   {% include "components/section-heading.html" with title=_("How long we keep it") %}
   <p class="mt-3">{% trans "As long as your account exists. When you delete it, your unlocks, points, leaderboard entries, comments, tickets, set requests, developer applications, game claims, follows and notifications are deleted and your email, password and bio are wiped. The achievements, code notes and leaderboards you made stay on the site, credited to a deleted user (see the Terms of use)." %}</p>
+  <p class="mt-3">{% trans "Server logs are the exception: they are deleted 90 days after they are written, whether or not your account still exists." %}</p>
 </section>
 
 <section>

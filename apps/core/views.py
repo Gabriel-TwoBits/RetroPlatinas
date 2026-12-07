@@ -24,8 +24,9 @@ from .feed import (
 from .home import home_context
 from .htmx import login_redirect
 
-# The date the privacy policy and the terms of use last changed in substance.
-LEGAL_UPDATED = date(2026, 12, 2)
+# The dates the privacy policy and the terms of use last changed in substance.
+PRIVACY_UPDATED = date(2026, 12, 7)
+TERMS_UPDATED = date(2026, 12, 2)
 
 HEALTH_PROBE_KEY = "core:health-probe"
 
@@ -50,7 +51,7 @@ def privacy(request):
     context = {
         "page_title": gettext("Privacy policy"),
         "contact_email": settings.PRIVACY_CONTACT_EMAIL,
-        "updated": LEGAL_UPDATED,
+        "updated": PRIVACY_UPDATED,
     }
     return render(request, "legal/privacy.html", context)
 
@@ -60,7 +61,7 @@ def terms(request):
     context = {
         "page_title": gettext("Terms of use"),
         "contact_email": settings.PRIVACY_CONTACT_EMAIL,
-        "updated": LEGAL_UPDATED,
+        "updated": TERMS_UPDATED,
     }
     return render(request, "legal/terms.html", context)
 
