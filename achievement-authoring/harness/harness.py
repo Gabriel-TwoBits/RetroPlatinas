@@ -1,7 +1,9 @@
-"""Headless PS1 emulator driven frame by frame, with the repo's rcheevos runtime judging triggers.
+"""Headless emulator (PS1 or SNES) driven frame by frame, with the repo's rcheevos runtime
+judging triggers.
 
     from harness import Btn, Emu
     emu = Emu().load()                 # pcsx_rearmed interpreter, disc from CRASH1_CUE
+    snes = Emu("snes9x").load(rom)     # any other content is passed to load()
     emu.step(600)                      # 600 frames, no input
     emu.step(6, [Btn.START])           # hold START for 6 frames
     emu.u8(0x61994)                    # RA address -> byte of main RAM
@@ -12,13 +14,22 @@ One emulator per process: libretro cores keep global state, and so does the rche
 
 import ctypes
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 
 import provision
 from png import BYTES_PER_PIXEL, write_png
 
-BYTES_PER_MIB = 1024 * 1024
+BYTES_PER_KIB = 1024
+BYTES_PER_MIB = 1024 * BYTES_PER_KIB
 PS1_RAM_BYTES = 2 * BYTES_PER_MIB
+SNES_WRAM_BYTES = 128 * BYTES_PER_KIB
+# RA puts SNES cartridge RAM after the 128 KiB WRAM, up to $09FFFF (rcheevos consoleinfo.c).
+SNES_CARTRIDGE_RAM_START = SNES_WRAM_BYTES
+SNES_CARTRIDGE_RAM_BYTES = 512 * BYTES_PER_KIB
+# libretro.h RETRO_MEMORY_* ids.
+RETRO_MEMORY_SAVE_RAM = 0
+RETRO_MEMORY_SYSTEM_RAM = 2
 MAX_FRAME_WIDTH = 1024
 MAX_FRAME_HEIGHT = 1024
 MAX_FRAMEBUFFER_BYTES = MAX_FRAME_WIDTH * MAX_FRAME_HEIGHT * BYTES_PER_PIXEL
@@ -35,6 +46,7 @@ FRAMES_PER_SECOND = 60  # NTSC
 SECONDS_PER_MINUTE = 60
 DEFAULT_CORE = "pcsx_rearmed"
 SWANSTATION = "swanstation"
+SNES9X = "snes9x"
 SWANSTATION_BIOS_OPTION = "swanstation_BIOS_PathNTSCU"
 
 # pcsx_rearmed's lightrec dynarec is not bit-exact across state loads, so the interpreter is the
@@ -42,14 +54,43 @@ SWANSTATION_BIOS_OPTION = "swanstation_BIOS_PathNTSCU"
 CORE_DEFAULTS = {
     DEFAULT_CORE: {"pcsx_rearmed_drc": "disabled"},
     SWANSTATION: {"swanstation_GPU_Renderer": "Software"},
+    SNES9X: {},
 }
+
+
+@dataclass(frozen=True)
+class Region:
+    """`size` bytes of RA addresses from `ra_start`, backed by a libretro memory."""
+
+    ra_start: int
+    size: int
+    memory_id: int
+
+
+@dataclass(frozen=True)
+class Console:
+    name: str
+    regions: tuple  # of Region, as rcheevos' consoleinfo.c lays out the console's memory
+    main_ram_bytes: int  # the SYSTEM_RAM `read` reaches; the core must expose all of it
+
+
+PS1 = Console("PlayStation", (Region(0, PS1_RAM_BYTES, RETRO_MEMORY_SYSTEM_RAM),), PS1_RAM_BYTES)
+SNES = Console(
+    "Super Nintendo",
+    (
+        Region(0, SNES_WRAM_BYTES, RETRO_MEMORY_SYSTEM_RAM),
+        Region(SNES_CARTRIDGE_RAM_START, SNES_CARTRIDGE_RAM_BYTES, RETRO_MEMORY_SAVE_RAM),
+    ),
+    SNES_WRAM_BYTES,
+)
+CORE_CONSOLES = {DEFAULT_CORE: PS1, SWANSTATION: PS1, SNES9X: SNES}
 
 LOAD_ERRORS = {
     -1: "dlopen of the core failed",
     -2: "the core misses a libretro symbol",
-    -3: "the disc image cannot be opened",
-    -4: "the disc image was read short",
-    -5: "the core rejected the disc",
+    -3: "the content cannot be opened",
+    -4: "the content was read short",
+    -5: "the core rejected the content",
 }
 
 
@@ -141,9 +182,15 @@ class Emu:
             raise RuntimeError("one emulator per process: the core and the shim are process-global")
         _emulator_created = True
         self.core_name = core
+        self.console = CORE_CONSOLES[core]
         self.lib = ctypes.CDLL(str(provision.library()))
         self._declare()
         self.lib.h_set_verbose(int(verbose))
+        for region in self.console.regions:
+            if self.lib.h_map_memory(region.ra_start, region.size, region.memory_id) != 0:
+                raise RuntimeError(f"the shim maps no more regions than {region}")
+            else:
+                continue
         system_dir = provision.SYSTEM_DIR / core
         system_dir.mkdir(parents=True, exist_ok=True)
         # A fresh save dir per process keeps memory cards blank, so every boot is identical.
@@ -153,7 +200,7 @@ class Emu:
         if core == SWANSTATION:
             self.requested_options[SWANSTATION_BIOS_OPTION] = provision.bios_image(system_dir)
         else:
-            pass  # pcsx_rearmed boots with its high-level BIOS emulation.
+            pass  # pcsx_rearmed boots with its high-level BIOS emulation; the SNES needs none.
         for key, value in self.requested_options.items():
             self.lib.h_set_option(key.encode(), value.encode())
         self.frame_hooks = []
@@ -172,6 +219,8 @@ class Emu:
         lib.h_rcheevos_version.restype = ctypes.c_char_p
         lib.h_ram.restype = ctypes.c_void_p
         lib.h_ram_size.restype = ctypes.c_size_t
+        lib.h_map_memory.argtypes = [ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint]
+        lib.h_peek.argtypes = [ctypes.c_uint32]
         lib.h_fps.restype = ctypes.c_double
         lib.h_sample_rate.restype = ctypes.c_double
         lib.h_audio_take.argtypes = [ctypes.c_char_p, ctypes.c_int]
@@ -202,20 +251,27 @@ class Emu:
         lib.h_save_state.argtypes = [ctypes.c_char_p, ctypes.c_size_t]
         lib.h_load_state.argtypes = [ctypes.c_char_p, ctypes.c_size_t]
 
-    def load(self):
-        """Boots the disc named by CRASH1_CUE and checks the requested options took effect."""
-        disc = provision.disc()
+    def load(self, content=None):
+        """Boots `content` (by default the disc named by CRASH1_CUE) and checks the requested
+        options took effect."""
+        if content is None:
+            content = provision.disc()
+        else:
+            pass  # A ROM or disc the caller named.
         core_path = provision.core(self.core_name)
-        result = self.lib.h_load(str(core_path).encode(), str(disc).encode())
+        result = self.lib.h_load(str(core_path).encode(), str(content).encode())
         if result != 0:
             reason = LOAD_ERRORS.get(result, f"unknown error {result}")
-            raise RuntimeError(f"loading {disc} on {self.core_name} failed: {reason}")
+            raise RuntimeError(f"loading {content} on {self.core_name} failed: {reason}")
         undeclared = sorted(set(self.requested_options) - set(self.options()))
         if undeclared:
             raise RuntimeError(f"{self.core_name} does not declare the options {undeclared}")
         size = self.lib.h_ram_size()
-        if not self.lib.h_ram() or size < PS1_RAM_BYTES:
-            raise RuntimeError(f"{self.core_name} exposes no 2 MiB SYSTEM_RAM (size={size})")
+        if not self.lib.h_ram() or size < self.console.main_ram_bytes:
+            raise RuntimeError(
+                f"{self.core_name} exposes {size} bytes of SYSTEM_RAM, not the "
+                f"{self.console.main_ram_bytes} of the {self.console.name}"
+            )
         return self
 
     def options(self):
@@ -274,9 +330,9 @@ class Emu:
         self.run(frames, mask_of(buttons))
 
     def read(self, address, size):
-        """Reads `size` bytes of main RAM at an RA address (0x000000-0x1FFFFF)."""
-        if address < 0 or address + size > PS1_RAM_BYTES:
-            raise IndexError(f"{address:#x}+{size} is outside the 2 MiB main RAM")
+        """Reads `size` bytes of main RAM at an RA address (from 0x000000)."""
+        if address < 0 or address + size > self.console.main_ram_bytes:
+            raise IndexError(f"{address:#x}+{size} is outside the {self.console.name} main RAM")
         # Some cores reallocate RAM on a state load, so the pointer is fetched on every read.
         return ctypes.string_at(self.lib.h_ram() + address, size)
 
@@ -294,8 +350,8 @@ class Emu:
 
     def write_u32(self, address, value):
         """Writes a little-endian word of main RAM (to reach a stage, never to fake an event)."""
-        if address < 0 or address + WORD_BYTES > PS1_RAM_BYTES:
-            raise IndexError(f"{address:#x}+{WORD_BYTES} is outside the 2 MiB main RAM")
+        if address < 0 or address + WORD_BYTES > self.console.main_ram_bytes:
+            raise IndexError(f"{address:#x}+{WORD_BYTES} is outside the {self.console.name} RAM")
         ctypes.memmove(self.lib.h_ram() + address, value.to_bytes(WORD_BYTES, "little"), WORD_BYTES)
 
     def deref(self, pointer_address, *offsets, size=1):

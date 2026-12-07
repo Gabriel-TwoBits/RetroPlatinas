@@ -1,8 +1,9 @@
 """Harness tests: the real disc with every repo achievement, leaderboard and the rich presence
-active, judged by the rcheevos runtime.
+active, judged by the rcheevos runtime; and the SNES boot with RA's memory map.
 
-Skipped (not failed) when CRASH1_CUE is unset or names no file, so the suite stays green without
-the disc. The first run downloads the core, builds the shim and derives the states into the cache.
+Skipped (not failed) when CRASH1_CUE or DKC1_ROM is unset or names no file, so the suite stays
+green without the games. The first run builds the cores and the shim and derives the states into
+the cache.
 """
 
 import subprocess
@@ -18,6 +19,21 @@ from probes import ISLAND_CAM_STATE, LEVEL_ID, LID_TITLE, ON_THE_MAP
 
 SCENARIOS_SCRIPT = provision.HARNESS_DIR / "scenarios.py"
 OUTPUT_TAIL_CHARS = 4000
+# Past the logos, so the game has written its RAM. Run in its own process: one emulator each.
+SNES_BOOT = """
+import provision
+from harness import SNES, SNES_CARTRIDGE_RAM_START, SNES9X, Emu
+
+BOOT_FRAMES = 600
+COMPARED_BYTES = 16
+emu = Emu(SNES9X).load(provision.dkc1_rom())
+emu.step(BOOT_FRAMES)
+assert emu.console is SNES
+peeked = [emu.lib.h_peek(address) for address in range(COMPARED_BYTES)]
+assert peeked == list(emu.read(0, COMPARED_BYTES))
+assert emu.lib.h_peek(SNES_CARTRIDGE_RAM_START) >= 0, "no cartridge RAM at $020000"
+print("OK snes boot:", emu.core_version)
+"""
 
 
 @pytest.fixture
@@ -26,6 +42,28 @@ def disc():
         return provision.disc()
     except provision.MissingInput as missing:
         pytest.skip(str(missing))
+
+
+@pytest.fixture
+def dkc_rom():
+    try:
+        return provision.dkc1_rom()
+    except provision.MissingInput as missing:
+        pytest.skip(str(missing))
+
+
+def test_the_snes_maps_wram_and_cartridge_ram_where_ra_reads_them(dkc_rom):
+    result = subprocess.run(
+        [sys.executable, "-c", SNES_BOOT],
+        cwd=provision.HARNESS_DIR,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    output = (result.stdout + result.stderr)[-OUTPUT_TAIL_CHARS:]
+    assert result.returncode == 0, output
+    assert "OK snes boot:" in result.stdout, output
 
 
 def test_cold_boot_reaches_the_map_without_unlocking_anything(disc):

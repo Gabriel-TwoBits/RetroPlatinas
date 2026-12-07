@@ -1,8 +1,9 @@
-"""Cache layout and everything the harness needs from outside the repo: disc, BIOS, cores, shim.
+"""Cache layout and everything the harness needs from outside the repo: discs and ROMs, BIOS,
+cores, shim.
 
 Nothing here is committed: cores, the compiled shim, states, traces and screenshots all live under
-`.cache/achievement-harness/` (gitignored). The disc and the BIOS are never downloaded; they come
-from the environment (`CRASH1_CUE`, `CRASH1_BIOS_DIR`).
+`.cache/achievement-harness/` (gitignored). Games and the BIOS are never downloaded; they come
+from the environment (`CRASH1_CUE`, `CRASH1_BIOS_DIR`, `DKC1_ROM`).
 """
 
 import os
@@ -26,13 +27,16 @@ LIBRARY = CACHE_DIR / "build" / "libharness.so"
 PLANS_DIR = HARNESS_DIR / "plans"
 
 BUILD_SCRIPT = HARNESS_DIR / "build.sh"
-# Cores built from a pinned upstream commit: the build every committed plan was searched on.
-CORE_BUILD_SCRIPTS = {"pcsx_rearmed": HARNESS_DIR / "build-core.sh"}
+# Cores built by this script from a pinned upstream commit: the build every committed plan was
+# searched on.
+CORE_BUILD_SCRIPT = HARNESS_DIR / "build-core.sh"
+PINNED_CORES = frozenset({"pcsx_rearmed", "snes9x"})
 SHIM_SOURCE = HARNESS_DIR / "src" / "harness.c"
 RCHEEVOS_DIR = REPO_ROOT / "vendor" / "rcheevos"
 RCHEEVOS_COMMIT_FILE = RCHEEVOS_DIR / "UPSTREAM-COMMIT"
 
 DISC_ENV = "CRASH1_CUE"
+DKC1_ROM_ENV = "DKC1_ROM"
 BIOS_DIR_ENV = "CRASH1_BIOS_DIR"
 # The other cores come from the buildbot, which serves only each core's latest nightly.
 CORE_URL = "https://buildbot.libretro.com/nightly/linux/x86_64/latest/{core}_libretro.so.zip"
@@ -52,15 +56,24 @@ class MissingInput(RuntimeError):
     """A file the harness must not download (the disc, a BIOS) is not configured."""
 
 
+def _game_file(env, what):
+    value = os.environ.get(env, "")
+    if not value:
+        raise MissingInput(f"{env} is not set: point it at {what}")
+    elif not Path(value).is_file():
+        raise MissingInput(f"{env}={value} is not a readable file")
+    else:
+        return Path(value)
+
+
 def disc():
     """The Crash Bandicoot (USA) cue sheet named by CRASH1_CUE."""
-    value = os.environ.get(DISC_ENV, "")
-    if not value:
-        raise MissingInput(f"{DISC_ENV} is not set: point it at the Crash Bandicoot (USA) .cue")
-    path = Path(value)
-    if not path.is_file():
-        raise MissingInput(f"{DISC_ENV}={value} is not a readable file")
-    return path
+    return _game_file(DISC_ENV, "the Crash Bandicoot (USA) .cue")
+
+
+def dkc1_rom():
+    """The Donkey Kong Country (USA) (Rev 2) ROM named by DKC1_ROM."""
+    return _game_file(DKC1_ROM_ENV, "the Donkey Kong Country (USA) (Rev 2) ROM")
 
 
 def bios_image(system_dir):
@@ -83,11 +96,12 @@ def bios_image(system_dir):
 
 
 def core(name):
-    """Path to `<name>_libretro.so`: built from its pinned commit (CORE_BUILD_SCRIPTS), else
+    """Path to `<name>_libretro.so`: built from its pinned commit (PINNED_CORES), else
     downloaded from the libretro buildbot on first use."""
-    script = CORE_BUILD_SCRIPTS.get(name)
-    if script is not None:
-        built = subprocess.run(["bash", str(script)], check=True, capture_output=True, text=True)
+    if name in PINNED_CORES:
+        built = subprocess.run(
+            ["bash", str(CORE_BUILD_SCRIPT), name], check=True, capture_output=True, text=True
+        )
         return Path(built.stdout.strip())
     path = CORES_DIR / f"{name}_libretro.so"
     if path.is_file():

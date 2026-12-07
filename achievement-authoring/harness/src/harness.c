@@ -26,7 +26,7 @@
 #define MAX_BYTES_PER_PIXEL 4
 #define MAX_FB_BYTES (MAX_FB_WIDTH * MAX_FB_HEIGHT * MAX_BYTES_PER_PIXEL)
 #define RGB24_BYTES_PER_PIXEL 3
-#define PS1_RA_MAIN_RAM_END 0x200000u
+#define MAX_REGIONS 4
 #define BYTE_BITS 8
 
 #define AV_ENABLE_VIDEO 1
@@ -457,17 +457,58 @@ void h_set_input(uint32_t mask) { input_mask = mask; }
 
 uint64_t h_frame(void) { return frame_counter; }
 
-static uint32_t peek_cb(uint32_t address, uint32_t num_bytes, void *ud) {
-    (void)ud;
-    uint8_t *ram = h_ram();
-    size_t size = h_ram_size();
-    if (!ram || address >= PS1_RA_MAIN_RAM_END || (size_t)address + num_bytes > size) {
-        /* Scratchpad ($200000+) is not exposed by libretro SYSTEM_RAM. */
+/* The console's RA address space, as rcheevos' consoleinfo.c lays it out: each region maps
+ * `limit` bytes from `ra_start` onto a libretro memory (RETRO_MEMORY_*), cut to what the core
+ * exposes. Set from Python before the first frame. */
+typedef struct {
+    uint32_t ra_start;
+    uint32_t limit;
+    unsigned memory_id;
+} region_t;
+
+static region_t regions[MAX_REGIONS];
+static int region_count = 0;
+
+/* Returns 0, or -1 once MAX_REGIONS are mapped. */
+int h_map_memory(uint32_t ra_start, uint32_t limit, unsigned memory_id) {
+    if (region_count >= MAX_REGIONS) {
+        return -1;
+    } else {
+        regions[region_count].ra_start = ra_start;
+        regions[region_count].limit = limit;
+        regions[region_count].memory_id = memory_id;
+        region_count++;
         return 0;
     }
+}
+
+/* The byte at an RA address, or -1 where no region (or no exposed memory) backs it. */
+int h_peek(uint32_t address) {
+    for (int i = 0; i < region_count; i++) {
+        const region_t *region = &regions[i];
+        uint8_t *data = core.get_memory_data(region->memory_id);
+        size_t size = core.get_memory_size(region->memory_id);
+        size_t mapped = size < region->limit ? size : region->limit;
+        if (data && address >= region->ra_start && address - region->ra_start < mapped) {
+            return data[address - region->ra_start];
+        } else {
+            continue;
+        }
+    }
+    return -1;
+}
+
+/* Unmapped bytes (the PS1 scratchpad, absent cartridge RAM) read as 0, as in the emulators. */
+static uint32_t peek_cb(uint32_t address, uint32_t num_bytes, void *ud) {
+    (void)ud;
     uint32_t value = 0;
     for (uint32_t i = 0; i < num_bytes; i++) {
-        value |= (uint32_t)ram[address + i] << (i * BYTE_BITS);
+        int byte = h_peek(address + i);
+        if (byte >= 0) {
+            value |= (uint32_t)byte << (i * BYTE_BITS);
+        } else {
+            continue;
+        }
     }
     return value;
 }

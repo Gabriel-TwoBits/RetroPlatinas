@@ -1,19 +1,24 @@
-# Achievement harness (headless PS1 + real rcheevos)
+# Achievement harness (headless PS1 and SNES + real rcheevos)
 
 A scriptable, headless PlayStation that boots the real *Crash Bandicoot (USA)* disc and evaluates
 the repo's achievement conditions, leaderboards and rich presence script **frame by frame with the
 rcheevos runtime**, the same library DuckStation runs. It exists so a `mem_addr` is proven against
 real game RAM before anyone boots the game by hand: every scenario states which achievements must
 fire and which must not, how every leaderboard attempt it plays must end, and which rich presence
-strings the game must show.
+strings the game must show. The same frontend boots Super Nintendo ROMs on `snes9x`
+(*Donkey Kong Country*), with RA's SNES memory map.
 
 - **Emulation:** a libretro core loaded by a small C frontend (`src/harness.c`), driven from
   Python through `ctypes`. `pcsx_rearmed` (default) runs with its HLE BIOS in interpreter mode,
   which is deterministic, so input plans replay frame-exactly. `swanstation` (a DuckStation fork)
-  needs a real BIOS and is the closest to the user's emulator.
+  needs a real BIOS and is the closest to the user's emulator. `snes9x` runs Super Nintendo ROMs,
+  the core RetroArch players use for the SNES.
 - **Achievements:** the shim is compiled with the repo's `vendor/rcheevos`. After every
-  `retro_run` it calls `rc_runtime_do_frame` with a peek callback that maps RA addresses
-  `$000000-$1FFFFF` onto the 2 MiB main RAM; the scratchpad (`$200000+`) reads as 0. DuckStation's
+  `retro_run` it calls `rc_runtime_do_frame` with a peek callback over the console's RA memory
+  regions (`h_map_memory`, set by `harness.py` from rcheevos' `consoleinfo.c` layout). On the
+  PS1, RA addresses `$000000-$1FFFFF` are the 2 MiB main RAM and the scratchpad (`$200000+`)
+  reads as 0. On the SNES, `$000000-$01FFFF` is the 128 KiB WRAM and cartridge RAM (libretro
+  `SAVE_RAM`) starts at `$020000`, as far as the cartridge has any. DuckStation's
   `rc_client_do_frame` does the same memref update and trigger evaluation per achievement.
   The leaderboards are activated in the same runtime (`rc_runtime_activate_lboard`), which reports
   their `LBOARD_STARTED`/`UPDATED`/`CANCELED`/`TRIGGERED` events with the value, as DuckStation's
@@ -28,20 +33,21 @@ strings the game must show.
 
 The harness runs **inside the project container**, like everything else. Nothing it downloads or
 produces is committed: cores, the compiled shim, states, traces and screenshots live in
-`.cache/achievement-harness/` (gitignored). The disc and the BIOS are never downloaded.
+`.cache/achievement-harness/` (gitignored). Discs, ROMs and the BIOS are never downloaded.
 
 ## Configuration
 
 | Variable | Required | Meaning |
 | --- | --- | --- |
 | `CRASH1_CUE` | yes | Path, inside the container, of the *Crash Bandicoot (USA)* `.cue` (SCUS-94900) |
+| `DKC1_ROM` | for the SNES | Path, inside the container, of the *Donkey Kong Country (USA) (Rev 2)* ROM (v1.2) |
 | `CRASH1_BIOS_DIR` | swanstation only | Directory holding an NTSC-U BIOS (`scph5501.bin`, `scph1001.bin`, `scph7001.bin`, `scph101.bin`, or the PS2 `scph39001.bin`) |
 
 On first use the harness needs network access:
 
-- **pcsx_rearmed** is built by `build-core.sh` from the pinned upstream commit `ff81ed1` (the
-  source tarball checked against its SHA-256) into
-  `.cache/achievement-harness/cores/pcsx_rearmed-ff81ed1_libretro.so`, once. Every committed plan
+- **pcsx_rearmed** and **snes9x** are built by `build-core.sh <core>` from pinned upstream
+  commits, `ff81ed1` and `f79edac` (each source tarball checked against its SHA-256), into
+  `.cache/achievement-harness/cores/<core>-<commit>_libretro.so`, once. Every committed plan
   was searched on that build (`PCSX-ReARMed r26 ff81ed1`), and a plan replays frame-exactly only on
   the build it records (see *Caveats*); the buildbot keeps only the latest nightly, so a download
   would drift. To move to a newer core, change the pin and re-search every plan.
@@ -69,7 +75,9 @@ podman-compose --in-pod=false run --rm --no-deps \
   web python achievement-authoring/harness/scenarios.py all
 ```
 
-Add `-v /path/to/bios:/bios:ro -e CRASH1_BIOS_DIR=/bios` for swanstation. Every command below is
+Add `-v /path/to/bios:/bios:ro -e CRASH1_BIOS_DIR=/bios` for swanstation, and
+`-v /path/to/snes:/snes:ro -e DKC1_ROM="/snes/<the .smc or .sfc>"` for the SNES
+(`Emu("snes9x").load(provision.dkc1_rom())`). Every command below is
 `python achievement-authoring/harness/<script>.py ...` run that way.
 
 | Command | What it does |
