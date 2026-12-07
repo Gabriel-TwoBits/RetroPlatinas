@@ -33,6 +33,7 @@ from apps.accounts.verification import (
     user_from_uid,
 )
 from apps.core import htmx
+from apps.core.logs import security_event
 
 User = get_user_model()
 
@@ -42,6 +43,16 @@ class PasswordChangeView(auth_views.PasswordChangeView):
 
     def get_form_kwargs(self):
         return {**super().get_form_kwargs(), "request": self.request}
+
+    def form_valid(self, form):
+        security_event("password_changed", self.request, user=form.user.get_username())
+        return super().form_valid(form)
+
+
+class PasswordResetConfirmView(auth_views.PasswordResetConfirmView):
+    def form_valid(self, form):
+        security_event("password_reset_completed", self.request, user=form.user.get_username())
+        return super().form_valid(form)
 
 
 def _site_language(code):
@@ -75,6 +86,7 @@ def register(request):
         return render(request, "accounts/register.html", {"form": form})
     elif form.existing_user is not None:
         # The same answer as a new sign-up; the address's owner learns about it by email.
+        security_event("registration_email_taken", request, user=form.existing_user.get_username())
         send_account_exists_email(request, form.existing_user)
         return redirect("verify_email_sent")
     else:
@@ -82,6 +94,7 @@ def register(request):
         user.email_verified = False
         user.language = _site_language(get_language())
         user.save()
+        security_event("account_registered", request, user=user.get_username())
         send_verification_email(request, user)
         return redirect("verify_email_sent")
 
@@ -97,6 +110,7 @@ def verify_email(request, uidb64, token):
     if user is not None and email_verification_token.check_token(user, token):
         user.email_verified = True
         user.save(update_fields=["email_verified"])
+        security_event("email_verified", request, user=user.get_username())
         # No login here: a link someone else sends would sign the reader into their account.
         messages.success(request, gettext("Email confirmed. Log in to start."))
         return redirect("login")
@@ -204,6 +218,8 @@ def delete_account(request, username):
     if request.user.pk != profile_user.pk:
         raise PermissionDenied("Only the owner deletes an account.")
     elif form.is_valid():
+        # Logged first: anonymizing renames the account.
+        security_event("account_deleted", request, user=profile_user.get_username())
         anonymize(profile_user)
         logout(request)
         messages.success(request, gettext("Your account was deleted."))
@@ -248,6 +264,14 @@ def reset_progress_confirm(request, username):
     if not form.is_valid():
         raise Http404("Nothing of yours to reset")
     elif request.method == "POST":
+        achievement = form.cleaned_data["achievement"]
+        security_event(
+            "progress_reset",
+            request,
+            user=profile_user.get_username(),
+            game=form.cleaned_data["game"].pk,
+            achievement=achievement.pk if achievement is not None else None,
+        )
         form.reset()
         messages.success(request, gettext("Your progress was reset."))
         return redirect("reset_progress", username=profile_user.username)

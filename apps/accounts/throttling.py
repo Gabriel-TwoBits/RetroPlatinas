@@ -2,11 +2,13 @@
 network alone, and per username alone."""
 
 import ipaddress
+import logging
 from datetime import timedelta
 
 from django.core.cache import cache
 
 from apps.core.cache import count_in_window
+from apps.core.logs import security_event
 
 LOGIN_FAILURE_LIMIT = 5
 LOGIN_FAILURE_WINDOW = timedelta(minutes=15)
@@ -104,19 +106,27 @@ def email_allowed(request, email):
     sent_to_recipient = count_in_window(
         EMAILS_PER_RECIPIENT_KEY.format(email=email.lower()), EMAIL_WINDOW
     )
-    return (
+    allowed = (
         sent_from_network <= EMAILS_PER_NETWORK_LIMIT
         and sent_to_recipient <= EMAILS_PER_RECIPIENT_LIMIT
     )
+    if not allowed:
+        security_event("email_throttled", request, level=logging.WARNING)
+    else:
+        pass  # Within the limits: the caller sends it.
+    return allowed
 
 
 def password_check_locked(request, user, password):
     """`(locked, right)` for a password typed into a signed-in form, counted with the logins: a
     stolen session must not become a way around the login throttle."""
-    if login_locked(request, user.get_username()):
+    username = user.get_username()
+    if login_locked(request, username):
+        security_event("login_locked", request, level=logging.WARNING, user=username)
         return True, False
     elif user.check_password(password):
         return False, True
     else:
-        record_login_failure(request, user.get_username())
+        record_login_failure(request, username)
+        security_event("password_check_failed", request, level=logging.WARNING, user=username)
         return False, False

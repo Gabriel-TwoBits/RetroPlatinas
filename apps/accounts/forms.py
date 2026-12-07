@@ -1,3 +1,5 @@
+import logging
+
 from django import forms
 from django.contrib.auth.forms import (
     AuthenticationForm,
@@ -12,6 +14,7 @@ from apps.accounts.deletion import DELETED_USERNAME_PREFIX
 from apps.accounts.models import BIO_MAX_LENGTH, User
 from apps.accounts.throttling import email_allowed, login_locked, password_check_locked
 from apps.accounts.verification import unverified_login
+from apps.core.logs import security_event
 
 
 class RegistrationForm(UserCreationForm):
@@ -57,6 +60,7 @@ class LoginForm(AuthenticationForm):
     def clean(self):
         username = self.cleaned_data.get("username")
         if username and login_locked(self.request, username):
+            security_event("login_locked", self.request, level=logging.WARNING, user=username)
             raise ValidationError(self.error_messages["throttled"], code="throttled")
         else:
             pass  # The password check decides.
@@ -119,7 +123,10 @@ class LimitedPasswordResetForm(PasswordResetForm):
     same either way, as it does for an unknown address."""
 
     def save(self, *args, request=None, **kwargs):
-        if email_allowed(request, self.cleaned_data["email"]):
+        email = self.cleaned_data["email"]
+        if email_allowed(request, email):
+            for user in self.get_users(email):
+                security_event("password_reset_requested", request, user=user.get_username())
             super().save(*args, request=request, **kwargs)
         else:
             pass  # Over the limit: nothing is sent, and the page does not say so.

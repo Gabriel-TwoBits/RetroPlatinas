@@ -23,6 +23,7 @@ from apps.anticheat.detection import (
     signature_matches,
 )
 from apps.api.auth import is_expired_token, user_from_token
+from apps.core.logs import log_fields, security_event
 from apps.core.stats import (
     leaderboard_entries,
     official_achievement_count,
@@ -202,10 +203,19 @@ def _authenticate(request):
     if user is not None and user.username == username:
         return user, None
     elif user is not None:
+        # A live token sent under another user's name.
+        security_event(
+            "api_token_rejected",
+            request,
+            level=logging.WARNING,
+            user=username,
+            token_owner=user.username,
+        )
         return None, _INVALID_CREDENTIALS
     elif is_expired_token(username, token):
         return None, _EXPIRED_TOKEN
     else:
+        security_event("api_token_rejected", request, level=logging.WARNING, user=username)
         return None, _INVALID_CREDENTIALS
 
 
@@ -451,9 +461,8 @@ def handle_achievementsets(request):
     served = _served_sets(request, user)
     if served is None:
         logger.info(
-            "achievementsets unknown game hash=%s g=%s",
-            request.POST.get("m", ""),
-            request.POST.get("g", ""),
+            "achievementsets unknown game %s",
+            log_fields(hash=request.POST.get("m", ""), g=request.POST.get("g", "")),
         )
         return _GAME_NOT_FOUND
 

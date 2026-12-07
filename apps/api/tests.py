@@ -166,17 +166,6 @@ def test_handler_exception_answers_retryable_json_and_logs_traceback(client, cap
     assert failures[0].exc_info[0] is RuntimeError
 
 
-@pytest.mark.django_db
-def test_middleware_logs_request_without_credentials(client, caplog):
-    with caplog.at_level(logging.INFO, logger="apps.api"):
-        client.post("/dorequest.php", {"r": "login2", "u": "alice", "p": "secret", "t": "tok"})
-
-    assert any("r=login2" in record.message for record in caplog.records)
-    assert any("u=alice" in record.message for record in caplog.records)
-    assert not any("secret" in record.message for record in caplog.records)
-    assert not any("tok" in record.message for record in caplog.records)
-
-
 # --- login2 ---
 
 

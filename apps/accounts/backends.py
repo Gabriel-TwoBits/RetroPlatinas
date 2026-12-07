@@ -1,7 +1,10 @@
+import logging
+
 from django.contrib.auth.backends import ModelBackend
 from django.core.exceptions import PermissionDenied
 
 from apps.accounts.throttling import clear_login_failures, login_locked, record_login_failure
+from apps.core.logs import security_event
 
 
 class ThrottledModelBackend(ModelBackend):
@@ -12,6 +15,7 @@ class ThrottledModelBackend(ModelBackend):
         if username is None or password is None:
             return super().authenticate(request, username, password, **kwargs)
         elif login_locked(request, username):
+            security_event("login_locked", request, level=logging.WARNING, user=username)
             # Raised, not returned: `authenticate` then tries no other backend.
             raise PermissionDenied
         else:
@@ -19,8 +23,10 @@ class ThrottledModelBackend(ModelBackend):
         user = super().authenticate(request, username, password, **kwargs)
         if user is None:
             record_login_failure(request, username)
+            security_event("login_failed", request, level=logging.WARNING, user=username)
         else:
             clear_login_failures(request, username)
+            security_event("login_succeeded", request, user=user.get_username())
         return user
 
     def user_can_authenticate(self, user):

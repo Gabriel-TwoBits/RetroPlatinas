@@ -36,6 +36,8 @@ MIDDLEWARE = [
     "apps.core.middleware.ClientAddressMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
+    # Below WhiteNoise, which answers static files on its own: those stay out of the access log.
+    "apps.core.middleware.AccessLogMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -43,7 +45,6 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "apps.api.middleware.RequestLogMiddleware",
 ]
 
 ROOT_URLCONF = "retroplatinas.urls"
@@ -130,6 +131,8 @@ DEFAULT_FROM_EMAIL = os.environ.get(
     "DJANGO_DEFAULT_FROM_EMAIL", "RetroPlatinas <noreply@localhost>"
 )
 
+# Everything goes to the console, which the container's log driver keeps (journald in
+# production). apps/core/logs.py names the channels; README.md's "Reading the logs" reads them.
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
@@ -148,5 +151,8 @@ LOGGING = {
     "root": {"handlers": ["console"], "level": "WARNING"},
     "loggers": {
         "apps": {"level": "INFO"},
+        "retroplatinas": {"level": "INFO"},
+        # Its 4xx warnings repeat the access log without the client; server errors stay.
+        "django.request": {"level": "ERROR"},
     },
 }

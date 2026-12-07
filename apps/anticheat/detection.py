@@ -3,10 +3,12 @@ rows for review; none of them bans anyone."""
 
 import hashlib
 import hmac
+import logging
 from datetime import timedelta
 
 from apps.anticheat.models import SuspiciousActivity
 from apps.core.cache import count_in_window
+from apps.core.logs import security_event
 from apps.games.models import PlayerGame
 
 # rc_client sends one awardachievement per unlock; no set is played this fast.
@@ -63,7 +65,16 @@ def signature_matches(expected, received):
 
 
 def flag(user, kind, **detail):
-    return SuspiciousActivity.objects.create(user=user, kind=kind, detail=detail)
+    activity = SuspiciousActivity.objects.create(user=user, kind=kind, detail=detail)
+    security_event(
+        "anticheat_flagged",
+        level=logging.WARNING,
+        user=user.get_username(),
+        kind=kind,
+        activity=activity.pk,
+        **detail,
+    )
+    return activity
 
 
 def flag_invalid_signature(user, action, **detail):

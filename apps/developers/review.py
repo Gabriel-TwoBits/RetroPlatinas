@@ -2,6 +2,7 @@ from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 
+from apps.core.logs import security_event
 from apps.developers.models import DeveloperApplication
 from apps.notifications.emit import notify_application_reviewed, notify_new_application
 
@@ -43,6 +44,12 @@ def review(applications, status, reviewer):
         get_user_model().objects.filter(
             pk__in=[application.user_id for application in pending]
         ).update(is_developer=True)
+        for application in pending:
+            security_event(
+                "developer_role_granted",
+                user=application.user.get_username(),
+                by=reviewer.get_username(),
+            )
     else:
         pass  # A rejection takes no role away: staff revoke one on the user.
     notify_application_reviewed(pending)
