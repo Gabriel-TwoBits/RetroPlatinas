@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 10:50-0300\n"
+"POT-Creation-Date: 2026-12-07 12:04-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -2605,8 +2605,8 @@ msgstr ""
 #: templates/base.html:8
 #, python-format
 msgid ""
-"Retro achievement sets anyone can start. Each game's core set is its normal "
-"100%%, without walls of missables and grinds. Challenges are opt-in subsets."
+"Each game's core set is its normal 100%%, without walls of missables and "
+"grinds. Challenges are opt-in subsets."
 msgstr ""
 
 #: templates/base.html:42
@@ -3894,10 +3894,6 @@ msgstr ""
 
 #: templates/home.html:7
 msgid "Players"
-msgstr ""
-
-#: templates/home.html:17
-msgid "Retro achievement sets anyone can start."
 msgstr ""
 
 #: templates/home.html:18

@@ -416,7 +416,7 @@ def test_hero_says_the_core_set_is_the_normal_100_and_challenges_are_opt_in(clie
 
     assert "<title>RetroPlatinas</title>" in body
     hero = _hero(body)
-    assert "Retro achievement sets anyone can start." in hero
+    assert "anyone can start" not in hero
     assert "core set is its normal 100%" in hero
     assert "without walls of missables and grinds" in hero
     assert "Each one stays off until you turn it on." in hero
@@ -429,7 +429,7 @@ def test_hero_is_translated_to_brazilian_portuguese(client):
 
     assert "<title>RetroPlatinas</title>" in body
     hero = _hero(body)
-    assert "Sets de conquistas retrô que qualquer um pode começar." in hero
+    assert "qualquer um pode começar" not in hero
     assert "o 100% normal dele" in hero
     assert "Cada um fica desligado até você ligar." in hero
     assert "Por que o RetroPlatinas existe →</a>" in hero
@@ -439,14 +439,14 @@ def test_hero_is_translated_to_brazilian_portuguese(client):
 def test_home_describes_the_purpose_to_search_engines(client):
     body = _get(client).content.decode()
 
-    assert '<meta name="description" content="Retro achievement sets anyone can start.' in body
+    assert '<meta name="description" content="Each game\'s core set is its normal 100%' in body
 
 
 @pytest.mark.django_db
 def test_home_describes_the_purpose_to_search_engines_in_brazilian_portuguese(client):
     body = _get(client, "pt-br").content.decode()
 
-    assert '<meta name="description" content="Sets de conquistas retrô que qualquer um' in body
+    assert '<meta name="description" content="O set principal de cada jogo é o 100% normal' in body
 
 
 @pytest.mark.django_db

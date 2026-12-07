@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 10:50-0300\n"
+"POT-Creation-Date: 2026-12-07 12:04-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -2734,14 +2734,12 @@ msgid "Files left out"
 msgstr "Arquivos deixados de fora"
 
 #: templates/base.html:8
-#, python-format
 msgid ""
-"Retro achievement sets anyone can start. Each game's core set is its normal "
-"100%%, without walls of missables and grinds. Challenges are opt-in subsets."
+"Each game's core set is its normal 100%%, without walls of missables and "
+"grinds. Challenges are opt-in subsets."
 msgstr ""
-"Sets de conquistas retrô que qualquer um pode começar. O set principal de "
-"cada jogo é o 100%% normal dele, sem paredões de conquistas perdíveis e de "
-"grind. Os desafios ficam em subsets opcionais."
+"O set principal de cada jogo é o 100%% normal dele, sem paredões de "
+"conquistas perdíveis e de grind. Os desafios ficam em subsets opcionais."
 
 #: templates/base.html:42
 msgid "Menu"
@@ -4338,10 +4336,6 @@ msgstr "Adicionar subset"
 msgid "Players"
 msgstr "Jogadores"
 
-#: templates/home.html:17
-msgid "Retro achievement sets anyone can start."
-msgstr "Sets de conquistas retrô que qualquer um pode começar."
-
 #: templates/home.html:18
 #, python-format
 msgid ""
@@ -5097,6 +5091,9 @@ msgstr "Jogue este jogo para poder reportar problemas nas conquistas dele."
 #: templates/tickets/section.html:31
 msgid "Log in to report a problem"
 msgstr "Entre para reportar um problema"
+
+#~ msgid "Retro achievement sets anyone can start."
+#~ msgstr "Sets de conquistas retrô que qualquer um pode começar."
 
 #~ msgid "Game sections"
 #~ msgstr "Seções do jogo"
