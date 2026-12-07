@@ -1,7 +1,7 @@
 {% extends "docs/layout.html" %}
 {% load i18n %}
 
-{% block doc_intro %}{% trans "RetroPlatinas works with an unmodified DuckStation. Point it at this site, log in and play." %}{% endblock %}
+{% block doc_intro %}{% trans "RetroPlatinas works with an unmodified RetroArch, for PlayStation (PS1) and Super Nintendo (SNES) games. Point it at this site, log in and play." %}{% endblock %}
 
 {% block doc_body %}
   <div class="mt-8">
@@ -17,48 +17,87 @@
         {% endif %}
       </li>
       <li>
-        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">2</span>{% trans "Get DuckStation" %}</h3>
-        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Download DuckStation for your system from its official site and open it once, so it creates its settings file. For now, it is the only emulator we test, for PlayStation (PS1) games." %}</p>
-        <a href="https://www.duckstation.org/" target="_blank" rel="noopener" class="mt-1 inline-block font-data text-xs text-brand">duckstation.org ↗</a>
+        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">2</span>{% trans "Get RetroArch" %}</h3>
+        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Download RetroArch for your system from its official site and open it once, so it creates its settings file. Then, in Main Menu → Online Updater → Core Downloader, download the core of each console you will play: PCSX ReARMed for PlayStation (PS1) and Snes9x for Super Nintendo (SNES)." %}</p>
+        <a href="https://www.retroarch.com/" target="_blank" rel="noopener" class="mt-1 inline-block font-data text-xs text-brand">retroarch.com ↗</a>
       </li>
       <li>
-        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">3</span>{% trans "Point DuckStation at RetroPlatinas" %}</h3>
-        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Close DuckStation and run the script for your system. It finds DuckStation's settings.ini, keeps a backup copy beside it, sets this site as the achievements server and removes the saved login. Otherwise DuckStation would send your RetroAchievements login token to this site." %}</p>
+        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">3</span>{% trans "Point RetroArch at RetroPlatinas" %}</h3>
+        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Close RetroArch and run the script for your system. It finds retroarch.cfg, keeps a backup copy beside it, sets this site as the achievements server, turns achievements on and empties the saved login. Otherwise RetroArch would send your RetroAchievements login token to this site." %}</p>
         <ul class="mt-3 flex flex-col gap-3">
           <li class="text-sm leading-relaxed text-txt-muted">
-            <a href="{% url 'duckstation_setup' 'ps1' %}" download class="font-data text-brand">{% trans "Script for Windows (.ps1)" %}</a>
+            <a href="{% url 'retroarch_setup' 'ps1' %}" download class="font-data text-brand">{% trans "Script for Windows (.ps1)" %}</a>
             <span class="block">{% trans "Right-click the downloaded file and choose Run with PowerShell." %}</span>
           </li>
           <li class="text-sm leading-relaxed text-txt-muted">
-            <a href="{% url 'duckstation_setup' 'sh' %}" download class="font-data text-brand">{% trans "Script for Linux and macOS (.sh)" %}</a>
+            <a href="{% url 'retroarch_setup' 'sh' %}" download class="font-data text-brand">{% trans "Script for Linux and macOS (.sh)" %}</a>
             <span class="block">{% trans "In a terminal, in the folder you saved it to:" %}</span>
-            <code class="mt-1 block font-mono text-txt">sh retroplatinas-duckstation.sh</code>
+            <code class="mt-1 block font-mono text-txt">sh retroplatinas-retroarch.sh</code>
           </li>
         </ul>
         <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Both are plain text. Before running them, open them in a text editor to read what they do, listed step by step at the top. To go back to RetroAchievements, run the script again with -Undo on Windows or --undo on Linux and macOS." %}</p>
         <details class="mt-3 border-t border-line">
           <summary class="cursor-pointer py-3 font-display text-sm font-semibold text-txt">{% trans "Prefer to do it by hand?" %}</summary>
           <ol class="flex list-decimal flex-col gap-2 pl-5 text-sm leading-relaxed text-txt-muted">
-            <li>{% trans "If DuckStation is logged in to RetroAchievements, log out in Settings → Achievements. Then close DuckStation, because it rewrites settings.ini and would undo the change." %}</li>
+            <li>{% trans "Close RetroArch, because it rewrites retroarch.cfg when it closes and would undo the change." %}</li>
             <li>
-              {% trans "Open settings.ini in a text editor and set the server address in the [Cheevos] section (add the section if it isn't there):" %}
-              <pre class="mt-2 overflow-x-auto rounded-card border border-line px-3 py-2 font-mono text-sm text-txt">[Cheevos]
-Host = {{ server_url }}</pre>
+              {% trans "Open retroarch.cfg in a text editor, set the server address and empty the saved login (add the lines that aren't there):" %}
+              <pre class="mt-2 overflow-x-auto rounded-card border border-line px-3 py-2 font-mono text-sm text-txt">cheevos_custom_host = "{{ server_url }}"
+cheevos_enable = "true"
+cheevos_username = ""
+cheevos_password = ""
+cheevos_token = ""</pre>
             </li>
-            <li>{% trans "settings.ini is in DuckStation's user folder. On Windows it is %LOCALAPPDATA%\DuckStation, or Documents\DuckStation if that folder exists. On Linux it is ~/.local/share/duckstation, or $XDG_CONFIG_HOME/duckstation if that variable is set. On macOS it is ~/Library/Application Support/DuckStation. If a settings.ini or a portable.txt sits beside the DuckStation program, that settings.ini is the one it uses." %}</li>
-            <li>{% trans "To go back to RetroAchievements, log out, close DuckStation and delete the Host line." %}</li>
+            <li>{% trans "If a retroarch-keychain.cfg sits beside retroarch.cfg, empty the same three login lines in it too: newer versions of RetroArch keep the login there." %}</li>
+            <li>{% trans "retroarch.cfg is in RetroArch's settings folder. On Windows it sits beside retroarch.exe (C:\RetroArch-Win64 with the installer), or in %APPDATA%. On Linux it is ~/.config/retroarch, or $XDG_CONFIG_HOME/retroarch if that variable is set, and the Flatpak keeps it in ~/.var/app/org.libretro.RetroArch/config/retroarch. On macOS it is ~/Library/Application Support/RetroArch/config." %}</li>
+            <li>{% trans "To go back to RetroAchievements, close RetroArch, empty cheevos_custom_host and log in again with your RetroAchievements account." %}</li>
           </ol>
         </details>
       </li>
       <li>
         <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">4</span>{% trans "Log in from the emulator" %}</h3>
-        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Open DuckStation, go to Settings → Achievements, enable achievements and log in with your RetroPlatinas username and password. DuckStation remembers the login, so you only do this once." %}</p>
+        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Open RetroArch, go to Settings → Achievements, turn Achievements on and fill in your RetroPlatinas username and password. RetroArch logs in when you load a game and remembers the login, so you only do this once." %}</p>
       </li>
       <li>
         <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">5</span>{% trans "Play" %}</h3>
         <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Load a game that has a set. For now, that is Crash Bandicoot (PS1). Its core set loads on its own. Achievements pop up as you unlock them and show up on your profile." %}</p>
       </li>
     </ol>
+  </div>
+
+  <div class="mt-10">
+    {% include "components/section-heading.html" with title=_("Prefer DuckStation?") %}
+    <div class="mt-3">
+      <p class="text-sm leading-relaxed text-txt-muted">{% trans "DuckStation works too, for PlayStation (PS1) games only. Create your account as above, then download DuckStation for your system from its official site and open it once, so it creates its settings file." %}</p>
+      <a href="https://www.duckstation.org/" target="_blank" rel="noopener" class="mt-1 inline-block font-data text-xs text-brand">duckstation.org ↗</a>
+      <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Close DuckStation and run the script for your system. It finds DuckStation's settings.ini, keeps a backup copy beside it, sets this site as the achievements server and removes the saved login. Otherwise DuckStation would send your RetroAchievements login token to this site." %}</p>
+      <ul class="mt-3 flex flex-col gap-3">
+        <li class="text-sm leading-relaxed text-txt-muted">
+          <a href="{% url 'duckstation_setup' 'ps1' %}" download class="font-data text-brand">{% trans "Script for Windows (.ps1)" %}</a>
+          <span class="block">{% trans "Right-click the downloaded file and choose Run with PowerShell." %}</span>
+        </li>
+        <li class="text-sm leading-relaxed text-txt-muted">
+          <a href="{% url 'duckstation_setup' 'sh' %}" download class="font-data text-brand">{% trans "Script for Linux and macOS (.sh)" %}</a>
+          <span class="block">{% trans "In a terminal, in the folder you saved it to:" %}</span>
+          <code class="mt-1 block font-mono text-txt">sh retroplatinas-duckstation.sh</code>
+        </li>
+      </ul>
+      <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Both are plain text. Before running them, open them in a text editor to read what they do, listed step by step at the top. To go back to RetroAchievements, run the script again with -Undo on Windows or --undo on Linux and macOS." %}</p>
+      <details class="mt-3 border-t border-line">
+        <summary class="cursor-pointer py-3 font-display text-sm font-semibold text-txt">{% trans "Prefer to do it by hand?" %}</summary>
+        <ol class="flex list-decimal flex-col gap-2 pl-5 text-sm leading-relaxed text-txt-muted">
+          <li>{% trans "If DuckStation is logged in to RetroAchievements, log out in Settings → Achievements. Then close DuckStation, because it rewrites settings.ini and would undo the change." %}</li>
+          <li>
+            {% trans "Open settings.ini in a text editor and set the server address in the [Cheevos] section (add the section if it isn't there):" %}
+            <pre class="mt-2 overflow-x-auto rounded-card border border-line px-3 py-2 font-mono text-sm text-txt">[Cheevos]
+Host = {{ server_url }}</pre>
+          </li>
+          <li>{% trans "settings.ini is in DuckStation's user folder. On Windows it is %LOCALAPPDATA%\DuckStation, or Documents\DuckStation if that folder exists. On Linux it is ~/.local/share/duckstation, or $XDG_CONFIG_HOME/duckstation if that variable is set. On macOS it is ~/Library/Application Support/DuckStation. If a settings.ini or a portable.txt sits beside the DuckStation program, that settings.ini is the one it uses." %}</li>
+          <li>{% trans "To go back to RetroAchievements, log out, close DuckStation and delete the Host line." %}</li>
+        </ol>
+      </details>
+      <p class="mt-3 text-sm leading-relaxed text-txt-muted">{% trans "Open DuckStation, go to Settings → Achievements, enable achievements and log in with your RetroPlatinas username and password. DuckStation remembers the login, so you only do this once." %}</p>
+    </div>
   </div>
 
   <div class="mt-10">

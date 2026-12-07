@@ -23,5 +23,10 @@ urlpatterns = [
         views.duckstation_setup,
         name="duckstation_setup",
     ),
+    path(
+        "docs/retroarch-setup.<str:kind>",
+        views.retroarch_setup,
+        name="retroarch_setup",
+    ),
     path("docs/<slug:slug>/", views.docs_page, name="docs_page"),
 ]

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 13:35-0300\n"
+"POT-Creation-Date: 2026-12-07 14:37-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -889,11 +889,11 @@ msgstr ""
 "Discos suportados, subsets e platina, conquistas que não desbloquearam, "
 "hardcore e softcore."
 
-#: apps/core/duckstation.py:65
+#: apps/core/duckstation.py:27 apps/core/retroarch.py:27
 msgid "This script runs on Linux and macOS. On Windows, use the .ps1 one."
 msgstr "Este script roda no Linux e no macOS. No Windows, use o .ps1."
 
-#: apps/core/duckstation.py:67
+#: apps/core/duckstation.py:29
 msgid ""
 "DuckStation's settings.ini was not found. Open DuckStation once so it "
 "creates it, then close it and run this script again. Or pass the path to "
@@ -903,7 +903,7 @@ msgstr ""
 "para ele criar o arquivo, feche e rode o script de novo. Ou então passe o "
 "caminho do settings.ini como argumento."
 
-#: apps/core/duckstation.py:72
+#: apps/core/duckstation.py:34
 msgid ""
 "DuckStation is open. Close it and run this script again, because it rewrites "
 "settings.ini."
@@ -911,15 +911,15 @@ msgstr ""
 "O DuckStation está aberto. Feche o emulador e rode o script de novo, porque "
 "ele regrava o settings.ini."
 
-#: apps/core/duckstation.py:75
+#: apps/core/duckstation.py:37 apps/core/retroarch.py:37
 msgid "Settings file:"
 msgstr "Arquivo de configurações:"
 
-#: apps/core/duckstation.py:76
+#: apps/core/duckstation.py:38 apps/core/retroarch.py:38
 msgid "Backup of the previous settings:"
 msgstr "Cópia das configurações anteriores:"
 
-#: apps/core/duckstation.py:78
+#: apps/core/duckstation.py:40
 #, python-format
 msgid ""
 "Done! DuckStation now uses %(url)s. Open it, go to Settings → Achievements "
@@ -928,7 +928,7 @@ msgstr ""
 "Pronto! Agora o DuckStation usa o %(url)s. Abra o DuckStation, vá em "
 "Configurações → Conquistas e entre com seu usuário e senha do RetroPlatinas."
 
-#: apps/core/duckstation.py:83
+#: apps/core/duckstation.py:45
 msgid ""
 "Done! DuckStation is back on RetroAchievements. Open it, go to Settings → "
 "Achievements and log in with your RetroAchievements account."
@@ -936,19 +936,19 @@ msgstr ""
 "Pronto! O DuckStation voltou a usar o RetroAchievements. Abra o DuckStation, "
 "vá em Configurações → Conquistas e entre com sua conta do RetroAchievements."
 
-#: apps/core/duckstation.py:86
+#: apps/core/duckstation.py:48
 msgid "Open DuckStation now? [y/N]"
 msgstr "Abrir o DuckStation agora? [s/N]"
 
-#: apps/core/duckstation.py:87
+#: apps/core/duckstation.py:49 apps/core/retroarch.py:49
 msgid "y"
 msgstr "s"
 
-#: apps/core/duckstation.py:88
+#: apps/core/duckstation.py:50
 msgid "Open DuckStation yourself when you want to play."
 msgstr "Abra o DuckStation quando quiser jogar."
 
-#: apps/core/duckstation.py:89
+#: apps/core/duckstation.py:51 apps/core/retroarch.py:51
 msgid "Press Enter to close"
 msgstr "Aperte Enter para fechar"
 
@@ -961,6 +961,40 @@ msgstr "Todos"
 msgctxt "feed filter"
 msgid "Friends"
 msgstr "Amigos"
+
+#: apps/core/retroarch.py:29
+msgid ""
+"RetroArch's retroarch.cfg was not found. Open RetroArch once so it creates "
+"it, then close it and run this script again. Or pass the path to "
+"retroarch.cfg as an argument."
+msgstr "O retroarch.cfg do RetroArch não foi encontrado. Abra o RetroArch uma vez para ele criar o arquivo, feche e rode o script de novo. Ou então passe o caminho do retroarch.cfg como argumento."
+
+#: apps/core/retroarch.py:34
+msgid ""
+"RetroArch is open. Close it and run this script again, because it rewrites "
+"retroarch.cfg when it closes."
+msgstr "O RetroArch está aberto. Feche o emulador e rode o script de novo, porque ele regrava o retroarch.cfg ao fechar."
+
+#: apps/core/retroarch.py:40
+#, python-format
+msgid ""
+"Done! RetroArch now uses %(url)s. Open it, go to Settings → Achievements and "
+"fill in your RetroPlatinas username and password."
+msgstr "Pronto! Agora o RetroArch usa o %(url)s. Abra o RetroArch, vá em Configurações → Conquistas e preencha seu usuário e senha do RetroPlatinas."
+
+#: apps/core/retroarch.py:45
+msgid ""
+"Done! RetroArch is back on RetroAchievements. Open it, go to Settings → "
+"Achievements and fill in your RetroAchievements username and password."
+msgstr "Pronto! O RetroArch voltou a usar o RetroAchievements. Abra o RetroArch, vá em Configurações → Conquistas e preencha seu usuário e senha do RetroAchievements."
+
+#: apps/core/retroarch.py:48
+msgid "Open RetroArch now? [y/N]"
+msgstr "Abrir o RetroArch agora? [s/N]"
+
+#: apps/core/retroarch.py:50
+msgid "Open RetroArch yourself when you want to play."
+msgstr "Abra o RetroArch quando quiser jogar."
 
 #: apps/core/views.py:52
 msgid "Privacy policy"
@@ -3389,13 +3423,11 @@ msgstr ""
 #: templates/docs/faq.html:46
 #, python-format
 msgid ""
-"The emulator is not connected to this site. Check the Host in DuckStation's "
-"settings.ini and that you are logged in, as the <a href=\"%(start_url)s\" "
-"class=\"text-brand\">getting started guide</a> shows."
-msgstr ""
-"O emulador não está conectado a este site. Confira o Host no settings.ini do "
-"DuckStation e veja se você está logado, como mostra o <a "
-"href=\"%(start_url)s\" class=\"text-brand\">guia de como começar</a>."
+"The emulator is not connected to this site. Check cheevos_custom_host in "
+"RetroArch's retroarch.cfg, or the Host in DuckStation's settings.ini, and "
+"that you are logged in, as the <a href=\"%(start_url)s\" class=\"text-"
+"brand\">getting started guide</a> shows."
+msgstr "O emulador não está conectado a este site. Confira o cheevos_custom_host no retroarch.cfg do RetroArch, ou o Host no settings.ini do DuckStation, e veja se você está logado, como mostra o <a href=\"%(start_url)s\" class=\"text-brand\">guia de como começar</a>."
 
 #: templates/docs/faq.html:47
 msgid ""
@@ -3477,21 +3509,16 @@ msgstr "Posso usar outro emulador?"
 
 #: templates/docs/faq.html:67
 msgid ""
-"For now, DuckStation is the only emulator we test. Others built on rcheevos "
-"may work if they let you change the server address, but we do not support "
-"them."
-msgstr ""
-"Por enquanto, o DuckStation é o único emulador que testamos. Outros que usam "
-"o rcheevos podem funcionar se deixarem você mudar o endereço do servidor, "
-"mas não damos suporte a eles."
+"For now, we test RetroArch and, for PlayStation (PS1) games, DuckStation. "
+"Others built on rcheevos may work if they let you change the server address, "
+"but we do not support them."
+msgstr "Por enquanto, testamos o RetroArch e, para jogos de PlayStation (PS1), o DuckStation. Outros que usam o rcheevos podem funcionar se deixarem você mudar o endereço do servidor, mas não damos suporte a eles."
 
 #: templates/docs/getting-started.html:4
 msgid ""
-"RetroPlatinas works with an unmodified DuckStation. Point it at this site, "
-"log in and play."
-msgstr ""
-"O RetroPlatinas funciona com o DuckStation original, sem modificação "
-"nenhuma. É só apontar o emulador para este site, entrar e jogar."
+"RetroPlatinas works with an unmodified RetroArch, for PlayStation (PS1) and "
+"Super Nintendo (SNES) games. Point it at this site, log in and play."
+msgstr "O RetroPlatinas funciona com o RetroArch original, sem modificação nenhuma, para jogos de PlayStation (PS1) e Super Nintendo (SNES). É só apontar o emulador para este site, entrar e jogar."
 
 #: templates/docs/getting-started.html:8
 msgid "Step by step"
@@ -3521,55 +3548,53 @@ msgid "Create account →"
 msgstr "Criar conta →"
 
 #: templates/docs/getting-started.html:20
-msgid "Get DuckStation"
-msgstr "Baixe o DuckStation"
+msgid "Get RetroArch"
+msgstr "Baixe o RetroArch"
 
 #: templates/docs/getting-started.html:21
 msgid ""
-"Download DuckStation for your system from its official site and open it "
-"once, so it creates its settings file. For now, it is the only emulator we "
-"test, for PlayStation (PS1) games."
-msgstr ""
-"Baixe o DuckStation para o seu sistema no site oficial e abra uma vez, para "
-"ele criar o arquivo de configurações. Por enquanto, é o único emulador que "
-"testamos, para jogos de PlayStation (PS1)."
+"Download RetroArch for your system from its official site and open it once, "
+"so it creates its settings file. Then, in Main Menu → Online Updater → Core "
+"Downloader, download the core of each console you will play: PCSX ReARMed "
+"for PlayStation (PS1) and Snes9x for Super Nintendo (SNES)."
+msgstr "Baixe o RetroArch para o seu sistema no site oficial e abra uma vez, para ele criar o arquivo de configurações. Depois, em Menu principal → Atualizador Online → Baixar núcleo, baixe o núcleo de cada console que você vai jogar: PCSX ReARMed para PlayStation (PS1) e Snes9x para Super Nintendo (SNES)."
 
 #: templates/docs/getting-started.html:25
-msgid "Point DuckStation at RetroPlatinas"
-msgstr "Aponte o DuckStation para o RetroPlatinas"
+msgid "Point RetroArch at RetroPlatinas"
+msgstr "Aponte o RetroArch para o RetroPlatinas"
 
 #: templates/docs/getting-started.html:26
 msgid ""
-"Close DuckStation and run the script for your system. It finds DuckStation's "
-"settings.ini, keeps a backup copy beside it, sets this site as the "
-"achievements server and removes the saved login. Otherwise DuckStation would "
+"Close RetroArch and run the script for your system. It finds retroarch.cfg, "
+"keeps a backup copy beside it, sets this site as the achievements server, "
+"turns achievements on and empties the saved login. Otherwise RetroArch would "
 "send your RetroAchievements login token to this site."
-msgstr ""
-"Feche o DuckStation e rode o script do seu sistema. Ele encontra o "
-"settings.ini do DuckStation, guarda uma cópia de backup ao lado, coloca este "
-"site como servidor de conquistas e apaga o login salvo. Sem isso, o "
-"DuckStation mandaria para este site o token do seu login no "
-"RetroAchievements."
+msgstr "Feche o RetroArch e rode o script do seu sistema. Ele encontra o retroarch.cfg, guarda uma cópia de backup ao lado, coloca este site como servidor de conquistas, ativa as conquistas e apaga o login salvo. Sem isso, o RetroArch mandaria para este site o token do seu login no RetroAchievements."
 
 #: templates/docs/getting-started.html:29
+#: templates/docs/getting-started.html:76
 msgid "Script for Windows (.ps1)"
 msgstr "Script para Windows (.ps1)"
 
 #: templates/docs/getting-started.html:30
+#: templates/docs/getting-started.html:77
 msgid "Right-click the downloaded file and choose Run with PowerShell."
 msgstr ""
 "Clique com o botão direito no arquivo baixado e escolha Executar com o "
 "PowerShell."
 
 #: templates/docs/getting-started.html:33
+#: templates/docs/getting-started.html:80
 msgid "Script for Linux and macOS (.sh)"
 msgstr "Script para Linux e macOS (.sh)"
 
 #: templates/docs/getting-started.html:34
+#: templates/docs/getting-started.html:81
 msgid "In a terminal, in the folder you saved it to:"
 msgstr "No terminal, dentro da pasta onde você salvou o arquivo:"
 
 #: templates/docs/getting-started.html:38
+#: templates/docs/getting-started.html:85
 msgid ""
 "Both are plain text. Before running them, open them in a text editor to read "
 "what they do, listed step by step at the top. To go back to "
@@ -3582,10 +3607,95 @@ msgstr ""
 "Linux e no macOS."
 
 #: templates/docs/getting-started.html:40
+#: templates/docs/getting-started.html:87
 msgid "Prefer to do it by hand?"
 msgstr "Prefere fazer à mão?"
 
 #: templates/docs/getting-started.html:42
+msgid ""
+"Close RetroArch, because it rewrites retroarch.cfg when it closes and would "
+"undo the change."
+msgstr "Feche o RetroArch, porque ele regrava o retroarch.cfg ao fechar e desfaria a mudança."
+
+#: templates/docs/getting-started.html:44
+msgid ""
+"Open retroarch.cfg in a text editor, set the server address and empty the "
+"saved login (add the lines that aren't there):"
+msgstr "Abra o retroarch.cfg num editor de texto, coloque o endereço do servidor e apague o login salvo (acrescente as linhas que não existirem):"
+
+#: templates/docs/getting-started.html:51
+msgid ""
+"If a retroarch-keychain.cfg sits beside retroarch.cfg, empty the same three "
+"login lines in it too: newer versions of RetroArch keep the login there."
+msgstr "Se houver um retroarch-keychain.cfg ao lado do retroarch.cfg, apague nele também as mesmas três linhas do login: as versões mais novas do RetroArch guardam o login lá."
+
+#: templates/docs/getting-started.html:52
+#, python-format
+msgid ""
+"retroarch.cfg is in RetroArch's settings folder. On Windows it sits beside "
+"retroarch.exe (C:\\RetroArch-Win64 with the installer), or in %%APPDATA%%. "
+"On Linux it is ~/.config/retroarch, or $XDG_CONFIG_HOME/retroarch if that "
+"variable is set, and the Flatpak keeps it in ~/.var/app/"
+"org.libretro.RetroArch/config/retroarch. On macOS it is ~/Library/"
+"Application Support/RetroArch/config."
+msgstr "O retroarch.cfg fica na pasta de configurações do RetroArch. No Windows, ele fica ao lado do retroarch.exe (C:\\RetroArch-Win64 com o instalador) ou em %%APPDATA%%. No Linux, fica em ~/.config/retroarch, ou em $XDG_CONFIG_HOME/retroarch se essa variável estiver definida, e o Flatpak guarda em ~/.var/app/org.libretro.RetroArch/config/retroarch. No macOS, fica em ~/Library/Application Support/RetroArch/config."
+
+#: templates/docs/getting-started.html:53
+msgid ""
+"To go back to RetroAchievements, close RetroArch, empty cheevos_custom_host "
+"and log in again with your RetroAchievements account."
+msgstr "Para voltar ao RetroAchievements, feche o RetroArch, apague o cheevos_custom_host e entre de novo com sua conta do RetroAchievements."
+
+#: templates/docs/getting-started.html:58
+msgid "Log in from the emulator"
+msgstr "Entre pelo emulador"
+
+#: templates/docs/getting-started.html:59
+msgid ""
+"Open RetroArch, go to Settings → Achievements, turn Achievements on and fill "
+"in your RetroPlatinas username and password. RetroArch logs in when you load "
+"a game and remembers the login, so you only do this once."
+msgstr "Abra o RetroArch, vá em Configurações → Conquistas, ative as conquistas e preencha seu usuário e senha do RetroPlatinas. O RetroArch entra quando você carrega um jogo e lembra o login, então você só precisa fazer isso uma vez."
+
+#: templates/docs/getting-started.html:62
+msgid "Play"
+msgstr "Jogue"
+
+#: templates/docs/getting-started.html:63
+msgid ""
+"Load a game that has a set. For now, that is Crash Bandicoot (PS1). Its core "
+"set loads on its own. Achievements pop up as you unlock them and show up on "
+"your profile."
+msgstr ""
+"Carregue um jogo que tenha um set. Por enquanto, é o Crash Bandicoot (PS1). "
+"O set principal carrega sozinho. As conquistas aparecem na tela quando você "
+"desbloqueia e vão para o seu perfil."
+
+#: templates/docs/getting-started.html:69
+msgid "Prefer DuckStation?"
+msgstr "Prefere o DuckStation?"
+
+#: templates/docs/getting-started.html:71
+msgid ""
+"DuckStation works too, for PlayStation (PS1) games only. Create your account "
+"as above, then download DuckStation for your system from its official site "
+"and open it once, so it creates its settings file."
+msgstr "O DuckStation também funciona, só para jogos de PlayStation (PS1). Crie sua conta como acima, baixe o DuckStation para o seu sistema no site oficial e abra uma vez, para ele criar o arquivo de configurações."
+
+#: templates/docs/getting-started.html:73
+msgid ""
+"Close DuckStation and run the script for your system. It finds DuckStation's "
+"settings.ini, keeps a backup copy beside it, sets this site as the "
+"achievements server and removes the saved login. Otherwise DuckStation would "
+"send your RetroAchievements login token to this site."
+msgstr ""
+"Feche o DuckStation e rode o script do seu sistema. Ele encontra o "
+"settings.ini do DuckStation, guarda uma cópia de backup ao lado, coloca este "
+"site como servidor de conquistas e apaga o login salvo. Sem isso, o "
+"DuckStation mandaria para este site o token do seu login no "
+"RetroAchievements."
+
+#: templates/docs/getting-started.html:89
 msgid ""
 "If DuckStation is logged in to RetroAchievements, log out in Settings → "
 "Achievements. Then close DuckStation, because it rewrites settings.ini and "
@@ -3595,7 +3705,7 @@ msgstr ""
 "Configurações → Conquistas. Depois feche o DuckStation, porque ele regrava o "
 "settings.ini e desfaria a mudança."
 
-#: templates/docs/getting-started.html:44
+#: templates/docs/getting-started.html:91
 msgid ""
 "Open settings.ini in a text editor and set the server address in the "
 "[Cheevos] section (add the section if it isn't there):"
@@ -3603,7 +3713,7 @@ msgstr ""
 "Abra o settings.ini num editor de texto e coloque o endereço do servidor na "
 "seção [Cheevos] (crie a seção se ela não existir):"
 
-#: templates/docs/getting-started.html:48
+#: templates/docs/getting-started.html:95
 #, python-format
 msgid ""
 "settings.ini is in DuckStation's user folder. On Windows it is "
@@ -3621,7 +3731,7 @@ msgstr ""
 "portable.txt ao lado do programa do DuckStation, é esse settings.ini que ele "
 "usa."
 
-#: templates/docs/getting-started.html:49
+#: templates/docs/getting-started.html:96
 msgid ""
 "To go back to RetroAchievements, log out, close DuckStation and delete the "
 "Host line."
@@ -3629,11 +3739,7 @@ msgstr ""
 "Para voltar ao RetroAchievements, saia da conta, feche o DuckStation e "
 "apague a linha do Host."
 
-#: templates/docs/getting-started.html:54
-msgid "Log in from the emulator"
-msgstr "Entre pelo emulador"
-
-#: templates/docs/getting-started.html:55
+#: templates/docs/getting-started.html:99
 msgid ""
 "Open DuckStation, go to Settings → Achievements, enable achievements and log "
 "in with your RetroPlatinas username and password. DuckStation remembers the "
@@ -3643,25 +3749,11 @@ msgstr ""
 "entre com seu usuário e senha do RetroPlatinas. O DuckStation lembra o "
 "login, então você só precisa fazer isso uma vez."
 
-#: templates/docs/getting-started.html:58
-msgid "Play"
-msgstr "Jogue"
-
-#: templates/docs/getting-started.html:59
-msgid ""
-"Load a game that has a set. For now, that is Crash Bandicoot (PS1). Its core "
-"set loads on its own. Achievements pop up as you unlock them and show up on "
-"your profile."
-msgstr ""
-"Carregue um jogo que tenha um set. Por enquanto, é o Crash Bandicoot (PS1). "
-"O set principal carrega sozinho. As conquistas aparecem na tela quando você "
-"desbloqueia e vão para o seu perfil."
-
-#: templates/docs/getting-started.html:65
+#: templates/docs/getting-started.html:104
 msgid "Core set and subsets"
 msgstr "Set principal e subsets"
 
-#: templates/docs/getting-started.html:66
+#: templates/docs/getting-started.html:105
 #, python-format
 msgid ""
 "A game's core set is its normal 100%%, everything the game itself asks of "
@@ -3674,7 +3766,7 @@ msgstr ""
 "perdíveis e grinds longos, então dá para começar sem guia. Desbloquear em "
 "hardcore todas as conquistas oficiais do set principal dá a platina."
 
-#: templates/docs/getting-started.html:67
+#: templates/docs/getting-started.html:106
 msgid ""
 "Challenges such as deathless runs or no-hit bosses live in subsets, each "
 "with its own completion seal. A bonus or challenge subset stays off until "
@@ -3689,11 +3781,11 @@ msgstr ""
 "emulador. Um subset especial ou exclusivo roda quando você carrega o disco "
 "feito para ele."
 
-#: templates/docs/getting-started.html:71
+#: templates/docs/getting-started.html:110
 msgid "Hardcore mode"
 msgstr "Modo hardcore"
 
-#: templates/docs/getting-started.html:72
+#: templates/docs/getting-started.html:111
 msgid ""
 "Hardcore Mode, in the same Achievements settings, turns off save states, "
 "cheats and rewind. Unlocks earned that way carry the hardcore seal and are "
@@ -3703,7 +3795,7 @@ msgstr ""
 "states, cheats e rewind. Os desbloqueios feitos assim levam o selo hardcore "
 "e aparecem separados dos softcore, mas valem os mesmos pontos."
 
-#: templates/docs/getting-started.html:73
+#: templates/docs/getting-started.html:112
 msgid ""
 "An achievement unlocked in hardcore also counts as unlocked in softcore, so "
 "its points go to both totals. One unlocked in softcore can still be earned "
@@ -3714,11 +3806,11 @@ msgstr ""
 "uma conquista no softcore, ainda dá para desbloquear de novo no hardcore "
 "depois. Os placares só funcionam no hardcore."
 
-#: templates/docs/getting-started.html:77
+#: templates/docs/getting-started.html:116
 msgid "Softcore mode"
 msgstr "Modo softcore"
 
-#: templates/docs/getting-started.html:78
+#: templates/docs/getting-started.html:117
 msgid ""
 "With Hardcore Mode off, you play in softcore. Save states, cheats and rewind "
 "work, and unlocks count only toward your softcore total."
@@ -3726,7 +3818,7 @@ msgstr ""
 "Com o Modo Hardcore desligado, você joga no softcore. Save states, cheats e "
 "rewind funcionam, e os desbloqueios contam só para o seu total softcore."
 
-#: templates/docs/getting-started.html:83
+#: templates/docs/getting-started.html:122
 #, python-format
 msgid ""
 "Something did not unlock? See the <a href=\"%(faq_url)s\" class=\"text-"
@@ -4481,8 +4573,8 @@ msgid "See the repository →"
 msgstr "Ver o repositório →"
 
 #: templates/home.html:112
-msgid "Get a compatible emulator (DuckStation)"
-msgstr "Baixe um emulador compatível (DuckStation)"
+msgid "Get a compatible emulator (RetroArch)"
+msgstr "Baixe um emulador compatível (RetroArch)"
 
 #: templates/home.html:113
 msgid "Create your account and sign in from the emulator"

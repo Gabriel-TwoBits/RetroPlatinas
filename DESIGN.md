@@ -675,9 +675,12 @@ shared `apps/core/stats.py` queries; linked from the nav and the footer as *Rank
 
 `/docs/getting-started/` (`templates/docs/getting-started.html`), linked from the nav as
 *How to start* and from the home block. A single column (`max-w-2xl`): title and intro, then
-the five steps as a procedural list (create an account, get DuckStation, set `[Cheevos] Host`
-in `settings.ini` — the snippet shows this site's own origin —, log in through the GUI, play),
-then a short hardcore section. Every string is translatable.
+the five steps as a procedural list for RetroArch, the emulator the site leads with (create an
+account; get RetroArch and the PCSX ReARMed and Snes9x cores; point it at the site with the
+downloadable script or, in a closed *Prefer to do it by hand?* `<details>`, the `retroarch.cfg`
+lines — the snippet shows this site's own origin —; log in through the GUI; play). Then a ruled
+*Prefer DuckStation?* section offers DuckStation for PS1 with its own scripts and `<details>`,
+followed by the core set, hardcore and softcore sections. Every string is translatable.
 
 ## Auth pages
 

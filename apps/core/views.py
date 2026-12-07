@@ -10,8 +10,8 @@ from django.utils.translation import gettext
 from django.views.decorators.http import require_safe
 from redis import RedisError
 
+from . import duckstation, retroarch
 from .docs import DOC_PAGES, DOC_PAGES_BY_SLUG
-from .duckstation import setup_script_response
 from .feed import (
     FEED_UNLOCKS_SHOWN,
     FILTER_ALL,
@@ -106,7 +106,12 @@ def docs_index(request):
 
 @require_safe
 def duckstation_setup(request, kind):
-    return setup_script_response(request, kind)
+    return duckstation.setup_script_response(request, kind)
+
+
+@require_safe
+def retroarch_setup(request, kind):
+    return retroarch.setup_script_response(request, kind)
 
 
 @require_safe
