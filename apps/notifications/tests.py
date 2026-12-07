@@ -460,8 +460,8 @@ def test_messages_are_rendered_in_the_readers_language(client, author):
         (
             Achievement.STATUS_OFFICIAL,
             Achievement.STATUS_UNOFFICIAL,
-            "Your achievement “Beach” is now unofficial.",
-            "Sua conquista “Beach” deixou de ser oficial.",
+            "Your achievement “Beach” is back in testing.",
+            "Sua conquista “Beach” voltou para teste.",
         ),
     ],
 )
@@ -839,8 +839,8 @@ def test_subset_messages_are_rendered_in_the_readers_language(client, author):
     assert "other unlocked your achievement “Beach” in the Bonus subset." in english
     assert "other commented on your achievement “Beach” in the Bonus subset." in english
     assert "Your achievement “Beach” in the Bonus subset is now official." in english
-    assert "Your achievement “Beach” in the Bonus subset is now unofficial." in english
+    assert "Your achievement “Beach” in the Bonus subset is back in testing." in english
     assert "other desbloqueou a sua conquista “Beach” do subset Bonus." in portuguese
     assert "other comentou na sua conquista “Beach” do subset Bonus." in portuguese
     assert "Sua conquista “Beach” do subset Bonus agora é oficial." in portuguese
-    assert "Sua conquista “Beach” do subset Bonus deixou de ser oficial." in portuguese
+    assert "Sua conquista “Beach” do subset Bonus voltou para teste." in portuguese

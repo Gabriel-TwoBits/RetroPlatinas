@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 14:37-0300\n"
+"POT-Creation-Date: 2026-12-07 14:49-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: English\n"
@@ -240,13 +240,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: apps/achievements/admin.py:108
-msgid "Make selected achievements unofficial"
+msgid "Move selected achievements back to testing"
 msgstr ""
 
 #: apps/achievements/admin.py:113
 #, python-format
-msgid "%(count)d achievement made unofficial."
-msgid_plural "%(count)d achievements made unofficial."
+msgid "%(count)d achievement moved back to testing."
+msgid_plural "%(count)d achievements moved back to testing."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -292,8 +292,8 @@ msgstr ""
 #: apps/achievements/forms.py:67
 msgid ""
 "Every player receives both. An official achievement is awarded and worth "
-"points. An unofficial one sits in the emulator's unofficial list and is "
-"never awarded."
+"points. One in testing sits in the emulator's unofficial list and is never "
+"awarded."
 msgstr ""
 
 #: apps/achievements/forms.py:89
@@ -391,7 +391,7 @@ msgid "Official"
 msgstr ""
 
 #: apps/achievements/models.py:153
-msgid "Unofficial"
+msgid "In testing"
 msgstr ""
 
 #: apps/achievements/models.py:162
@@ -823,8 +823,8 @@ msgstr ""
 
 #: apps/core/docs.py:62
 msgid ""
-"Choose the set an achievement belongs in, write its condition, test it "
-"unofficial and make it official."
+"Choose the set an achievement belongs in, write its condition, test it and "
+"make it official."
 msgstr ""
 
 #: apps/core/docs.py:68
@@ -833,7 +833,7 @@ msgstr ""
 
 #: apps/core/docs.py:70
 msgid ""
-"What official and unofficial mean, how a core set and its subsets fit "
+"What official and in testing mean, how a core set and its subsets fit "
 "together, and how code notes help."
 msgstr ""
 
@@ -1329,7 +1329,7 @@ msgid "Unknown achievement order"
 msgstr ""
 
 #: apps/games/views.py:92
-msgid "Choose whether to show unofficial achievements."
+msgid "Choose whether to show achievements in testing."
 msgstr ""
 
 #: apps/games/views.py:115
@@ -1466,12 +1466,12 @@ msgstr ""
 #: apps/notifications/display.py:26
 #, python-format
 msgid ""
-"Your achievement “%(achievement)s” in the %(set)s subset is now unofficial."
+"Your achievement “%(achievement)s” in the %(set)s subset is back in testing."
 msgstr ""
 
 #: apps/notifications/display.py:29
 #, python-format
-msgid "Your achievement “%(achievement)s” is now unofficial."
+msgid "Your achievement “%(achievement)s” is back in testing."
 msgstr ""
 
 #: apps/notifications/display.py:39
@@ -2567,7 +2567,7 @@ msgstr ""
 
 #: templates/achievements/detail.html:39
 msgid ""
-"An unofficial achievement is never awarded, so it counts no unlocks until it "
+"An achievement in testing is never awarded, so it counts no unlocks until it "
 "is made official."
 msgstr ""
 
@@ -2806,10 +2806,10 @@ msgstr ""
 
 #: templates/developers/apply.html:9
 msgid ""
-"Developers write the achievements: they create them, test them unofficial "
-"and make them official. A developer can also claim a game for three months. "
-"While the claim lasts, only they, their collaborators and staff can add "
-"achievements to it. Staff review each application."
+"Developers write the achievements: they create them, test them and make them "
+"official. A developer can also claim a game for three months. While the "
+"claim lasts, only they, their collaborators and staff can add achievements "
+"to it. Staff review each application."
 msgstr ""
 
 #: templates/developers/apply.html:12
@@ -2836,7 +2836,7 @@ msgid ""
 "apply to be a developer. On a game a developer claimed, only they, their "
 "collaborators and staff can add to it. Put what the game asks of every "
 "player in its core set and the challenges in a subset. A new achievement "
-"starts unofficial. It is never awarded, so you can test it in the emulator "
+"starts in testing. It is never awarded, so you can test it in the emulator "
 "before it counts for anyone."
 msgstr ""
 
@@ -2909,7 +2909,7 @@ msgid ""
 msgstr ""
 
 #: templates/docs/creating-achievements.html:37
-msgid "From unofficial to official"
+msgid "From testing to official"
 msgstr ""
 
 #: templates/docs/creating-achievements.html:40
@@ -2941,7 +2941,7 @@ msgid ""
 msgstr ""
 
 #: templates/docs/creating-achievements.html:49
-msgid "Save it unofficial"
+msgid "Save it in testing"
 msgstr ""
 
 #: templates/docs/creating-achievements.html:50
@@ -2953,22 +2953,22 @@ msgid ""
 msgstr ""
 
 #: templates/docs/creating-achievements.html:53
-msgid "Test it in DuckStation"
+msgid "Test it in the emulator"
 msgstr ""
 
 #: templates/docs/creating-achievements.html:54
 msgid ""
-"Log in to DuckStation, turn on Test Unofficial Achievements in Settings → "
-"Achievements, then close the game and open it again. The emulator only "
-"fetches the achievements when a game loads."
+"Log in to RetroArch or DuckStation, turn on Test Unofficial Achievements in "
+"Settings → Achievements, then close the game and open it again. The emulator "
+"only fetches the achievements when a game loads."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:55
 msgid ""
-"Unofficial achievements appear in the achievement list marked (Unofficial). "
-"The pause screen's counter only counts official ones. The pop-up fires when "
-"the condition is met, which proves it works, but an unofficial achievement "
-"is never recorded or worth points."
+"Achievements in testing appear in the emulator's achievement list marked "
+"(Unofficial). The pause screen's counter only counts official ones. The pop-"
+"up fires when the condition is met, which proves it works, but an "
+"achievement in testing is never recorded or worth points."
 msgstr ""
 
 #: templates/docs/creating-achievements.html:56
@@ -3191,9 +3191,9 @@ msgstr ""
 
 #: templates/docs/faq.html:48
 msgid ""
-"It is unofficial. The emulator lists it only with Test Unofficial "
-"Achievements on, and an unofficial achievement is never recorded or worth "
-"points."
+"It is in testing. The emulator lists it, marked (Unofficial), only with Test "
+"Unofficial Achievements on, and an achievement in testing is never recorded "
+"or worth points."
 msgstr ""
 
 #: templates/docs/faq.html:49
@@ -3611,7 +3611,7 @@ msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:4
 msgid ""
-"Every achievement is official or unofficial, and belongs to a game's core "
+"Every achievement is official or in testing, and belongs to a game's core "
 "set or to one of its subsets. Its status decides whether unlocking it is "
 "recorded and worth points. Its set decides who plays it. Sets grow from "
 "players writing, testing and reviewing them."
@@ -3632,8 +3632,8 @@ msgstr ""
 msgid ""
 "Every player receives it too, in the emulator's unofficial list with Test "
 "Unofficial Achievements on, and the game page lists it in its own section. "
-"It is never recorded and never worth points. A new achievement starts "
-"unofficial."
+"It is never recorded and never worth points. A new achievement starts in "
+"testing."
 msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:22
@@ -3642,13 +3642,15 @@ msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:24
 msgid ""
-"The author or staff make an achievement official or unofficial in the editor."
+"The author or staff make an achievement official, or move it back to "
+"testing, in the editor."
 msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:25
 msgid ""
-"Making an official achievement unofficial keeps everyone's unlocks but takes "
-"its points out of their totals. Making it official again counts them again."
+"Moving an official achievement back to testing keeps everyone's unlocks but "
+"takes its points out of their totals. Making it official again counts them "
+"again."
 msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:30
@@ -3708,7 +3710,7 @@ msgid ""
 msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:52
-msgid "Write and test it unofficial"
+msgid "Write it and test it"
 msgstr ""
 
 #: templates/docs/statuses-and-contributing.html:53
@@ -3941,7 +3943,7 @@ msgid "Order achievements"
 msgstr ""
 
 #: templates/games/partials/panel-achievements.html:23
-msgid "Show unofficial"
+msgid "Show in testing"
 msgstr ""
 
 #: templates/games/partials/panel-achievements.html:46
@@ -4111,8 +4113,8 @@ msgstr ""
 #: templates/home.html:94
 msgid ""
 "Put what the game asks of every player in its core set, and the challenges "
-"in a subset. Approved developers write achievements, test them unofficial "
-"and make them official."
+"in a subset. Approved developers write achievements, test them and make them "
+"official."
 msgstr ""
 
 #: templates/home.html:95

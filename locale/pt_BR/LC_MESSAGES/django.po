@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 14:37-0300\n"
+"POT-Creation-Date: 2026-12-07 14:49-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -244,15 +244,15 @@ msgstr[0] "%(count)d conquista agora é oficial."
 msgstr[1] "%(count)d conquistas agora são oficiais."
 
 #: apps/achievements/admin.py:108
-msgid "Make selected achievements unofficial"
-msgstr "Tornar não oficiais as conquistas selecionadas"
+msgid "Move selected achievements back to testing"
+msgstr "Voltar para teste as conquistas selecionadas"
 
 #: apps/achievements/admin.py:113
 #, python-format
-msgid "%(count)d achievement made unofficial."
-msgid_plural "%(count)d achievements made unofficial."
-msgstr[0] "%(count)d conquista deixou de ser oficial."
-msgstr[1] "%(count)d conquistas deixaram de ser oficiais."
+msgid "%(count)d achievement moved back to testing."
+msgid_plural "%(count)d achievements moved back to testing."
+msgstr[0] "%(count)d conquista voltou para teste."
+msgstr[1] "%(count)d conquistas voltaram para teste."
 
 #: apps/achievements/admin.py:153 apps/achievements/models.py:197
 #: apps/achievements/models.py:278
@@ -298,12 +298,9 @@ msgstr ""
 #: apps/achievements/forms.py:67
 msgid ""
 "Every player receives both. An official achievement is awarded and worth "
-"points. An unofficial one sits in the emulator's unofficial list and is "
-"never awarded."
-msgstr ""
-"Todo jogador recebe as duas. A oficial pode ser desbloqueada e vale pontos. "
-"A não oficial fica na lista de não oficiais do emulador e nunca é "
-"desbloqueada."
+"points. One in testing sits in the emulator's unofficial list and is never "
+"awarded."
+msgstr "Todo jogador recebe as duas. A oficial pode ser desbloqueada e vale pontos. A em teste fica na lista de não oficiais (Unofficial) do emulador e nunca é desbloqueada."
 
 #: apps/achievements/forms.py:89
 #, python-format
@@ -409,8 +406,8 @@ msgid "Official"
 msgstr "Oficial"
 
 #: apps/achievements/models.py:153
-msgid "Unofficial"
-msgstr "Não oficial"
+msgid "In testing"
+msgstr "Em teste"
 
 #: apps/achievements/models.py:162
 msgid "None"
@@ -849,11 +846,9 @@ msgstr "Criando conquistas"
 
 #: apps/core/docs.py:62
 msgid ""
-"Choose the set an achievement belongs in, write its condition, test it "
-"unofficial and make it official."
-msgstr ""
-"Escolha o set da conquista, escreva a condição, teste como não oficial e "
-"depois torne oficial."
+"Choose the set an achievement belongs in, write its condition, test it and "
+"make it official."
+msgstr "Escolha o set da conquista, escreva a condição, teste e depois torne oficial."
 
 #: apps/core/docs.py:68
 msgid "Statuses, sets and contributing"
@@ -861,11 +856,9 @@ msgstr "Status, sets e como contribuir"
 
 #: apps/core/docs.py:70
 msgid ""
-"What official and unofficial mean, how a core set and its subsets fit "
+"What official and in testing mean, how a core set and its subsets fit "
 "together, and how code notes help."
-msgstr ""
-"O que significam oficial e não oficial, como o set principal e os subsets se "
-"encaixam e como as anotações de código ajudam."
+msgstr "O que significam oficial e em teste, como o set principal e os subsets se encaixam e como as anotações de código ajudam."
 
 #: apps/core/docs.py:77
 msgid "Leaderboards and rich presence"
@@ -967,26 +960,36 @@ msgid ""
 "RetroArch's retroarch.cfg was not found. Open RetroArch once so it creates "
 "it, then close it and run this script again. Or pass the path to "
 "retroarch.cfg as an argument."
-msgstr "O retroarch.cfg do RetroArch não foi encontrado. Abra o RetroArch uma vez para ele criar o arquivo, feche e rode o script de novo. Ou então passe o caminho do retroarch.cfg como argumento."
+msgstr ""
+"O retroarch.cfg do RetroArch não foi encontrado. Abra o RetroArch uma vez "
+"para ele criar o arquivo, feche e rode o script de novo. Ou então passe o "
+"caminho do retroarch.cfg como argumento."
 
 #: apps/core/retroarch.py:34
 msgid ""
 "RetroArch is open. Close it and run this script again, because it rewrites "
 "retroarch.cfg when it closes."
-msgstr "O RetroArch está aberto. Feche o emulador e rode o script de novo, porque ele regrava o retroarch.cfg ao fechar."
+msgstr ""
+"O RetroArch está aberto. Feche o emulador e rode o script de novo, porque "
+"ele regrava o retroarch.cfg ao fechar."
 
 #: apps/core/retroarch.py:40
 #, python-format
 msgid ""
 "Done! RetroArch now uses %(url)s. Open it, go to Settings → Achievements and "
 "fill in your RetroPlatinas username and password."
-msgstr "Pronto! Agora o RetroArch usa o %(url)s. Abra o RetroArch, vá em Configurações → Conquistas e preencha seu usuário e senha do RetroPlatinas."
+msgstr ""
+"Pronto! Agora o RetroArch usa o %(url)s. Abra o RetroArch, vá em "
+"Configurações → Conquistas e preencha seu usuário e senha do RetroPlatinas."
 
 #: apps/core/retroarch.py:45
 msgid ""
 "Done! RetroArch is back on RetroAchievements. Open it, go to Settings → "
 "Achievements and fill in your RetroAchievements username and password."
-msgstr "Pronto! O RetroArch voltou a usar o RetroAchievements. Abra o RetroArch, vá em Configurações → Conquistas e preencha seu usuário e senha do RetroAchievements."
+msgstr ""
+"Pronto! O RetroArch voltou a usar o RetroAchievements. Abra o RetroArch, vá "
+"em Configurações → Conquistas e preencha seu usuário e senha do "
+"RetroAchievements."
 
 #: apps/core/retroarch.py:48
 msgid "Open RetroArch now? [y/N]"
@@ -1388,8 +1391,8 @@ msgid "Unknown achievement order"
 msgstr "Ordem de conquistas desconhecida"
 
 #: apps/games/views.py:92
-msgid "Choose whether to show unofficial achievements."
-msgstr "Escolha se as conquistas não oficiais aparecem."
+msgid "Choose whether to show achievements in testing."
+msgstr "Escolha se as conquistas em teste aparecem."
 
 #: apps/games/views.py:115
 msgid "Choose whether to play the subset."
@@ -1525,14 +1528,13 @@ msgstr "Sua conquista “%(achievement)s” agora é oficial."
 #: apps/notifications/display.py:26
 #, python-format
 msgid ""
-"Your achievement “%(achievement)s” in the %(set)s subset is now unofficial."
-msgstr ""
-"Sua conquista “%(achievement)s” do subset %(set)s deixou de ser oficial."
+"Your achievement “%(achievement)s” in the %(set)s subset is back in testing."
+msgstr "Sua conquista “%(achievement)s” do subset %(set)s voltou para teste."
 
 #: apps/notifications/display.py:29
 #, python-format
-msgid "Your achievement “%(achievement)s” is now unofficial."
-msgstr "Sua conquista “%(achievement)s” deixou de ser oficial."
+msgid "Your achievement “%(achievement)s” is back in testing."
+msgstr "Sua conquista “%(achievement)s” voltou para teste."
 
 #: apps/notifications/display.py:39
 #, python-format
@@ -2693,11 +2695,9 @@ msgstr "Desbloqueios"
 
 #: templates/achievements/detail.html:39
 msgid ""
-"An unofficial achievement is never awarded, so it counts no unlocks until it "
+"An achievement in testing is never awarded, so it counts no unlocks until it "
 "is made official."
-msgstr ""
-"Uma conquista não oficial nunca é desbloqueada, então não conta desbloqueios "
-"até virar oficial."
+msgstr "Uma conquista em teste nunca é desbloqueada, então não conta desbloqueios até virar oficial."
 
 #: templates/achievements/detail.html:42
 msgid "Players who unlocked it"
@@ -2945,16 +2945,11 @@ msgstr "Seja desenvolvedor"
 
 #: templates/developers/apply.html:9
 msgid ""
-"Developers write the achievements: they create them, test them unofficial "
-"and make them official. A developer can also claim a game for three months. "
-"While the claim lasts, only they, their collaborators and staff can add "
-"achievements to it. Staff review each application."
-msgstr ""
-"Quem escreve as conquistas são os desenvolvedores: eles criam, testam como "
-"não oficiais e tornam oficiais. Um desenvolvedor também pode reservar um "
-"jogo por três meses. Enquanto a reserva durar, só ele, os colaboradores dele "
-"e a equipe podem adicionar conquistas ao jogo. A equipe analisa cada "
-"candidatura."
+"Developers write the achievements: they create them, test them and make them "
+"official. A developer can also claim a game for three months. While the "
+"claim lasts, only they, their collaborators and staff can add achievements "
+"to it. Staff review each application."
+msgstr "Quem escreve as conquistas são os desenvolvedores: eles criam, testam e tornam oficiais. Um desenvolvedor também pode reservar um jogo por três meses. Enquanto a reserva durar, só ele, os colaboradores dele e a equipe podem adicionar conquistas ao jogo. A equipe analisa cada candidatura."
 
 #: templates/developers/apply.html:12
 msgid "You are a developer."
@@ -2982,16 +2977,9 @@ msgid ""
 "apply to be a developer. On a game a developer claimed, only they, their "
 "collaborators and staff can add to it. Put what the game asks of every "
 "player in its core set and the challenges in a subset. A new achievement "
-"starts unofficial. It is never awarded, so you can test it in the emulator "
+"starts in testing. It is never awarded, so you can test it in the emulator "
 "before it counts for anyone."
-msgstr ""
-"Quem escreve as conquistas do site são os desenvolvedores aprovados e a "
-"equipe, e qualquer jogador pode se candidatar a desenvolvedor. Num jogo que "
-"um desenvolvedor reservou, só ele, os colaboradores dele e a equipe podem "
-"adicionar conquistas. Coloque no set principal o que o jogo pede de todo "
-"jogador, e os desafios num subset. Toda conquista nova começa não oficial. "
-"Ela nunca é desbloqueada, então você pode testar no emulador antes de ela "
-"valer para alguém."
+msgstr "Quem escreve as conquistas do site são os desenvolvedores aprovados e a equipe, e qualquer jogador pode se candidatar a desenvolvedor. Num jogo que um desenvolvedor reservou, só ele, os colaboradores dele e a equipe podem adicionar conquistas. Coloque no set principal o que o jogo pede de todo jogador, e os desafios num subset. Toda conquista nova começa em teste. Ela nunca é desbloqueada, então você pode testar no emulador antes de ela valer para alguém."
 
 #: templates/docs/creating-achievements.html:9
 msgid "Which set it belongs in"
@@ -3081,8 +3069,8 @@ msgstr ""
 "peça um nos comentários da página dele."
 
 #: templates/docs/creating-achievements.html:37
-msgid "From unofficial to official"
-msgstr "De não oficial a oficial"
+msgid "From testing to official"
+msgstr "Do teste à conquista oficial"
 
 #: templates/docs/creating-achievements.html:40
 msgid "Open the editor"
@@ -3120,8 +3108,8 @@ msgstr ""
 "cobrem o básico."
 
 #: templates/docs/creating-achievements.html:49
-msgid "Save it unofficial"
-msgstr "Salve como não oficial"
+msgid "Save it in testing"
+msgstr "Salve em teste"
 
 #: templates/docs/creating-achievements.html:50
 msgid ""
@@ -3136,30 +3124,23 @@ msgstr ""
 "dá para ter certeza."
 
 #: templates/docs/creating-achievements.html:53
-msgid "Test it in DuckStation"
-msgstr "Teste no DuckStation"
+msgid "Test it in the emulator"
+msgstr "Teste no emulador"
 
 #: templates/docs/creating-achievements.html:54
 msgid ""
-"Log in to DuckStation, turn on Test Unofficial Achievements in Settings → "
-"Achievements, then close the game and open it again. The emulator only "
-"fetches the achievements when a game loads."
-msgstr ""
-"Entre no DuckStation, ative Testar Conquistas Não Oficiais (Test Unofficial "
-"Achievements) em Configurações → Conquistas e depois feche o jogo e abra de "
-"novo, porque o emulador só busca as conquistas quando um jogo carrega."
+"Log in to RetroArch or DuckStation, turn on Test Unofficial Achievements in "
+"Settings → Achievements, then close the game and open it again. The emulator "
+"only fetches the achievements when a game loads."
+msgstr "Entre no RetroArch ou no DuckStation, ative Testar Conquistas Não Oficiais (Test Unofficial Achievements) em Configurações → Conquistas e depois feche o jogo e abra de novo, porque o emulador só busca as conquistas quando um jogo carrega."
 
 #: templates/docs/creating-achievements.html:55
 msgid ""
-"Unofficial achievements appear in the achievement list marked (Unofficial). "
-"The pause screen's counter only counts official ones. The pop-up fires when "
-"the condition is met, which proves it works, but an unofficial achievement "
-"is never recorded or worth points."
-msgstr ""
-"As conquistas não oficiais aparecem na lista com a marca (Unofficial). O "
-"contador da tela de pausa só conta as oficiais. O pop-up aparece quando a "
-"condição é atendida, o que prova que ela funciona, mas uma conquista não "
-"oficial nunca é registrada nem vale pontos."
+"Achievements in testing appear in the emulator's achievement list marked "
+"(Unofficial). The pause screen's counter only counts official ones. The pop-"
+"up fires when the condition is met, which proves it works, but an "
+"achievement in testing is never recorded or worth points."
+msgstr "As conquistas em teste aparecem na lista de conquistas do emulador com a marca (Unofficial). O contador da tela de pausa só conta as oficiais. O pop-up aparece quando a condição é atendida, o que prova que ela funciona, mas uma conquista em teste nunca é registrada nem vale pontos."
 
 #: templates/docs/creating-achievements.html:56
 msgid ""
@@ -3427,7 +3408,11 @@ msgid ""
 "RetroArch's retroarch.cfg, or the Host in DuckStation's settings.ini, and "
 "that you are logged in, as the <a href=\"%(start_url)s\" class=\"text-"
 "brand\">getting started guide</a> shows."
-msgstr "O emulador não está conectado a este site. Confira o cheevos_custom_host no retroarch.cfg do RetroArch, ou o Host no settings.ini do DuckStation, e veja se você está logado, como mostra o <a href=\"%(start_url)s\" class=\"text-brand\">guia de como começar</a>."
+msgstr ""
+"O emulador não está conectado a este site. Confira o cheevos_custom_host no "
+"retroarch.cfg do RetroArch, ou o Host no settings.ini do DuckStation, e veja "
+"se você está logado, como mostra o <a href=\"%(start_url)s\" class=\"text-"
+"brand\">guia de como começar</a>."
 
 #: templates/docs/faq.html:47
 msgid ""
@@ -3440,13 +3425,10 @@ msgstr ""
 
 #: templates/docs/faq.html:48
 msgid ""
-"It is unofficial. The emulator lists it only with Test Unofficial "
-"Achievements on, and an unofficial achievement is never recorded or worth "
-"points."
-msgstr ""
-"Ela é não oficial. O emulador só lista a conquista com Testar Conquistas Não "
-"Oficiais ativado, e uma conquista não oficial nunca é registrada nem vale "
-"pontos."
+"It is in testing. The emulator lists it, marked (Unofficial), only with Test "
+"Unofficial Achievements on, and an achievement in testing is never recorded "
+"or worth points."
+msgstr "Ela está em teste. O emulador só lista a conquista, com a marca (Unofficial), quando Testar Conquistas Não Oficiais está ativado, e uma conquista em teste nunca é registrada nem vale pontos."
 
 #: templates/docs/faq.html:49
 msgid ""
@@ -3512,13 +3494,19 @@ msgid ""
 "For now, we test RetroArch and, for PlayStation (PS1) games, DuckStation. "
 "Others built on rcheevos may work if they let you change the server address, "
 "but we do not support them."
-msgstr "Por enquanto, testamos o RetroArch e, para jogos de PlayStation (PS1), o DuckStation. Outros que usam o rcheevos podem funcionar se deixarem você mudar o endereço do servidor, mas não damos suporte a eles."
+msgstr ""
+"Por enquanto, testamos o RetroArch e, para jogos de PlayStation (PS1), o "
+"DuckStation. Outros que usam o rcheevos podem funcionar se deixarem você "
+"mudar o endereço do servidor, mas não damos suporte a eles."
 
 #: templates/docs/getting-started.html:4
 msgid ""
 "RetroPlatinas works with an unmodified RetroArch, for PlayStation (PS1) and "
 "Super Nintendo (SNES) games. Point it at this site, log in and play."
-msgstr "O RetroPlatinas funciona com o RetroArch original, sem modificação nenhuma, para jogos de PlayStation (PS1) e Super Nintendo (SNES). É só apontar o emulador para este site, entrar e jogar."
+msgstr ""
+"O RetroPlatinas funciona com o RetroArch original, sem modificação nenhuma, "
+"para jogos de PlayStation (PS1) e Super Nintendo (SNES). É só apontar o "
+"emulador para este site, entrar e jogar."
 
 #: templates/docs/getting-started.html:8
 msgid "Step by step"
@@ -3557,7 +3545,12 @@ msgid ""
 "so it creates its settings file. Then, in Main Menu → Online Updater → Core "
 "Downloader, download the core of each console you will play: PCSX ReARMed "
 "for PlayStation (PS1) and Snes9x for Super Nintendo (SNES)."
-msgstr "Baixe o RetroArch para o seu sistema no site oficial e abra uma vez, para ele criar o arquivo de configurações. Depois, em Menu principal → Atualizador Online → Baixar núcleo, baixe o núcleo de cada console que você vai jogar: PCSX ReARMed para PlayStation (PS1) e Snes9x para Super Nintendo (SNES)."
+msgstr ""
+"Baixe o RetroArch para o seu sistema no site oficial e abra uma vez, para "
+"ele criar o arquivo de configurações. Depois, em Menu principal → "
+"Atualizador Online → Baixar núcleo, baixe o núcleo de cada console que você "
+"vai jogar: PCSX ReARMed para PlayStation (PS1) e Snes9x para Super Nintendo "
+"(SNES)."
 
 #: templates/docs/getting-started.html:25
 msgid "Point RetroArch at RetroPlatinas"
@@ -3569,7 +3562,12 @@ msgid ""
 "keeps a backup copy beside it, sets this site as the achievements server, "
 "turns achievements on and empties the saved login. Otherwise RetroArch would "
 "send your RetroAchievements login token to this site."
-msgstr "Feche o RetroArch e rode o script do seu sistema. Ele encontra o retroarch.cfg, guarda uma cópia de backup ao lado, coloca este site como servidor de conquistas, ativa as conquistas e apaga o login salvo. Sem isso, o RetroArch mandaria para este site o token do seu login no RetroAchievements."
+msgstr ""
+"Feche o RetroArch e rode o script do seu sistema. Ele encontra o "
+"retroarch.cfg, guarda uma cópia de backup ao lado, coloca este site como "
+"servidor de conquistas, ativa as conquistas e apaga o login salvo. Sem isso, "
+"o RetroArch mandaria para este site o token do seu login no "
+"RetroAchievements."
 
 #: templates/docs/getting-started.html:29
 #: templates/docs/getting-started.html:76
@@ -3615,19 +3613,26 @@ msgstr "Prefere fazer à mão?"
 msgid ""
 "Close RetroArch, because it rewrites retroarch.cfg when it closes and would "
 "undo the change."
-msgstr "Feche o RetroArch, porque ele regrava o retroarch.cfg ao fechar e desfaria a mudança."
+msgstr ""
+"Feche o RetroArch, porque ele regrava o retroarch.cfg ao fechar e desfaria a "
+"mudança."
 
 #: templates/docs/getting-started.html:44
 msgid ""
 "Open retroarch.cfg in a text editor, set the server address and empty the "
 "saved login (add the lines that aren't there):"
-msgstr "Abra o retroarch.cfg num editor de texto, coloque o endereço do servidor e apague o login salvo (acrescente as linhas que não existirem):"
+msgstr ""
+"Abra o retroarch.cfg num editor de texto, coloque o endereço do servidor e "
+"apague o login salvo (acrescente as linhas que não existirem):"
 
 #: templates/docs/getting-started.html:51
 msgid ""
 "If a retroarch-keychain.cfg sits beside retroarch.cfg, empty the same three "
 "login lines in it too: newer versions of RetroArch keep the login there."
-msgstr "Se houver um retroarch-keychain.cfg ao lado do retroarch.cfg, apague nele também as mesmas três linhas do login: as versões mais novas do RetroArch guardam o login lá."
+msgstr ""
+"Se houver um retroarch-keychain.cfg ao lado do retroarch.cfg, apague nele "
+"também as mesmas três linhas do login: as versões mais novas do RetroArch "
+"guardam o login lá."
 
 #: templates/docs/getting-started.html:52
 #, python-format
@@ -3638,13 +3643,21 @@ msgid ""
 "variable is set, and the Flatpak keeps it in ~/.var/app/"
 "org.libretro.RetroArch/config/retroarch. On macOS it is ~/Library/"
 "Application Support/RetroArch/config."
-msgstr "O retroarch.cfg fica na pasta de configurações do RetroArch. No Windows, ele fica ao lado do retroarch.exe (C:\\RetroArch-Win64 com o instalador) ou em %%APPDATA%%. No Linux, fica em ~/.config/retroarch, ou em $XDG_CONFIG_HOME/retroarch se essa variável estiver definida, e o Flatpak guarda em ~/.var/app/org.libretro.RetroArch/config/retroarch. No macOS, fica em ~/Library/Application Support/RetroArch/config."
+msgstr ""
+"O retroarch.cfg fica na pasta de configurações do RetroArch. No Windows, ele "
+"fica ao lado do retroarch.exe (C:\\RetroArch-Win64 com o instalador) ou em "
+"%%APPDATA%%. No Linux, fica em ~/.config/retroarch, ou em $XDG_CONFIG_HOME/"
+"retroarch se essa variável estiver definida, e o Flatpak guarda em ~/.var/"
+"app/org.libretro.RetroArch/config/retroarch. No macOS, fica em ~/Library/"
+"Application Support/RetroArch/config."
 
 #: templates/docs/getting-started.html:53
 msgid ""
 "To go back to RetroAchievements, close RetroArch, empty cheevos_custom_host "
 "and log in again with your RetroAchievements account."
-msgstr "Para voltar ao RetroAchievements, feche o RetroArch, apague o cheevos_custom_host e entre de novo com sua conta do RetroAchievements."
+msgstr ""
+"Para voltar ao RetroAchievements, feche o RetroArch, apague o "
+"cheevos_custom_host e entre de novo com sua conta do RetroAchievements."
 
 #: templates/docs/getting-started.html:58
 msgid "Log in from the emulator"
@@ -3655,7 +3668,10 @@ msgid ""
 "Open RetroArch, go to Settings → Achievements, turn Achievements on and fill "
 "in your RetroPlatinas username and password. RetroArch logs in when you load "
 "a game and remembers the login, so you only do this once."
-msgstr "Abra o RetroArch, vá em Configurações → Conquistas, ative as conquistas e preencha seu usuário e senha do RetroPlatinas. O RetroArch entra quando você carrega um jogo e lembra o login, então você só precisa fazer isso uma vez."
+msgstr ""
+"Abra o RetroArch, vá em Configurações → Conquistas, ative as conquistas e "
+"preencha seu usuário e senha do RetroPlatinas. O RetroArch entra quando você "
+"carrega um jogo e lembra o login, então você só precisa fazer isso uma vez."
 
 #: templates/docs/getting-started.html:62
 msgid "Play"
@@ -3680,7 +3696,10 @@ msgid ""
 "DuckStation works too, for PlayStation (PS1) games only. Create your account "
 "as above, then download DuckStation for your system from its official site "
 "and open it once, so it creates its settings file."
-msgstr "O DuckStation também funciona, só para jogos de PlayStation (PS1). Crie sua conta como acima, baixe o DuckStation para o seu sistema no site oficial e abra uma vez, para ele criar o arquivo de configurações."
+msgstr ""
+"O DuckStation também funciona, só para jogos de PlayStation (PS1). Crie sua "
+"conta como acima, baixe o DuckStation para o seu sistema no site oficial e "
+"abra uma vez, para ele criar o arquivo de configurações."
 
 #: templates/docs/getting-started.html:73
 msgid ""
@@ -3963,15 +3982,11 @@ msgstr "Rich presence na documentação do RetroAchievements"
 
 #: templates/docs/statuses-and-contributing.html:4
 msgid ""
-"Every achievement is official or unofficial, and belongs to a game's core "
+"Every achievement is official or in testing, and belongs to a game's core "
 "set or to one of its subsets. Its status decides whether unlocking it is "
 "recorded and worth points. Its set decides who plays it. Sets grow from "
 "players writing, testing and reviewing them."
-msgstr ""
-"Toda conquista é oficial ou não oficial e pertence ao set principal de um "
-"jogo ou a um dos subsets dele. O status decide se o desbloqueio é registrado "
-"e vale pontos. O set decide quem joga a conquista. Os sets crescem com "
-"jogadores escrevendo, testando e revisando conquistas."
+msgstr "Toda conquista é oficial ou está em teste e pertence ao set principal de um jogo ou a um dos subsets dele. O status decide se o desbloqueio é registrado e vale pontos. O set decide quem joga a conquista. Os sets crescem com jogadores escrevendo, testando e revisando conquistas."
 
 #: templates/docs/statuses-and-contributing.html:8
 msgid "Statuses"
@@ -3991,13 +4006,9 @@ msgstr ""
 msgid ""
 "Every player receives it too, in the emulator's unofficial list with Test "
 "Unofficial Achievements on, and the game page lists it in its own section. "
-"It is never recorded and never worth points. A new achievement starts "
-"unofficial."
-msgstr ""
-"Todo jogador também recebe a conquista, na lista de não oficiais do "
-"emulador, quando Testar Conquistas Não Oficiais está ativado. A página do "
-"jogo lista essas conquistas numa seção própria. Ela nunca é registrada e "
-"nunca vale pontos. Toda conquista nova começa não oficial."
+"It is never recorded and never worth points. A new achievement starts in "
+"testing."
+msgstr "Todo jogador também recebe a conquista, na lista de não oficiais (Unofficial) do emulador, quando Testar Conquistas Não Oficiais está ativado. A página do jogo lista essas conquistas numa seção própria. Ela nunca é registrada e nunca vale pontos. Toda conquista nova começa em teste."
 
 #: templates/docs/statuses-and-contributing.html:22
 msgid "Who changes a status"
@@ -4005,19 +4016,16 @@ msgstr "Quem muda um status"
 
 #: templates/docs/statuses-and-contributing.html:24
 msgid ""
-"The author or staff make an achievement official or unofficial in the editor."
-msgstr ""
-"O autor ou a equipe pode tornar uma conquista oficial ou não oficial no "
-"editor."
+"The author or staff make an achievement official, or move it back to "
+"testing, in the editor."
+msgstr "O autor ou a equipe torna uma conquista oficial, ou a volta para teste, no editor."
 
 #: templates/docs/statuses-and-contributing.html:25
 msgid ""
-"Making an official achievement unofficial keeps everyone's unlocks but takes "
-"its points out of their totals. Making it official again counts them again."
-msgstr ""
-"Quando uma conquista oficial vira não oficial, os desbloqueios de todo mundo "
-"continuam, mas os pontos dela saem dos totais. Se ela voltar a ser oficial, "
-"os pontos voltam a contar."
+"Moving an official achievement back to testing keeps everyone's unlocks but "
+"takes its points out of their totals. Making it official again counts them "
+"again."
+msgstr "Quando uma conquista oficial volta para teste, os desbloqueios de todo mundo continuam, mas os pontos dela saem dos totais. Se ela voltar a ser oficial, os pontos voltam a contar."
 
 #: templates/docs/statuses-and-contributing.html:30
 msgid "Sets"
@@ -4091,8 +4099,8 @@ msgstr ""
 "comunidade encontrou em cada endereço de memória."
 
 #: templates/docs/statuses-and-contributing.html:52
-msgid "Write and test it unofficial"
-msgstr "Escreva e teste como não oficial"
+msgid "Write it and test it"
+msgstr "Escreva e teste"
 
 #: templates/docs/statuses-and-contributing.html:53
 msgid ""
@@ -4369,8 +4377,8 @@ msgid "Order achievements"
 msgstr "Ordenar conquistas"
 
 #: templates/games/partials/panel-achievements.html:23
-msgid "Show unofficial"
-msgstr "Mostrar não oficiais"
+msgid "Show in testing"
+msgstr "Mostrar em teste"
 
 #: templates/games/partials/panel-achievements.html:46
 #, python-format
@@ -4549,12 +4557,9 @@ msgstr "Escreva conquistas"
 #: templates/home.html:94
 msgid ""
 "Put what the game asks of every player in its core set, and the challenges "
-"in a subset. Approved developers write achievements, test them unofficial "
-"and make them official."
-msgstr ""
-"O que o jogo pede de todo jogador vai no set principal, e os desafios vão "
-"num subset. Desenvolvedores aprovados escrevem as conquistas, testam como "
-"não oficiais e depois tornam oficiais."
+"in a subset. Approved developers write achievements, test them and make them "
+"official."
+msgstr "O que o jogo pede de todo jogador vai no set principal, e os desafios vão num subset. Desenvolvedores aprovados escrevem as conquistas, testam e depois tornam oficiais."
 
 #: templates/home.html:95
 msgid "How to write achievements →"
@@ -5195,6 +5200,35 @@ msgstr "Jogue este jogo para poder reportar problemas nas conquistas dele."
 msgid "Log in to report a problem"
 msgstr "Entre para reportar um problema"
 
+#~ msgid "Make selected achievements unofficial"
+#~ msgstr "Tornar não oficiais as conquistas selecionadas"
+
+#, python-format
+#~ msgid "%(count)d achievement made unofficial."
+#~ msgid_plural "%(count)d achievements made unofficial."
+#~ msgstr[0] "%(count)d conquista deixou de ser oficial."
+#~ msgstr[1] "%(count)d conquistas deixaram de ser oficiais."
+
+#~ msgid "Unofficial"
+#~ msgstr "Não oficial"
+
+#, python-format
+#~ msgid ""
+#~ "Your achievement “%(achievement)s” in the %(set)s subset is now "
+#~ "unofficial."
+#~ msgstr ""
+#~ "Sua conquista “%(achievement)s” do subset %(set)s deixou de ser oficial."
+
+#, python-format
+#~ msgid "Your achievement “%(achievement)s” is now unofficial."
+#~ msgstr "Sua conquista “%(achievement)s” deixou de ser oficial."
+
+#~ msgid "Save it unofficial"
+#~ msgstr "Salve como não oficial"
+
+#~ msgid "Show unofficial"
+#~ msgstr "Mostrar não oficiais"
+
 #~ msgid "Retro achievement sets anyone can start."
 #~ msgstr "Sets de conquistas retrô que qualquer um pode começar."
 
@@ -5304,9 +5338,6 @@ msgstr "Entre para reportar um problema"
 
 #~ msgid "Publish selected achievements as community"
 #~ msgstr "Publicar as conquistas selecionadas como comunidade"
-
-#~ msgid "Move selected achievements back to draft"
-#~ msgstr "Voltar as conquistas selecionadas para rascunho"
 
 #~ msgid ""
 #~ "A draft reaches only its author, in the emulator's unofficial list, and "

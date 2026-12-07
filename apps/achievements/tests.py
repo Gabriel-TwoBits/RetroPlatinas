@@ -556,7 +556,7 @@ def _create_with_status(game, user, status):
     ("action", "target_status", "expected_message"),
     [
         ("make_official", Achievement.STATUS_OFFICIAL, "1 achievement made official."),
-        ("make_unofficial", Achievement.STATUS_UNOFFICIAL, "1 achievement made unofficial."),
+        ("make_unofficial", Achievement.STATUS_UNOFFICIAL, "1 achievement moved back to testing."),
     ],
 )
 def test_admin_status_action_changes_only_the_selected_achievements(
@@ -607,7 +607,7 @@ def test_admin_changelist_offers_status_actions_and_coloured_status(admin_client
     assert response.status_code == 200
     for action in STATUS_ACTIONS:
         assert f'value="{action}"' in body
-    assert 'font-weight: bold;">Unofficial</span>' in body
+    assert 'font-weight: bold;">In testing</span>' in body
     assert "column-flags" not in body
 
 

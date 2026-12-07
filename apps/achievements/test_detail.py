@@ -134,8 +134,8 @@ def test_an_unofficial_page_reaches_everyone_without_unlock_counts(client, autho
     anonymous_body = _page(client, unofficial)
     client.force_login(other)
     for body in (anonymous_body, _page(client, unofficial)):
-        assert "Unofficial" in body
-        assert "An unofficial achievement is never awarded" in body
+        assert "In testing" in body
+        assert "An achievement in testing is never awarded" in body
         assert "Players who unlocked it" not in body
 
 

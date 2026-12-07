@@ -358,7 +358,7 @@ def test_history_shows_choice_fields_by_their_label(client, game, author, staff)
     response = client.get(_history_url(achievement), HTTP_ACCEPT_LANGUAGE="en")
 
     [change] = response.context["entries"][0].changes
-    assert change.lines == [("removed", "Official"), ("added", "Unofficial")]
+    assert change.lines == [("removed", "Official"), ("added", "In testing")]
 
 
 def test_history_of_an_unofficial_achievement_is_public(client, game, author, other):

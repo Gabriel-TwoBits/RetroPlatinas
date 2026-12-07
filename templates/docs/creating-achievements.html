@@ -1,7 +1,7 @@
 {% extends "docs/layout.html" %}
 {% load i18n %}
 
-{% block doc_intro %}{% trans "Approved developers and staff write the site's achievements; anyone can apply to be a developer. On a game a developer claimed, only they, their collaborators and staff can add to it. Put what the game asks of every player in its core set and the challenges in a subset. A new achievement starts unofficial. It is never awarded, so you can test it in the emulator before it counts for anyone." %}{% endblock %}
+{% block doc_intro %}{% trans "Approved developers and staff write the site's achievements; anyone can apply to be a developer. On a game a developer claimed, only they, their collaborators and staff can add to it. Put what the game asks of every player in its core set and the challenges in a subset. A new achievement starts in testing. It is never awarded, so you can test it in the emulator before it counts for anyone." %}{% endblock %}
 
 {% block doc_body %}
   {% url 'docs_page' 'statuses-and-contributing' as statuses_url %}
@@ -34,7 +34,7 @@
   </div>
 
   <div class="mt-10">
-    {% include "components/section-heading.html" with title=_("From unofficial to official") accent="gold" %}
+    {% include "components/section-heading.html" with title=_("From testing to official") accent="gold" %}
     <ol class="mt-4 flex flex-col gap-6 border-l-2 border-brand-dim pl-4">
       <li>
         <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">1</span>{% trans "Open the editor" %}</h3>
@@ -46,13 +46,13 @@
         <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "The condition (mem_addr) tells the emulator which memory values unlock the achievement. The syntax is the same as on RetroAchievements, and the pointers below cover the basics." %}</p>
       </li>
       <li>
-        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">3</span>{% trans "Save it unofficial" %}</h3>
+        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">3</span>{% trans "Save it in testing" %}</h3>
         <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "On save, the editor checks the condition with the same rcheevos parser the emulators run and refuses a malformed one, showing the parser's reason. A condition that parses can still be wrong, and only the game can prove it works." %}</p>
       </li>
       <li>
-        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">4</span>{% trans "Test it in DuckStation" %}</h3>
-        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Log in to DuckStation, turn on Test Unofficial Achievements in Settings → Achievements, then close the game and open it again. The emulator only fetches the achievements when a game loads." %}</p>
-        <p class="mt-2 text-sm leading-relaxed text-txt-muted">{% trans "Unofficial achievements appear in the achievement list marked (Unofficial). The pause screen's counter only counts official ones. The pop-up fires when the condition is met, which proves it works, but an unofficial achievement is never recorded or worth points." %}</p>
+        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">4</span>{% trans "Test it in the emulator" %}</h3>
+        <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Log in to RetroArch or DuckStation, turn on Test Unofficial Achievements in Settings → Achievements, then close the game and open it again. The emulator only fetches the achievements when a game loads." %}</p>
+        <p class="mt-2 text-sm leading-relaxed text-txt-muted">{% trans "Achievements in testing appear in the emulator's achievement list marked (Unofficial). The pause screen's counter only counts official ones. The pop-up fires when the condition is met, which proves it works, but an achievement in testing is never recorded or worth points." %}</p>
         <p class="mt-2 text-sm leading-relaxed text-txt-muted">{% trans "An achievement of a bonus or challenge subset loads only after you turn on Play this subset in that subset's section of the game page." %}</p>
       </li>
       <li>

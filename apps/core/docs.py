@@ -59,15 +59,15 @@ DOC_PAGES = (
         "creating-achievements",
         _("Creating achievements"),
         _(
-            "Choose the set an achievement belongs in, write its condition, test it unofficial "
-            "and make it official."
+            "Choose the set an achievement belongs in, write its condition, test it and make it "
+            "official."
         ),
     ),
     DocPage(
         "statuses-and-contributing",
         _("Statuses, sets and contributing"),
         _(
-            "What official and unofficial mean, how a core set and its subsets fit together, "
+            "What official and in testing mean, how a core set and its subsets fit together, "
             "and how code notes help."
         ),
         _statuses_context,

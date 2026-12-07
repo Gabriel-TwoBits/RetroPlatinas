@@ -89,7 +89,7 @@ def game_achievements_panel(request, game_id):
     elif order not in page.VALID_ORDERS:
         return HttpResponseBadRequest(gettext("Unknown achievement order"))
     elif unofficial not in page.VALID_UNOFFICIAL:
-        return HttpResponseBadRequest(gettext("Choose whether to show unofficial achievements."))
+        return HttpResponseBadRequest(gettext("Choose whether to show achievements in testing."))
     else:
         view = page.AchievementView(
             filter=achievement_filter,

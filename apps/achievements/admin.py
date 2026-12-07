@@ -105,13 +105,15 @@ class AchievementAdmin(UnlockDeletingAdminMixin, admin.ModelAdmin):
         )
         self.message_user(request, message % {"count": changed})
 
-    @admin.action(description=_("Make selected achievements unofficial"), permissions=("change",))
+    @admin.action(
+        description=_("Move selected achievements back to testing"), permissions=("change",)
+    )
     def make_unofficial(self, request, queryset):
         """Keeps the unlocks; `_change_status` takes the points out of every unlocker's total."""
         changed = self._change_status(request, queryset, Achievement.STATUS_UNOFFICIAL)
         message = ngettext(
-            "%(count)d achievement made unofficial.",
-            "%(count)d achievements made unofficial.",
+            "%(count)d achievement moved back to testing.",
+            "%(count)d achievements moved back to testing.",
             changed,
         )
         self.message_user(request, message % {"count": changed})

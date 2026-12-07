@@ -1,7 +1,7 @@
 {% extends "docs/layout.html" %}
 {% load i18n %}
 
-{% block doc_intro %}{% trans "Every achievement is official or unofficial, and belongs to a game's core set or to one of its subsets. Its status decides whether unlocking it is recorded and worth points. Its set decides who plays it. Sets grow from players writing, testing and reviewing them." %}{% endblock %}
+{% block doc_intro %}{% trans "Every achievement is official or in testing, and belongs to a game's core set or to one of its subsets. Its status decides whether unlocking it is recorded and worth points. Its set decides who plays it. Sets grow from players writing, testing and reviewing them." %}{% endblock %}
 
 {% block doc_body %}
   <div class="mt-8">
@@ -13,7 +13,7 @@
       </div>
       <div class="border-t border-line py-3 first:border-t-0">
         <dt>{% include "components/status-chip.html" with achievement=status_samples.unofficial %}</dt>
-        <dd class="mt-2 text-sm leading-relaxed text-txt-muted">{% trans "Every player receives it too, in the emulator's unofficial list with Test Unofficial Achievements on, and the game page lists it in its own section. It is never recorded and never worth points. A new achievement starts unofficial." %}</dd>
+        <dd class="mt-2 text-sm leading-relaxed text-txt-muted">{% trans "Every player receives it too, in the emulator's unofficial list with Test Unofficial Achievements on, and the game page lists it in its own section. It is never recorded and never worth points. A new achievement starts in testing." %}</dd>
       </div>
     </dl>
   </div>
@@ -21,8 +21,8 @@
   <div class="mt-10">
     {% include "components/section-heading.html" with title=_("Who changes a status") %}
     <ul class="mt-1">
-      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "The author or staff make an achievement official or unofficial in the editor." %}</li>
-      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "Making an official achievement unofficial keeps everyone's unlocks but takes its points out of their totals. Making it official again counts them again." %}</li>
+      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "The author or staff make an achievement official, or move it back to testing, in the editor." %}</li>
+      <li class="border-t border-line py-3 text-sm leading-relaxed text-txt-muted first:border-t-0">{% trans "Moving an official achievement back to testing keeps everyone's unlocks but takes its points out of their totals. Making it official again counts them again." %}</li>
     </ul>
   </div>
 
@@ -49,7 +49,7 @@
         <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Each game page links its code notes, with what the community found at each memory address." %}</p>
       </li>
       <li>
-        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">3</span>{% trans "Write and test it unofficial" %}</h3>
+        <h3 class="font-display text-base font-semibold text-txt"><span class="mr-2 font-data text-brand">3</span>{% trans "Write it and test it" %}</h3>
         <p class="mt-1 text-sm leading-relaxed text-txt-muted">{% trans "Follow the creating achievements guide. Put it in the core set or a subset, and test it in the game before making it official." %}</p>
         <a href="{% url 'docs_page' 'creating-achievements' %}" class="mt-1 inline-block font-data text-xs text-brand">{% trans "Creating achievements →" %}</a>
       </li>

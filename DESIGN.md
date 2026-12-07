@@ -93,6 +93,10 @@ The smallest size is `text-xs` (12px); the source's 9–11px micro-labels are go
 
 ## Canonical product states
 
+The `unofficial` status (rcheevos' term, kept in the data and the protocol) is labelled *In
+testing* (pt-BR *Em teste*) everywhere on the site; only the emulator's own option names
+(*Test Unofficial Achievements*, the *(Unofficial)* list marker) keep the word.
+
 Each state has its own colour (`state-*` tokens) reused across the whole product:
 
 | State | Token | Meaning |
@@ -130,7 +134,7 @@ Each is a small `{% include ... with ... %}` partial, reused across screens:
 | `progress-bar-segmented.html` | `not_pct, beaten_pct, plat_pct, height` | console progression (desktop and mobile) |
 | `console-tag.html` | `label, variant` (table/default), `tone` | console progression, home sets |
 | `stat-line.html` | `label, value, sub` | profile statistics, home numbers, achievement page unlocks |
-| `status-chip.html` | `achievement` | unofficial rows on the game page, achievement page header |
+| `status-chip.html` | `achievement` | rows in testing on the game page, achievement page header |
 | `type-chip.html` | `achievement` | progression and win-condition rows on the game page |
 | `set-chip.html` | `game` | anything of a subset listed outside its section: leaderboard rows, unlock rows, achievement and leaderboard headers, profile subset rows |
 | `set-game-link.html` | `game, link_class` | unlock rows (home, feed, profile), achievement editor header |
@@ -426,8 +430,9 @@ Below `lg` they stack: header, achievements, leaderboards, recent players. There
   - **New achievement in this subset** — a `brand` link for a logged-in viewer, opening the editor
     with that subset chosen.
   - **Rows** — the set's official achievements in the order the emulator receives them, then,
-    only while *Show unofficial* is on, its unofficial ones. An official row carries no status
-    chip; an unofficial one has the outlined *Unofficial* chip in `gold` after its title. The
+    only while *Show in testing* is on, its unofficial ones. An official row carries no status
+    chip; an unofficial one has the outlined *In testing* chip (pt-BR *Em teste*) in `gold`
+    after its title. The
     achievements that beat the game follow it with a type chip (`components/type-chip.html`):
     *Progression* outlined in `line2` with muted text, *Win condition* in `state-beaten`; a
     standard or missable achievement has none. For a logged-in viewer an unlocked badge has a
@@ -442,7 +447,7 @@ Below `lg` they stack: header, achievements, leaderboards, recent players. There
   the query (`?filter=&order=&unofficial=`), so changing one keeps the others; an unknown value
   answers 400 and a subset has no panel route (404). Logged-in viewers get *All / Unlocked /
   Locked* and *Original order / Unlocked first* (the unlocked rows first, each part in the
-  original order), the active chip in `brand`. Everyone gets *Show unofficial* with the game's
+  original order), the active chip in `brand`. Everyone gets *Show in testing* with the game's
   unofficial count, `gold` when on, when the game has any; off by default. The filter and order
   apply to every set, official and unofficial rows alike. Each set has its own empty state per
   filter.

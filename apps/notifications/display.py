@@ -23,10 +23,10 @@ def _status_template(notification, in_subset):
         return gettext("Your achievement “%(achievement)s” is now official.")
     elif params["new_status"] == Achievement.STATUS_UNOFFICIAL and in_subset:
         return gettext(
-            "Your achievement “%(achievement)s” in the %(set)s subset is now unofficial."
+            "Your achievement “%(achievement)s” in the %(set)s subset is back in testing."
         )
     elif params["new_status"] == Achievement.STATUS_UNOFFICIAL:
-        return gettext("Your achievement “%(achievement)s” is now unofficial.")
+        return gettext("Your achievement “%(achievement)s” is back in testing.")
     else:
         raise ValueError(
             f"Notification {notification.pk} has unknown status {params['new_status']!r}"

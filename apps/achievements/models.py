@@ -150,7 +150,7 @@ class Achievement(TranslatedText, models.Model):
     STATUS_UNOFFICIAL = "unofficial"
     STATUS_CHOICES = [
         (STATUS_OFFICIAL, _("Official")),
-        (STATUS_UNOFFICIAL, _("Unofficial")),
+        (STATUS_UNOFFICIAL, _("In testing")),
     ]
 
     # The rcheevos achievement types, sent verbatim as `Type`; "" is a standard achievement.

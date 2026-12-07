@@ -261,7 +261,7 @@ def test_a_game_without_unofficial_achievements_offers_no_unofficial_switch(
     client, crash, achievements
 ):
     body = _page(client, crash)
-    assert "Show unofficial" not in body
+    assert "Show in testing" not in body
     assert ">Official one<" in body
 
 
@@ -271,12 +271,12 @@ def test_a_set_with_only_unofficial_achievements_lists_them_when_asked(
 ):
     body = _page(client, crash)
     assert f">{UNOFFICIAL_TITLE}<" not in body
-    assert re.search(r'aria-pressed="false"[^>]*>Show unofficial <span[^>]*>1</span>', body, re.S)
+    assert re.search(r'aria-pressed="false"[^>]*>Show in testing <span[^>]*>1</span>', body, re.S)
 
     shown = _panel(client, crash, "achievements", unofficial="1")
     assert f">{UNOFFICIAL_TITLE}<" in shown
     assert "No achievements yet" not in shown
-    assert re.search(r'aria-pressed="true"[^>]*>Show unofficial', shown, re.S)
+    assert re.search(r'aria-pressed="true"[^>]*>Show in testing', shown, re.S)
 
 
 @pytest.mark.django_db
@@ -305,15 +305,15 @@ def test_only_unofficial_achievements_carry_a_status_chip(
     body = _panel(client, crash, "achievements", unofficial="1")
     for title in ("Official one", "Official two", "Official three"):
         assert "rounded-chip" not in _status_chip(body, title)
-    assert 'text-gold">Unofficial</span>' in _status_chip(body, UNOFFICIAL_TITLE)
+    assert 'text-gold">In testing</span>' in _status_chip(body, UNOFFICIAL_TITLE)
 
 
 @pytest.mark.django_db
 @pytest.mark.parametrize(
     ("language", "core", "switch", "chip"),
     [
-        ("en", "Core set", "Show unofficial", "Unofficial"),
-        ("pt-br", "Set principal", "Mostrar não oficiais", "Não oficial"),
+        ("en", "Core set", "Show in testing", "In testing"),
+        ("pt-br", "Set principal", "Mostrar em teste", "Em teste"),
     ],
 )
 def test_sections_switch_and_chip_follow_the_viewer_language(
@@ -341,7 +341,7 @@ def test_making_an_achievement_official_moves_it_and_serves_it_as_core(
     )
 
     body = _page(client, crash)
-    assert "Show unofficial" not in body
+    assert "Show in testing" not in body
     assert "rounded-chip" not in _status_chip(body, UNOFFICIAL_TITLE)
     assert _served_flags(client, rival, RIVAL_TOKEN, crash) == {
         UNOFFICIAL_TITLE: ACHIEVEMENT_FLAGS_CORE
@@ -494,7 +494,7 @@ def test_an_anonymous_visitor_gets_the_unofficial_switch_alone(
 ):
     body = _page(client, crash)
 
-    assert "Show unofficial" in body
+    assert "Show in testing" in body
     assert ORDER_GROUP not in body
     assert FILTERS_GROUP not in body
 

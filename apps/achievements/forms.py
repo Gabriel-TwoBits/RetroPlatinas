@@ -65,7 +65,7 @@ class AchievementForm(forms.ModelForm):
             ),
             "status": _(
                 "Every player receives both. An official achievement is awarded and worth points. "
-                "An unofficial one sits in the emulator's unofficial list and is never awarded."
+                "One in testing sits in the emulator's unofficial list and is never awarded."
             ),
         }
         widgets = {
