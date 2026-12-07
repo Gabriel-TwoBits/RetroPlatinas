@@ -471,8 +471,70 @@ podman-compose down -v        # stop AND delete volumes (full reset)
   `web` applies migrations, then serves with gunicorn; static files are served by WhiteNoise
   with hashed names. `/health/` answers `ok` while the database and the cache do.
 - **Behind the tunnel:** `retroplatinas.settings.prod` trusts Cloudflare's `X-Forwarded-Proto`
-  for HTTPS and `CF-Connecting-IP` for the client's address (login throttling and the API log
+  for HTTPS and `CF-Connecting-IP` for the client's address (login throttling and the logs
   key on it), which holds only while `web` publishes no port.
+- **Logs:** every service logs to journald, kept for the 90 days the privacy policy promises; see
+  [Reading the logs](#reading-the-logs), which also sets that retention.
+
+### Reading the logs
+
+Every container logs to journald, which keeps the lines when a deploy removes and recreates a
+container. As the host user that runs the site (containers are named
+`<project>_<service>_1`, here with `-p retroplatinas-prod`):
+
+```bash
+journalctl --user CONTAINER_NAME=retroplatinas-prod_web_1 --since "1 hour ago"  # the site
+journalctl --user CONTAINER_NAME=retroplatinas-prod_web_1 -f                    # follow it
+journalctl --user CONTAINER_NAME=retroplatinas-prod_tunnel_1 --since today      # the tunnel
+```
+
+Each line of the site is `<time> <level> <channel> <fields>`, its fields `key=value` pairs (a
+value with a space is quoted, `-` is no value, control characters are escaped, and a value is cut
+at 128 characters):
+
+| Channel | What | Fields |
+| --- | --- | --- |
+| `retroplatinas.access` | One line per request, except static files, images and `/health/` | `method`, `path` (an emailed link's token shows as `<token>`), `status`, `ms`, `ip`, `user` (signed in), `r` and `u` (the emulator's action and claimed user), `ua` |
+| `retroplatinas.security` | Security events, below | `event`, `ip` and `path` when a request caused it, then the event's own |
+| `apps.*` | The site's own warnings and errors | |
+| `django.*`, `gunicorn.*` | Server errors with their traceback, CSRF refusals, worker restarts | |
+
+| Event | Level | When |
+| --- | --- | --- |
+| `login_succeeded`, `login_failed` | INFO, WARNING | A password login on the site, the admin or the emulator (`path` says which) |
+| `login_locked` | WARNING | A login or password check refused by the failed-login limits |
+| `password_check_failed` | WARNING | A wrong current password when changing it or deleting the account |
+| `password_changed`, `password_reset_requested`, `password_reset_completed` | INFO | |
+| `account_registered`, `registration_email_taken`, `email_verified`, `account_deleted` | INFO | `account_deleted` names the account before it is anonymized |
+| `email_throttled` | WARNING | An email the send limits refused |
+| `progress_reset` | INFO | A player deleted their own unlocks (`game`, `achievement`) |
+| `api_token_rejected` | WARNING | An emulator request with an unknown token, or with another user's (`token_owner`) |
+| `anticheat_flagged` | WARNING | A `SuspiciousActivity` row, with its detail |
+| `developer_role_granted` | INFO | Staff approved a developer application (`by`) |
+
+No line holds a password, a token or an email address. Some searches (`-o cat` drops journald's
+own prefix):
+
+```bash
+web="journalctl --user CONTAINER_NAME=retroplatinas-prod_web_1 -o cat"
+$web --since yesterday | grep 'WARNING retroplatinas.security'  # security warnings of a day
+$web | grep -F 'ip=203.0.113.7 '                                 # everything one address did
+$web | grep -E 'user=alice( |$)'                                # everything one account did
+$web --since today | grep -A30 ' ERROR '                         # errors, with their traceback
+```
+
+**Retention.** The privacy policy promises the lines are deleted after 90 days. journald's limits
+are host-wide and need root: in `/etc/systemd/journald.conf.d/retention.conf`
+
+```ini
+[Journal]
+MaxRetentionSec=90day
+# Journal files are deleted whole: one per day keeps the deletion within a day of the 90.
+MaxFileSec=1day
+```
+
+then `systemctl restart systemd-journald`. A size cap (`SystemMaxUse`) also drops the oldest lines
+once reached; check with `journalctl --disk-usage` that it holds 90 days.
 
 ## Troubleshooting
 

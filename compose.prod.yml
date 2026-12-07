@@ -2,10 +2,14 @@
 # Settings and secrets come from .env, all required; .env.prod.example lists them.
 #   podman-compose -f compose.prod.yml -p retroplatinas-prod up -d --build
 # Every service restarts "always": at boot, podman-restart.service starts only that policy.
+# Every service logs to journald, which keeps the lines when a container is removed and recreated
+# (a deploy does that); README.md's "Reading the logs" says how to read them.
 services:
   db:
     image: docker.io/library/postgres:16-alpine
     restart: always
+    logging: &journald
+      driver: journald
     volumes:
       # A volume on the host's own disk: Postgres needs file ownership and a reliable fsync,
       # which a disk like NTFS over FUSE does not give. The backup service copies it to DATA_DIR.
@@ -23,6 +27,7 @@ services:
   redis:
     image: docker.io/library/redis:7-alpine
     restart: always
+    logging: *journald
     command: redis-server --appendonly yes
     volumes:
       - redis_data:/data
@@ -37,6 +42,7 @@ services:
       context: .
       dockerfile: Containerfile
     restart: always
+    logging: *journald
     userns_mode: keep-id
     command:
       - sh
@@ -78,6 +84,7 @@ services:
   backup:
     image: docker.io/library/postgres:16-alpine
     restart: always
+    logging: *journald
     # A compressed dump a day; dumps older than BACKUP_KEEP_DAYS are deleted.
     command:
       - sh
@@ -115,6 +122,7 @@ services:
     # Pinned: a new release is taken on purpose, by changing this tag.
     image: docker.io/cloudflare/cloudflared:2026.12.0
     restart: always
+    logging: *journald
     # The tunnel's public hostname, set in Cloudflare's dashboard, points at http://web:8000.
     command: tunnel --no-autoupdate run
     environment:
