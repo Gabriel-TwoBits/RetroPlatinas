@@ -3,7 +3,7 @@ from io import StringIO
 import pytest
 from django.core.management import CommandError, call_command
 
-from apps.games.management.commands.import_ps1_catalog import PLAYSTATION_RA_ID, catalog_title
+from apps.games.management.commands.import_catalog import catalog_title, is_retail_game
 from apps.games.models import SET_TYPE_BONUS, Console, Game
 
 DAT = """<?xml version="1.0"?>
@@ -21,6 +21,21 @@ DAT = """<?xml version="1.0"?>
 """
 # What the DAT above imports: one game per title, no demos.
 DAT_TITLES = ["Ape Escape", "Crash Bandicoot", "Final Fantasy VII"]
+# No-Intro's DATs have no categories: the tags mark what is not a retail game.
+NO_INTRO_DAT = """<?xml version="1.0"?>
+<datafile>
+  <header><name>Nintendo - Super Nintendo Entertainment System</name></header>
+  <game name="Donkey Kong Country (USA)"><description>Donkey Kong Country (USA)</description></game>
+  <game name="Donkey Kong Country (USA) (Rev 2)"><description>DKC</description></game>
+  <game name="Super Donkey Kong (Japan)"><description>Super Donkey Kong (Japan)</description></game>
+  <game name="Donkey Kong Country (USA) (Beta)"><description>Beta</description></game>
+  <game name="Super Mario World (USA) (Kiosk Demo)"><description>Kiosk</description></game>
+  <game name="[BIOS] Nintendo Super System (USA)"><description>BIOS</description></game>
+</datafile>
+"""
+NO_INTRO_TITLES = ["Donkey Kong Country", "Super Donkey Kong"]
+PLAYSTATION_RA_ID = 12
+SNES_RA_ID = 3
 
 
 @pytest.fixture
@@ -35,9 +50,9 @@ def dat(tmp_path):
     return path
 
 
-def _import(path):
+def _import(path, console="PS1"):
     out = StringIO()
-    call_command("import_ps1_catalog", str(path), stdout=out)
+    call_command("import_catalog", console, str(path), stdout=out)
     return out.getvalue()
 
 
@@ -107,6 +122,35 @@ def test_a_missing_file_is_refused(playstation, tmp_path):
         _import(tmp_path / "missing.dat")
 
 
-def test_the_playstation_console_must_exist(db, dat):
+def test_the_console_must_exist(db, dat):
     with pytest.raises(CommandError, match="loaddata consoles"):
         _import(dat)
+
+
+@pytest.mark.parametrize(
+    ("name", "category", "retail"),
+    [
+        ("Crash Bandicoot (USA)", "Games", True),
+        ("Spyro the Dragon (USA) (Demo)", "Demos", False),
+        ("Donkey Kong Country (USA) (Rev 2)", None, True),
+        ("Donkey Kong Country (USA) (Beta)", None, False),
+        ("Star Fox (USA) (Proto 2)", None, False),
+        ("Super Mario World (USA) (Kiosk Demo)", None, False),
+        ("[BIOS] Nintendo Super System (USA)", None, False),
+    ],
+)
+def test_only_retail_games_are_imported(name, category, retail):
+    assert is_retail_game(name, category) is retail
+
+
+def test_a_no_intro_dat_imports_its_retail_games_on_their_console(playstation, tmp_path):
+    snes = Console.objects.create(ra_id=SNES_RA_ID, name="Super Nintendo", short_name="SNES")
+    path = tmp_path / "snes.dat"
+    path.write_text(NO_INTRO_DAT)
+
+    output = _import(path, console="snes")
+
+    titles = list(Game.objects.filter(console=snes).values_list("title", flat=True))
+    assert titles == NO_INTRO_TITLES
+    assert not Game.objects.filter(console=playstation).exists()
+    assert "2 added" in output
