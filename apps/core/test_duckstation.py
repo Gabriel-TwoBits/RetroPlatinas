@@ -7,7 +7,7 @@ from http import HTTPStatus
 
 import pytest
 
-from apps.core.duckstation import UTF8_BOM
+from apps.core.setup_scripts import UTF8_BOM
 
 SH_PATH = "/docs/duckstation-setup.sh"
 PS1_PATH = "/docs/duckstation-setup.ps1"

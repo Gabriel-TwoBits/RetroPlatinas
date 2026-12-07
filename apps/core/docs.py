@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from django.utils.translation import gettext_lazy as _
 
 from apps.achievements.models import Achievement
-from apps.core.duckstation import server_url
+from apps.core.setup_scripts import server_url
 from apps.games.models import GameHash
 
 GETTING_STARTED = "getting-started"
