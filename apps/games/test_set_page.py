@@ -42,7 +42,9 @@ def _user(username, **fields):
     return User.objects.create_user(username=username, password=PASSWORD, **fields)
 
 
-def _achievement(game, author, title, status=Achievement.STATUS_OFFICIAL):
+def _achievement(
+    game, author, title, status=Achievement.STATUS_OFFICIAL, achievement_type=Achievement.TYPE_NONE
+):
     return Achievement.objects.create(
         game=game,
         author=author,
@@ -51,6 +53,7 @@ def _achievement(game, author, title, status=Achievement.STATUS_OFFICIAL):
         points=POINTS,
         mem_addr="0xH0001=1",
         status=status,
+        type=achievement_type,
     )
 
 
@@ -285,6 +288,97 @@ def test_a_subset_completed_in_hardcore_earns_its_own_seal(client, sets, player)
     assert 'text-brand2">Completed</span>' in _section(body, sets.bonus)
     assert "Platinum</span>" not in _section(body, sets.core)
     assert "Completed</span>" not in _section(body, sets.challenge)
+
+
+class Beating:
+    """Two levels and two alternative endings in the core set of `sets`, beside its standard
+    achievement."""
+
+    def __init__(self, sets, author):
+        self.levels = [
+            _achievement(
+                sets.core, author, f"Level {n}", achievement_type=Achievement.TYPE_PROGRESSION
+            )
+            for n in (1, 2)
+        ]
+        self.endings = [
+            _achievement(sets.core, author, title, achievement_type=Achievement.TYPE_WIN_CONDITION)
+            for title in ("Good ending", "Bad ending")
+        ]
+
+
+@pytest.fixture
+def beating(sets, author):
+    return Beating(sets, author)
+
+
+@pytest.mark.django_db
+def test_every_progression_and_one_ending_beat_the_game(client, sets, beating, player):
+    for achievement in [*beating.levels, beating.endings[1]]:
+        _unlock(player, achievement, hardcore=False)
+    client.force_login(player)
+
+    core = _section(_page(client, sets.core), sets.core)
+
+    assert 'text-state-beaten">Beaten</span>' in core
+    assert "bg-state-beaten" in core
+    assert "progression 2/2 · win condition 1/2" in core
+
+
+@pytest.mark.django_db
+def test_a_missing_level_leaves_the_game_unbeaten(client, sets, beating, player):
+    for achievement in [beating.levels[0], *beating.endings]:
+        _unlock(player, achievement, hardcore=False)
+    client.force_login(player)
+
+    core = _section(_page(client, sets.core), sets.core)
+
+    assert "Beaten</span>" not in core
+    assert "bg-state-progress" in core
+    assert "progression 1/2 · win condition 2/2" in core
+
+
+@pytest.mark.django_db
+def test_the_platinum_replaces_the_beaten_seal(client, sets, beating, player):
+    for achievement in [sets.core_one, *beating.levels, *beating.endings]:
+        _unlock(player, achievement, hardcore=True)
+    client.force_login(player)
+
+    core = _section(_page(client, sets.core), sets.core)
+
+    assert 'text-state-platinum">Platinum</span>' in core
+    assert "Beaten</span>" not in core
+
+
+@pytest.mark.django_db
+def test_a_game_without_beating_types_shows_no_count(client, sets, player):
+    client.force_login(player)
+
+    core = _section(_page(client, sets.core), sets.core)
+
+    assert "progression " not in core
+    assert "win condition " not in core
+
+
+@pytest.mark.django_db
+def test_rows_name_the_achievements_that_beat_the_game(client, sets, beating):
+    core = _section(_page(client, sets.core), sets.core)
+
+    assert core.count('text-txt-muted">Progression</span>') == len(beating.levels)
+    assert core.count('text-state-beaten">Win condition</span>') == len(beating.endings)
+
+
+@pytest.mark.django_db
+def test_the_beaten_seal_and_counts_are_translated(client, sets, beating, player):
+    for achievement in [*beating.levels, beating.endings[0]]:
+        _unlock(player, achievement, hardcore=False)
+    client.force_login(player)
+
+    core = _section(_page(client, sets.core, language="pt-br"), sets.core)
+
+    assert 'text-state-beaten">Zerado</span>' in core
+    assert "progressão 2/2 · vitória 1/2" in core
+    assert ">Condição de vitória</span>" in core
 
 
 @pytest.mark.django_db

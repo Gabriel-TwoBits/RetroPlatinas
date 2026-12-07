@@ -288,8 +288,48 @@ def playing_now():
     )
 
 
-# Unlocking every official achievement of these types beats a game.
-BEATING_TYPES = (Achievement.TYPE_PROGRESSION, Achievement.TYPE_WIN_CONDITION)
+@dataclass
+class BeatingProgress:
+    """How far a user is from beating a game: its official progression and win-condition
+    achievements, and how many of each the user unlocked in any mode."""
+
+    progression: int
+    progression_unlocked: int
+    win_conditions: int
+    win_conditions_unlocked: int
+
+    @property
+    def beaten(self):
+        """Every progression achievement and any one win condition, as on RetroAchievements:
+        several win conditions are alternative endings. Without a win condition the progression
+        alone beats the game; without either, nothing does."""
+        if self.progression == 0 and self.win_conditions == 0:
+            return False
+        else:
+            return self.progression_unlocked == self.progression and (
+                self.win_conditions == 0 or self.win_conditions_unlocked > 0
+            )
+
+
+def beating_progress(achievements, softcore_ids):
+    """`achievements` are a game's official `(id, type)`; `softcore_ids` what the user unlocked
+    in any mode."""
+    progression = {
+        achievement_id
+        for achievement_id, achievement_type in achievements
+        if achievement_type == Achievement.TYPE_PROGRESSION
+    }
+    win_conditions = {
+        achievement_id
+        for achievement_id, achievement_type in achievements
+        if achievement_type == Achievement.TYPE_WIN_CONDITION
+    }
+    return BeatingProgress(
+        progression=len(progression),
+        progression_unlocked=len(progression & softcore_ids),
+        win_conditions=len(win_conditions),
+        win_conditions_unlocked=len(win_conditions & softcore_ids),
+    )
 
 
 PERCENT = 100
@@ -346,11 +386,13 @@ def _game_progress(played, achievements, hardcore_ids, softcore_ids, subsets):
     """`achievements` are the game's official `(id, points, type)`; the id sets hold what the
     user unlocked in each mode, softcore covering both."""
     ids = {achievement_id for achievement_id, _, _ in achievements}
-    beating_ids = {
-        achievement_id
-        for achievement_id, _, achievement_type in achievements
-        if achievement_type in BEATING_TYPES
-    }
+    beating = beating_progress(
+        [
+            (achievement_id, achievement_type)
+            for achievement_id, _, achievement_type in achievements
+        ],
+        softcore_ids,
+    )
     core = set_progress(played.game, ids, hardcore_ids, softcore_ids)
     return GameProgress(
         played=played,
@@ -360,7 +402,7 @@ def _game_progress(played, achievements, hardcore_ids, softcore_ids, subsets):
         points_unlocked=sum(
             points for achievement_id, points, _ in achievements if achievement_id in softcore_ids
         ),
-        beaten=bool(beating_ids) and beating_ids <= softcore_ids,
+        beaten=beating.beaten,
         platinum=core.complete,
         subsets=subsets,
     )
@@ -399,9 +441,10 @@ def played_games_progress(user):
     """A `GameProgress` for each core game the user played, on any of its discs or subsets, most
     recently played first.
 
-    A game is beaten once every official progression and win-condition achievement is unlocked
-    in any mode, and platinum once every official achievement is unlocked in hardcore; a subset
-    is complete once every official achievement of it is unlocked in hardcore.
+    A game is beaten once every official progression achievement and any one official win
+    condition are unlocked in any mode (`BeatingProgress.beaten`), and platinum once every
+    official achievement is unlocked in hardcore; a subset is complete once every official
+    achievement of it is unlocked in hardcore.
     """
     records_by_core = {}
     for record in PlayerGame.objects.filter(user=user).select_related(

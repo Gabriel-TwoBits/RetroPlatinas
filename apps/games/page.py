@@ -101,6 +101,12 @@ SUBSET_SEAL = pgettext_lazy("subset seal", "Completed")
 CORE_ACCENT = "brand"
 CORE_SEAL_TONE = "state-platinum"
 SUBSET_ACCENT = "brand2"
+# The seal a viewer earns on the core set by beating the game, until the platinum replaces it.
+BEATEN_SEAL = _("Beaten")
+BEATEN_SEAL_TONE = "state-beaten"
+UNSEALED_BAR_TONE = "state-progress"
+PROGRESSION_COUNT = _("progression %(unlocked)s/%(total)s")
+WIN_CONDITION_COUNT = _("win condition %(unlocked)s/%(total)s")
 
 RECENT_PLAYERS_SHOWN = 20
 
@@ -186,25 +192,72 @@ def _unofficial(rows):
     return [row for row in rows if row["achievement"].status == Achievement.STATUS_UNOFFICIAL]
 
 
+def _unlocked_ids(rows):
+    """`(hardcore_ids, softcore_ids)` of the viewer's unlocks among `rows`, softcore covering
+    both modes."""
+    hardcore_ids = set()
+    softcore_ids = set()
+    for row in rows:
+        if row["state"] == STATE_HARDCORE:
+            # A hardcore unlock writes its softcore twin.
+            hardcore_ids.add(row["achievement"].pk)
+            softcore_ids.add(row["achievement"].pk)
+        elif row["state"] == STATE_SOFTCORE:
+            softcore_ids.add(row["achievement"].pk)
+        else:
+            # Locked, or an anonymous visitor's row.
+            pass
+    return hardcore_ids, softcore_ids
+
+
 def _progress(set_game, official_rows, viewer):
     """The viewer's `SetProgress` on the set, `None` for an anonymous visitor."""
     if not viewer.is_authenticated:
         return None
     else:
-        hardcore_ids = set()
-        softcore_ids = set()
-        for row in official_rows:
-            if row["state"] == STATE_HARDCORE:
-                # A hardcore unlock writes its softcore twin.
-                hardcore_ids.add(row["achievement"].pk)
-                softcore_ids.add(row["achievement"].pk)
-            elif row["state"] == STATE_SOFTCORE:
-                softcore_ids.add(row["achievement"].pk)
-            else:
-                # Locked.
-                pass
+        hardcore_ids, softcore_ids = _unlocked_ids(official_rows)
         official_ids = {row["achievement"].pk for row in official_rows}
         return stats.set_progress(set_game, official_ids, hardcore_ids, softcore_ids)
+
+
+def _beating(set_game, official_rows, viewer):
+    """The viewer's `BeatingProgress` on the core set; `None` on a subset, which is never beaten,
+    and for an anonymous visitor."""
+    if set_game.is_subset or not viewer.is_authenticated:
+        return None
+    else:
+        _hardcore_ids, softcore_ids = _unlocked_ids(official_rows)
+        return stats.beating_progress(
+            [(row["achievement"].pk, row["achievement"].type) for row in official_rows],
+            softcore_ids,
+        )
+
+
+def _beating_counts(beating):
+    """The `font-data` parts under the core set's progress: each beating type the game has."""
+    if beating is None:
+        return []
+    else:
+        counts = [
+            (PROGRESSION_COUNT, beating.progression_unlocked, beating.progression),
+            (WIN_CONDITION_COUNT, beating.win_conditions_unlocked, beating.win_conditions),
+        ]
+        return [
+            template % {"unlocked": unlocked, "total": total}
+            for template, unlocked, total in counts
+            if total
+        ]
+
+
+def _earned_seal(identity, progress, beating):
+    """`{"label", "tone"}` of the seal the viewer holds on the set: its own once complete, else
+    *Beaten* on a beaten core set; `None` without one."""
+    if progress is not None and progress.complete:
+        return {"label": identity["seal"], "tone": identity["seal_tone"]}
+    elif beating is not None and beating.beaten:
+        return {"label": BEATEN_SEAL, "tone": BEATEN_SEAL_TONE}
+    else:
+        return None
 
 
 def _percent(progress):
@@ -246,6 +299,7 @@ def opt_in_context(subset, opted_in):
 def _set_section(set_game, rows, viewer, view, opted_in_ids, discs):
     official = _official(rows)
     progress = _progress(set_game, official, viewer)
+    beating = _beating(set_game, official, viewer)
     if view.unofficial:
         listed = rows
     else:
@@ -275,6 +329,11 @@ def _set_section(set_game, rows, viewer, view, opted_in_ids, discs):
         opt_in = opt_in_context(set_game, set_game.pk in opted_in_ids)
     else:
         opt_in = None
+    earned_seal = _earned_seal(identity, progress, beating)
+    if earned_seal is None:
+        bar_tone = UNSEALED_BAR_TONE
+    else:
+        bar_tone = earned_seal["tone"]
     return {
         **identity,
         "game": set_game,
@@ -285,6 +344,9 @@ def _set_section(set_game, rows, viewer, view, opted_in_ids, discs):
         "official_points": sum(row["achievement"].points for row in official),
         "progress": progress,
         "percent": _percent(progress),
+        "earned_seal": earned_seal,
+        "bar_tone": bar_tone,
+        "beating_counts": _beating_counts(beating),
         "opt_in": opt_in,
         "discs": discs.get(set_game.pk),
     }

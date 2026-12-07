@@ -40,15 +40,18 @@
         {% if set.progress and set.official_achievements %}
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
             <div class="h-1.5 min-w-24 flex-1 overflow-hidden rounded-full bg-elevated">
-              <div class="h-full {% if set.progress.complete %}bg-{{ set.seal_tone }}{% else %}bg-state-progress{% endif %}" style="width:{{ set.percent }}%"></div>
+              <div class="h-full bg-{{ set.bar_tone }}" style="width:{{ set.percent }}%"></div>
             </div>
             <span class="font-data text-xs text-txt-muted">
               {% blocktrans with unlocked=set.progress.unlocked.softcore total=set.progress.achievements hardcore=set.progress.unlocked.hardcore percent=set.percent %}{{ unlocked }}/{{ total }} unlocked ({{ hardcore }} hardcore) · {{ percent }}%{% endblocktrans %}
             </span>
-            {% if set.progress.complete %}
-              <span class="rounded-chip border border-current px-1.5 font-data text-xs font-semibold text-{{ set.seal_tone }}">{{ set.seal }}</span>
+            {% if set.earned_seal %}
+              <span class="rounded-chip border border-current px-1.5 font-data text-xs font-semibold text-{{ set.earned_seal.tone }}">{{ set.earned_seal.label }}</span>
             {% endif %}
           </div>
+          {% if set.beating_counts %}
+            <div class="font-data text-xs text-txt-faint">{{ set.beating_counts|join:" · " }}</div>
+          {% endif %}
         {% endif %}
         {% if set.opt_in %}
           {% include "games/partials/opt-in.html" with subset=set.opt_in.subset opted_in=set.opt_in.opted_in %}

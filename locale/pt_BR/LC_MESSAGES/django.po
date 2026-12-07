@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RetroPlatinas\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 12:04-0300\n"
+"POT-Creation-Date: 2026-12-07 13:35-0300\n"
 "PO-Revision-Date: 2026-05-23 18:15-0300\n"
 "Last-Translator: RetroPlatinas\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -113,7 +113,7 @@ msgstr "amizades"
 msgid "Platinum"
 msgstr "Platinado"
 
-#: apps/accounts/profile.py:46
+#: apps/accounts/profile.py:46 apps/games/page.py:105
 msgid "Beaten"
 msgstr "Zerado"
 
@@ -522,7 +522,7 @@ msgstr "revisões de conquista"
 #: templates/accounts/partials/identity-header.html:58
 #: templates/accounts/partials/sec-recent-unlocks.html:15
 #: templates/feed/partials/feed-list.html:14
-#: templates/games/partials/achievement-row.html:18 templates/home.html:147
+#: templates/games/partials/achievement-row.html:19 templates/home.html:147
 #: templates/tickets/detail.html:21
 msgid "hardcore"
 msgstr "hardcore"
@@ -542,7 +542,7 @@ msgstr "desbloqueios de usuário"
 #: apps/achievements/models.py:420
 #: templates/accounts/partials/identity-header.html:58
 #: templates/accounts/partials/sec-recent-unlocks.html:15
-#: templates/games/partials/achievement-row.html:18 templates/home.html:147
+#: templates/games/partials/achievement-row.html:19 templates/home.html:147
 #: templates/tickets/detail.html:21
 msgid "softcore"
 msgstr "softcore"
@@ -1331,6 +1331,16 @@ msgctxt "subset seal"
 msgid "Completed"
 msgstr "Concluído"
 
+#: apps/games/page.py:108
+#, python-format
+msgid "progression %(unlocked)s/%(total)s"
+msgstr "progressão %(unlocked)s/%(total)s"
+
+#: apps/games/page.py:109
+#, python-format
+msgid "win condition %(unlocked)s/%(total)s"
+msgstr "vitória %(unlocked)s/%(total)s"
+
 #: apps/games/views.py:36
 msgid "Invalid games filter"
 msgstr "Filtro de jogos inválido"
@@ -2081,7 +2091,7 @@ msgstr "Desbloqueios recentes"
 
 #: templates/accounts/partials/sec-recent-unlocks.html:14
 #: templates/achievements/detail.html:21
-#: templates/games/partials/achievement-row.html:24
+#: templates/games/partials/achievement-row.html:25
 #, python-format
 msgid "%(points)s pt"
 msgid_plural "%(points)s pts"
@@ -2607,7 +2617,7 @@ msgstr[0] "%(notes)s anotação"
 msgstr[1] "%(notes)s anotações"
 
 #: templates/achievements/code-notes.html:37
-#: templates/games/partials/achievement-row.html:26
+#: templates/games/partials/achievement-row.html:27
 msgid "Edit"
 msgstr "Editar"
 
@@ -2639,7 +2649,7 @@ msgid "Edit achievement"
 msgstr "Editar conquista"
 
 #: templates/achievements/detail.html:32 templates/achievements/edit.html:51
-#: templates/games/partials/achievement-row.html:28
+#: templates/games/partials/achievement-row.html:29
 msgid "History"
 msgstr "Histórico"
 
@@ -2734,6 +2744,7 @@ msgid "Files left out"
 msgstr "Arquivos deixados de fora"
 
 #: templates/base.html:8
+#, python-format
 msgid ""
 "Each game's core set is its normal 100%%, without walls of missables and "
 "grinds. Challenges are opt-in subsets."
@@ -4276,15 +4287,15 @@ msgstr ""
 "%(unlocked)s/%(total)s desbloqueadas (%(hardcore)s no hardcore) · "
 "%(percent)s%%"
 
-#: templates/games/partials/panel-achievements.html:57
+#: templates/games/partials/panel-achievements.html:60
 msgid "Plays when you open the game from one of these discs:"
 msgstr "Roda quando você abre o jogo com um destes discos:"
 
-#: templates/games/partials/panel-achievements.html:64
+#: templates/games/partials/panel-achievements.html:67
 msgid "No disc is linked to this subset yet."
 msgstr "Nenhum disco está vinculado a este subset ainda."
 
-#: templates/games/partials/panel-achievements.html:72
+#: templates/games/partials/panel-achievements.html:75
 msgid "New achievement in this subset"
 msgstr "Nova conquista neste subset"
 

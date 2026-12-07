@@ -102,7 +102,7 @@ Each state has its own colour (`state-*` tokens) reused across the whole product
 | hardcore | `state-hardcore` `#e0552f` | red border over gold; no save states |
 | softcore | `state-softcore` `#7e93b1` | blue border; valid unlock, same points |
 | progress | `state-progress` `#d8922f` | amber; set started, not beaten |
-| beaten | `state-beaten` `#5cc48c` | green; every official progression and win-condition achievement unlocked, any mode |
+| beaten | `state-beaten` `#5cc48c` | green; every official progression achievement and any one win condition unlocked, any mode |
 | platinum | `state-platinum` `#c2c9d8` | steel-platinum; every official achievement of a game's core set unlocked in hardcore |
 | subset completed | `brand2` `#b09cff` | violet; every official achievement of a subset unlocked in hardcore |
 
@@ -131,6 +131,7 @@ Each is a small `{% include ... with ... %}` partial, reused across screens:
 | `console-tag.html` | `label, variant` (table/default), `tone` | console progression, home sets |
 | `stat-line.html` | `label, value, sub` | profile statistics, home numbers, achievement page unlocks |
 | `status-chip.html` | `achievement` | unofficial rows on the game page, achievement page header |
+| `type-chip.html` | `achievement` | progression and win-condition rows on the game page |
 | `set-chip.html` | `game` | anything of a subset listed outside its section: leaderboard rows, unlock rows, achievement and leaderboard headers, profile subset rows |
 | `set-game-link.html` | `game, link_class` | unlock rows (home, feed, profile), achievement editor header |
 | `subset-progress.html` | `subsets` | profile games played (desktop cards and completion, mobile cards and completion) |
@@ -171,6 +172,9 @@ inside its core game:
 - **Seals** — the **platinum** (`state-platinum`) is the core set's: every official achievement
   of it unlocked in hardcore. A subset with every official achievement unlocked in hardcore
   earns its own **Completed** seal (`brand2`; pt-BR *Concluído*). Neither counts the other.
+  Before the platinum, the core set shows **Beaten** (`state-beaten`; pt-BR *Zerado*) once every
+  official progression achievement and any one win condition are unlocked in any mode: several
+  win conditions are alternative endings. A subset is never beaten.
 - **Points** — every set's official achievements score, so points, the ranking and the
   achievements counted on the profile cover subsets too.
 
@@ -404,9 +408,11 @@ Below `lg` they stack: header, achievements, leaderboards, recent players. There
   - **Totals** — a `font-data` line: the set's achievements and their points (`gold`), counting
     only the official ones.
   - **Progress** — for a logged-in viewer, on a set with official achievements: a bar
-    (`state-progress`, or the seal's colour once complete), "*n*/*total* unlocked (*h* hardcore)
-    · *pct*%" (floored), and the outlined seal chip when earned: *Platinum* on the core set,
-    *Completed* on a subset.
+    (`state-progress`, or the colour of the seal held), "*n*/*total* unlocked (*h* hardcore)
+    · *pct*%" (floored), and the outlined seal chip when earned: *Beaten*, then *Platinum*, on
+    the core set, *Completed* on a subset. Under it, on a core set with progression or
+    win-condition achievements, a faint `font-data` line counts each: "progression *n*/*total* ·
+    win condition *n*/*total*".
   - **Opt-in** (bonus and challenge subsets) — every subset is off until the player turns it on.
     A logged-in viewer gets an outlined `role="switch"` button, *Play this subset* with an
     *On*/*Off* mark (`brand` border and dot when on), that POSTs `play=on|off` to
@@ -421,8 +427,10 @@ Below `lg` they stack: header, achievements, leaderboards, recent players. There
     with that subset chosen.
   - **Rows** — the set's official achievements in the order the emulator receives them, then,
     only while *Show unofficial* is on, its unofficial ones. An official row carries no status
-    chip; an unofficial one has the outlined *Unofficial* chip in `gold` after its title. For a
-    logged-in viewer an unlocked badge has a
+    chip; an unofficial one has the outlined *Unofficial* chip in `gold` after its title. The
+    achievements that beat the game follow it with a type chip (`components/type-chip.html`):
+    *Progression* outlined in `line2` with muted text, *Win condition* in `state-beaten`; a
+    standard or missable achievement has none. For a logged-in viewer an unlocked badge has a
     2px `state-hardcore` or `state-softcore` border with the mode and local date under the
     description; a locked one comes from the `_lock` route, faded, with muted text. An anonymous
     visitor sees the plain badges, no progress and no unlock filters. Each title links to the

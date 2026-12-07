@@ -1,0 +1,11 @@
+{% comment %}
+  Outlined chip naming the achievements that beat a game: progression muted, win condition in
+  state-beaten. Args: achievement
+{% endcomment %}
+{% if achievement.type == "progression" %}
+  <span class="rounded-chip border border-line2 px-1.5 font-data text-xs font-normal text-txt-muted">{{ achievement.get_type_display }}</span>
+{% elif achievement.type == "win_condition" %}
+  <span class="rounded-chip border border-current px-1.5 font-data text-xs font-normal text-state-beaten">{{ achievement.get_type_display }}</span>
+{% else %}
+  {# A standard or missable achievement does not beat the game: no chip. #}
+{% endif %}
