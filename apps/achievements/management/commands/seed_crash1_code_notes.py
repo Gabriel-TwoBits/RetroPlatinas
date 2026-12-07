@@ -1,40 +1,17 @@
-import re
 from pathlib import Path
 
 from django.core.management.base import BaseCommand
 
+from apps.achievements.management import code_notes_document
 from apps.achievements.management.crash1 import seed_crash1_game
-from apps.achievements.models import CodeNote
 
 CODE_NOTES_PATH = (
     Path(__file__).resolve().parents[3] / "games" / "code-notes" / "crash-bandicoot-1.md"
 )
-CODE_NOTES_TABLE_HEADING = "## All code notes"
-CODE_NOTES_ROW = re.compile(r"^\| `(0x[0-9a-f]+)` \| [^|]* \| (.*) \|$", re.MULTILINE)
-CODE_NOTES_ROW_START = re.compile(r"^\| `0x", re.MULTILINE)
 
 
 def load_code_notes():
-    document = CODE_NOTES_PATH.read_text(encoding="utf-8")
-    if CODE_NOTES_TABLE_HEADING not in document:
-        raise ValueError(f"{CODE_NOTES_PATH} has no '{CODE_NOTES_TABLE_HEADING}' table")
-
-    table = document.split(CODE_NOTES_TABLE_HEADING, 1)[1]
-    notes = [
-        (address, note.replace("<br>", "\n").replace(r"\|", "|"))
-        for address, note in CODE_NOTES_ROW.findall(table)
-    ]
-
-    expected = len(CODE_NOTES_ROW_START.findall(table))
-    if not expected:
-        raise ValueError(f"{CODE_NOTES_PATH} has no code-note rows")
-    if len(notes) != expected:
-        raise ValueError(
-            f"{CODE_NOTES_PATH}: parsed {len(notes)} of {expected} code-note rows — "
-            "a row does not match the expected `| \\`0xADDR\\` | type | note |` layout"
-        )
-
-    return notes
+    return code_notes_document.load_code_notes(CODE_NOTES_PATH)
 
 
 class Command(BaseCommand):
@@ -43,18 +20,10 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         code_notes = load_code_notes()
         game, author = seed_crash1_game()
-
-        existing = set(CodeNote.objects.filter(game=game).values_list("address", flat=True))
-        created = CodeNote.objects.bulk_create(
-            [
-                CodeNote(game=game, author=author, address=address, note=note)
-                for address, note in code_notes
-                if address not in existing
-            ]
-        )
+        created, existing = code_notes_document.seed_code_notes(game, author, code_notes)
         self.stdout.write(
             self.style.SUCCESS(
-                f"Seeded {len(created)} code notes "
-                f"({len(code_notes)} total, {len(existing)} already present)."
+                f"Seeded {created} code notes "
+                f"({len(code_notes)} total, {existing} already present)."
             )
         )
