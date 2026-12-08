@@ -107,6 +107,9 @@ so. The search that reaches the events is also the instrument that measures them
 6. **Turn the measurement into points**: rank the levels by median effort and death share, spread them
    over 1–5 inside the stage tier (bosses around 10, the easy ones lower), and **show the user the table
    with the numbers behind each value for approval before any seed sets them**.
+7. **Round the set's total.** Once the values are graded, bring the set's total to a round number
+   (500, 750, 1000) whenever a nudge within the tiers allows it, and show that nudge in the proposal.
+   The Crash core set closes at 750.
 
 What made the explorer able to clear a level in the first place, worth reusing:
 

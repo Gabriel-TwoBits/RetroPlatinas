@@ -68,7 +68,7 @@ LEVEL_POINTS = {
     "Heavy Machinery": 4,
     "Cortex Power": 3,
     "Generator Room": 3,
-    "Toxic Waste": 3,
+    "Toxic Waste": 2,
     "The High Road": 5,
     "Slippery Climb": 5,
     "Lights Out": 4,

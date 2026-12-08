@@ -45,8 +45,8 @@ Titles and descriptions are our own.
 | Koala Kayo | 5 | the fight won against Koala Kong returns to the map |
 | Suit Pressed | 10 | the fight won against Pinstripe returns to the map |
 | Formula Spilled | 10 | the fight won against Dr. Nitrus Brio returns to the map |
-| Key to the Hog | 15 | the key is won in Sunset Vista's Cortex bonus round |
-| Key to the Dark | 15 | the key is won in Jaws of Darkness' Cortex bonus round |
+| Key to the Hog | 25 | the key is won in Sunset Vista's Cortex bonus round |
+| Key to the Dark | 25 | the key is won in Jaws of Darkness' Cortex bonus round |
 | Bandicoot Triumphant | 25 | the fight won against Dr. Neo Cortex loads the ending (win condition) |
 | Bridge of Gems | 50 | Crash reaches Tawna over The Great Hall's gem bridge, the secret ending (win condition) |
 

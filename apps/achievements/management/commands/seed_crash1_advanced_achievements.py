@@ -168,7 +168,7 @@ class KeyAchievement:
 # A key is won by reaching it in the stage's Cortex bonus round: the bit rises on the round's own
 # level, c1 `LID_BONUSCORTEX` (measured on hand-played rounds, with Crash still in the round).
 CORTEX_BONUS_LEVEL_ID = 0x34
-KEY_POINTS = 15
+KEY_POINTS = 25  # the hardest bonus rounds; also brings the core set to a round 750
 KEY_ACHIEVEMENTS = (
     KeyAchievement(
         "Key to the Hog",

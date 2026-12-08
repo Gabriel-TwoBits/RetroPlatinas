@@ -102,6 +102,13 @@ LEVEL_COUNT = len(LEVEL_ACHIEVEMENTS)
 # RetroAchievements' scoring tier for beating a stage (ra-developer-docs/achievement-scoring.md).
 STAGE_TIER_MIN_POINTS = 0
 STAGE_TIER_MAX_POINTS = 5
+# The core set's total, kept round (achievement-authoring/how-AI-generates-achievements.md).
+CORE_SET_TOTAL_POINTS = 750
+CORE_SET_SEEDS = (
+    "seed_crash1_level_achievements",
+    "seed_crash1_advanced_achievements",
+    "seed_crash1_collectible_achievements",
+)
 CODE_NOTE_COUNT = 113
 EDITED_POINTS = 10
 SEED_COMMANDS = (
@@ -377,6 +384,15 @@ def test_seed_level_achievements_creates_official_set(seeded_game):
         assert achievement.status == Achievement.STATUS_OFFICIAL
         assert achievement.type == Achievement.TYPE_PROGRESSION
         assert achievement.author.username == IMPORT_AUTHOR
+
+
+@pytest.mark.django_db
+def test_seeded_core_set_totals_a_round_number():
+    for command in CORE_SET_SEEDS:
+        call_command(command, verbosity=0)
+
+    core = Achievement.objects.filter(game__title=GAME_TITLE, game__parent_game__isnull=True)
+    assert sum(core.values_list("points", flat=True)) == CORE_SET_TOTAL_POINTS
 
 
 def test_level_points_grade_every_stage_inside_the_stage_tier():
