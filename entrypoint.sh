@@ -13,10 +13,8 @@ tailwindcss -i static/css/input.css -o static/css/output.css --minify
 python manage.py collectstatic --noinput > /dev/null
 
 # The mem_addr checker the achievement editor runs compiles from vendor/rcheevos on first use;
-# checking a trivial trigger here compiles it at startup instead of during a web request. The
-# script rebuilds only when check-mem-addr.c changes, not vendor/rcheevos, so drop the binary first
-# to rebuild from the current sources.
-rm -f .cache/check-mem-addr
-bash scripts/check-mem-addr.sh '0=1' > /dev/null
+# checking a trivial trigger here compiles it at startup instead of during a web request. On its own
+# the script rebuilds only when check-mem-addr.c changes, not vendor/rcheevos, so the rebuild is forced.
+CHECK_MEM_ADDR_REBUILD=1 bash scripts/check-mem-addr.sh '0=1' > /dev/null
 
 exec "$@"
