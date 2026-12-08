@@ -40,9 +40,9 @@ Titles and descriptions are our own.
 | Golden Experiment | 25 | … of The Lab: the yellow gem |
 | Found in the Dark | 25 | … of Fumbling in the Dark, a secret stage |
 | Whole Hoard | 25 | … of Whole Hog, a secret stage |
-| Chief Toppled | 10 | the fight won against Papu Papu returns to the map |
-| Kangaroo Court | 10 | the fight won against Ripper Roo returns to the map |
-| Koala Kayo | 10 | the fight won against Koala Kong returns to the map |
+| Chief Toppled | 5 | the fight won against Papu Papu returns to the map |
+| Kangaroo Court | 5 | the fight won against Ripper Roo returns to the map |
+| Koala Kayo | 5 | the fight won against Koala Kong returns to the map |
 | Suit Pressed | 10 | the fight won against Pinstripe returns to the map |
 | Formula Spilled | 10 | the fight won against Dr. Nitrus Brio returns to the map |
 | Key to the Hog | 15 | the key is won in Sunset Vista's Cortex bonus round |

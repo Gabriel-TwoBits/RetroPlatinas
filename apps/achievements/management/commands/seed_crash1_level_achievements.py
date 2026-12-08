@@ -4,7 +4,6 @@ from django.db import transaction
 from apps.achievements.management.crash1 import seed_crash1_game, upsert_achievements
 from apps.achievements.models import Achievement
 
-ACHIEVEMENT_POINTS = 5
 # c1 `cur_lid_ro`: byte 1 of GOOL global 0 (`lid << 8`, set by `GoolInitLid`), the loaded level.
 LEVEL_ID_ADDRESS = "0xH6188d"
 # c1 `LID_LEVELEND`: the Stage Clear screen, loaded only when a stage is finished.
@@ -49,6 +48,38 @@ LEVEL_ACHIEVEMENTS = [
     ("Whole Hog", 0x1E),
 ]
 
+# Points inside RetroAchievements' stage tier (0-5), graded by island and by each stage's
+# reputation instead of one flat value: the first island is the easiest, the third the hardest.
+LEVEL_POINTS = {
+    "N. Sanity Beach": 1,
+    "Jungle Rollers": 2,
+    "The Great Gate": 2,
+    "Boulders": 2,
+    "Upstream": 2,
+    "Rolling Stones": 3,
+    "Hog Wild": 3,
+    "Native Fortress": 3,
+    "Up the Creek": 3,
+    "The Lost City": 3,
+    "Temple Ruins": 3,
+    "Road to Nowhere": 4,
+    "Boulder Dash": 3,
+    "Sunset Vista": 4,
+    "Heavy Machinery": 4,
+    "Cortex Power": 3,
+    "Generator Room": 3,
+    "Toxic Waste": 3,
+    "The High Road": 5,
+    "Slippery Climb": 5,
+    "Lights Out": 4,
+    "Jaws of Darkness": 4,
+    "Castle Machinery": 4,
+    "The Lab": 4,
+    "The Great Hall": 1,  # the walk to Cortex's fight
+    "Fumbling in the Dark": 4,
+    "Whole Hog": 4,
+}
+
 
 def rcheevos_hex(value):
     """A constant in rcheevos syntax: a bare `0x2d` would be a memory read."""
@@ -86,7 +117,7 @@ class Command(BaseCommand):
                 title,
                 build_description(title),
                 build_mem_addr(level_id),
-                ACHIEVEMENT_POINTS,
+                LEVEL_POINTS[title],
                 Achievement.TYPE_PROGRESSION,
             )
             for title, level_id in LEVEL_ACHIEVEMENTS

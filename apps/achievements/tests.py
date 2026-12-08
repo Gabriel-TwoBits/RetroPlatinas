@@ -17,7 +17,6 @@ from apps.achievements.management import crash1_pt_br
 from apps.achievements.management.commands import seed_crash1_code_notes as seed_code_notes
 from apps.achievements.management.commands.seed_crash1_advanced_achievements import (
     BOSS_FIGHTS,
-    BOSS_POINTS,
     ENDING_POINTS,
     GEM_ACHIEVEMENTS,
     KEY_ACHIEVEMENTS,
@@ -66,8 +65,8 @@ from apps.achievements.management.commands.seed_crash1_leaderboards import (
     leaderboards,
 )
 from apps.achievements.management.commands.seed_crash1_level_achievements import (
-    ACHIEVEMENT_POINTS,
     LEVEL_ACHIEVEMENTS,
+    LEVEL_POINTS,
     build_description,
     build_mem_addr,
 )
@@ -100,6 +99,9 @@ MEM_ADDR_PATTERN = re.compile(
 )
 HEX = 16
 LEVEL_COUNT = len(LEVEL_ACHIEVEMENTS)
+# RetroAchievements' scoring tier for beating a stage (ra-developer-docs/achievement-scoring.md).
+STAGE_TIER_MIN_POINTS = 0
+STAGE_TIER_MAX_POINTS = 5
 CODE_NOTE_COUNT = 113
 EDITED_POINTS = 10
 SEED_COMMANDS = (
@@ -125,7 +127,7 @@ EDITED_COLLECTIBLE_POINTS = 15  # no collectible achievement is seeded with this
 ADVANCED_COUNT = len(advanced_achievements())
 ADVANCED_POINTS = {
     **{title: points for title, _stage, _map_index, points in GEM_ACHIEVEMENTS},
-    **{fight.title: BOSS_POINTS for fight in BOSS_FIGHTS},
+    **{fight.title: fight.points for fight in BOSS_FIGHTS},
     **{key.title: KEY_POINTS for key in KEY_ACHIEVEMENTS},
     NORMAL_ENDING_TITLE: ENDING_POINTS,
     SECRET_ENDING_TITLE: SECRET_ENDING_POINTS,
@@ -371,10 +373,19 @@ def test_seed_level_achievements_creates_official_set(seeded_game):
     achievements = seeded_game.achievements.all()
     assert achievements.count() == LEVEL_COUNT
     for achievement in achievements:
-        assert achievement.points == ACHIEVEMENT_POINTS
+        assert achievement.points == LEVEL_POINTS[achievement.title]
         assert achievement.status == Achievement.STATUS_OFFICIAL
         assert achievement.type == Achievement.TYPE_PROGRESSION
         assert achievement.author.username == IMPORT_AUTHOR
+
+
+def test_level_points_grade_every_stage_inside_the_stage_tier():
+    titles = [title for title, _level_id in LEVEL_ACHIEVEMENTS]
+    assert sorted(LEVEL_POINTS) == sorted(titles)
+    assert all(
+        STAGE_TIER_MIN_POINTS <= points <= STAGE_TIER_MAX_POINTS for points in LEVEL_POINTS.values()
+    )
+    assert len(set(LEVEL_POINTS.values())) > 1
 
 
 @pytest.mark.django_db
@@ -441,7 +452,7 @@ def test_seed_level_achievements_refuses_two_rows_with_one_title():
         author=original.author,
         title="Boulders",
         description="old",
-        points=ACHIEVEMENT_POINTS,
+        points=LEVEL_POINTS["Boulders"],
         mem_addr="0xH61998=1",
         status=Achievement.STATUS_OFFICIAL,
     )
@@ -466,7 +477,7 @@ def test_patch_exposes_seeded_level_achievements(client, seeded_game, player_tok
     assert len(achievements) == LEVEL_COUNT
     for achievement in achievements:
         assert achievement["Flags"] == ACHIEVEMENT_FLAGS_CORE
-        assert achievement["Points"] == ACHIEVEMENT_POINTS
+        assert achievement["Points"] == LEVEL_POINTS[achievement["Title"]]
         assert achievement["Type"] == Achievement.TYPE_PROGRESSION
         assert MEM_ADDR_PATTERN.match(achievement["MemAddr"]), achievement["MemAddr"]
 
@@ -495,13 +506,13 @@ def test_awardachievement_unlocks_seeded_achievement(client, seeded_game, player
     data = response.json()
 
     assert data["Success"] is True
-    assert data["SoftcoreScore"] == ACHIEVEMENT_POINTS
+    assert data["SoftcoreScore"] == LEVEL_POINTS["N. Sanity Beach"]
     assert data["Score"] == 0
     assert data["AchievementsRemaining"] == LEVEL_COUNT - 1
     assert UserUnlock.objects.filter(user=user, achievement=achievement, hardcore=False).exists()
 
     user.refresh_from_db()
-    assert user.softcore_points == ACHIEVEMENT_POINTS
+    assert user.softcore_points == LEVEL_POINTS["N. Sanity Beach"]
 
 
 @pytest.mark.django_db
@@ -515,7 +526,7 @@ def test_awardachievement_seeded_is_one_shot(client, seeded_game, player_token):
 
     assert UserUnlock.objects.filter(user=user, achievement=achievement).count() == 1
     user.refresh_from_db()
-    assert user.softcore_points == ACHIEVEMENT_POINTS
+    assert user.softcore_points == LEVEL_POINTS["Jungle Rollers"]
 
 
 @pytest.mark.django_db
@@ -531,8 +542,8 @@ def test_awardachievement_seeded_hardcore_creates_both_unlocks(client, seeded_ga
     assert UserUnlock.objects.filter(user=user, achievement=achievement, hardcore=False).exists()
     assert UserUnlock.objects.filter(user=user, achievement=achievement, hardcore=True).exists()
     user.refresh_from_db()
-    assert user.softcore_points == ACHIEVEMENT_POINTS
-    assert user.hardcore_points == ACHIEVEMENT_POINTS
+    assert user.softcore_points == LEVEL_POINTS["The Great Gate"]
+    assert user.hardcore_points == LEVEL_POINTS["The Great Gate"]
 
 
 ACHIEVEMENT_CHANGELIST_URL = "/admin/achievements/achievement/"
@@ -1378,7 +1389,7 @@ def test_seed_advanced_achievements_refuses_two_rows_with_one_title(advanced_gam
         author=original.author,
         title=BOSS_TITLE,
         description="old",
-        points=BOSS_POINTS,
+        points=PAPU_PAPU.points,
         mem_addr="0xH000105=0",
         status=Achievement.STATUS_OFFICIAL,
     )

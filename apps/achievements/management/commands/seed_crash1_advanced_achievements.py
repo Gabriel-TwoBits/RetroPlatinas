@@ -81,7 +81,8 @@ COLOURED_GEMS = {
 # boss's health reaching 0 is not the win: Crash can still die before the fight leaves (Ripper Roo's
 # arena keeps exploding TNT after his last hit), and the respawn restarts the fight at full health
 # (harness scenario `ripper-roo-death-after-last-hit`).
-BOSS_POINTS = 10
+BOSS_POINTS = 10  # RetroAchievements' boss tier
+EASY_BOSS_POINTS = 5  # the first island's bosses and Koala Kong
 
 
 @dataclass(frozen=True)
@@ -90,6 +91,7 @@ class BossFight:
     boss: str
     level_id: int  # c1 `LID_*`
     description: str
+    points: int
 
 
 BOSS_FIGHTS = (
@@ -98,30 +100,35 @@ BOSS_FIGHTS = (
         "Papu Papu",
         0x0A,
         "Defeat Papu Papu, the tribal chief guarding the way to Rolling Stones.",
+        EASY_BOSS_POINTS,
     ),
     BossFight(
         "Kangaroo Court",
         "Ripper Roo",
         0x17,
         "Defeat Ripper Roo, the kangaroo guarding the way to The Lost City.",
+        EASY_BOSS_POINTS,
     ),
     BossFight(
         "Koala Kayo",
         "Koala Kong",
         0x21,
         "Defeat Koala Kong, the muscle-bound koala guarding the way to Cortex's island.",
+        EASY_BOSS_POINTS,
     ),
     BossFight(
         "Suit Pressed",
         "Pinstripe",
         0x08,
         "Defeat Pinstripe Potoroo in his office at the power plant.",
+        BOSS_POINTS,
     ),
     BossFight(
         "Formula Spilled",
         "Dr. Nitrus Brio",
         0x1B,
         "Defeat Dr. Nitrus Brio and the monster his potions make of him.",
+        BOSS_POINTS,
     ),
 )
 
@@ -286,7 +293,7 @@ def advanced_achievements():
             fight.title,
             fight.description,
             build_boss_mem_addr(fight),
-            BOSS_POINTS,
+            fight.points,
             # Every boss bars the way on, so beating it is part of finishing the game.
             Achievement.TYPE_PROGRESSION,
         )

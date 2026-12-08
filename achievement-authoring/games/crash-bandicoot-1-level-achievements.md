@@ -7,13 +7,14 @@
 > **Validated** in the headless harness (`achievement-authoring/harness/`) against `SCUS-94900 — Crash
 > Bandicoot (USA)`; see **Validation** for exactly what, and what still needs the in-game check.
 
-The "finish the level" achievements, 5 points each, created as `official` in the core set.
+The "finish the level" achievements, created as `official` in the core set. Each is worth 1 to 5
+points (`LEVEL_POINTS` in the seed), graded by island and by the stage's reputation.
 
 ## Seeding
 
 `python manage.py seed_crash1_level_achievements` is idempotent:
 
-- a missing achievement is created in the core set (`official`, 5 points, type `progression`, author
+- a missing achievement is created in the core set (`official`, its `LEVEL_POINTS`, type `progression`, author
   `ra-import`);
 - an existing one, **matched by title** in the core set or the bonus subset (another subset of the game is
   left alone), moves to the core set and gets the current `mem_addr`, description and type, so a fixed
