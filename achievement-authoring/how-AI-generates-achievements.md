@@ -86,7 +86,46 @@ When the search cannot reach an event in reasonable time (99 lives, stages it ne
 poke is acceptable **only** as secondary evidence, labelled as such, and the event goes on the human's
 checklist.
 
-## 6. Orchestration
+## 6. Points from measured difficulty
+
+Points follow the RetroAchievements tiers (`ra-developer-docs/achievement-scoring.md`): 0–5 for a
+stage, 10 for a boss, 25 for beating the game, 50 for its completion. Within a tier the values are
+**never flat**: the first stages of a game are easy and later ones harder, unevenly, and the points say
+so. The search that reaches the events is also the instrument that measures them:
+
+1. **Chain the game.** Clear it level by level from a cold boot with the explorer, saving a state at the
+   start of each level (the state after the previous clear). Every level then has its own start state.
+2. **Measure each level from its start state** with the final version of the explorer, several seeds
+   (three or more) and the same time budget for every level. Per run, record: won or not, the search's
+   iterations (effort, independent of the CPU load, unlike seconds), the share of rollouts that lose a
+   life (density of hazards) and the length of the winning route in frames (length of the level).
+3. **Take the median over the seeds**, counting a seed that ran out of time as at least its iterations. The
+   spread between seeds is large (tenfold within one level), so one seed is noise.
+4. **Forbid shortcuts that skip the level** (a warp barrel): otherwise the effort measures the shortcut.
+5. **Name the bias.** A search that restarts from saved states does not feel reflex difficulty: a mine
+   cart level looks easy to it. Weigh the death share for such levels and say so in the proposal.
+6. **Turn the measurement into points**: rank the levels by median effort and death share, spread them
+   over 1–5 inside the stage tier (bosses around 10, the easy ones lower), and **show the user the table
+   with the numbers behind each value for approval before any seed sets them**.
+
+What made the explorer able to clear a level in the first place, worth reusing:
+
+- Cells that tell real progress apart: the room or entrance id, the position in signed coordinates
+  (unsigned, a step left of the origin becomes a cell 64 thousand pixels away), mode flags such as
+  "inside a barrel cannon", and a boss's health on boss levels so each hit is progress.
+- Half of the restarts from the most recently found cells (the frontier), the rest weighted towards
+  cells visited least; input macros of varying lengths (4 to 32 frames), not one fixed length.
+- A changed explorer invalidates the measurements taken with the previous one: measure everything again.
+- When a level is not cleared, save the furthest state reached in its main room: a person plays from
+  there with `play.py` instead of from the start.
+- Run long batches under `nice -n 19`, one container per search; the main `pytest` and the harness tests
+  not at the same time (they share the dev Redis, which the suite clears).
+
+**Rescoring a live set**: the seed commands set points only when they create an achievement, so a new
+value goes into the seed (for new environments) and, where the set already exists, through the web
+editor or the admin, which recount every unlocker's totals (`apps/achievements/scoring.py`).
+
+## 7. Orchestration
 
 The work ran as a pipeline of AI agents, one roadmap PR at a time:
 
@@ -110,7 +149,7 @@ needed a second path.
 Achievement work ran in a separate git worktree with its own database and a throwaway container
 (the disc and BIOS mounted read-only), in parallel with the site work, and was merged at the end.
 
-## 7. Hand-off to the human
+## 8. Hand-off to the human
 
 Each achievement doc in `games/` ends with **"Still for the in-game check (DuckStation)"**: the
 exact events the harness could not prove (unreached stages, poked values, bonus rounds, DuckStation's
@@ -124,7 +163,8 @@ Achievements" if the achievement is new, and makes it official once it behaves.
 3. Condition built by a seed command (idempotent, updates existing rows by title, in its set).
 4. `check-mem-addr.sh` passes.
 5. A scenario that fires it and the look-alike scenarios that must not, all `OK` in the harness.
-6. Three-lens review; findings fixed or rejected with a reason.
-7. Definition of done passes, harness included (with the disc mounted).
-8. Its doc lists what is still for the in-game check and its set; the user validates it in DuckStation
+6. Its points come from the measured difficulty and the user approved them.
+7. Three-lens review; findings fixed or rejected with a reason.
+8. Definition of done passes, harness included (with the disc mounted).
+9. Its doc lists what is still for the in-game check and its set; the user validates it in DuckStation
    (opted into the subset first when it is in one).
