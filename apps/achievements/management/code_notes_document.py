@@ -15,6 +15,8 @@ def load_code_notes(path):
     document = path.read_text(encoding="utf-8")
     if CODE_NOTES_TABLE_HEADING not in document:
         raise ValueError(f"{path} has no '{CODE_NOTES_TABLE_HEADING}' table")
+    else:
+        pass  # the table is there: parse it
 
     table = document.split(CODE_NOTES_TABLE_HEADING, 1)[1]
     notes = [

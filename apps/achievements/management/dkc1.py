@@ -34,6 +34,8 @@ def seed_dkc1_game():
             f"GameHash {USA_REV2_MD5} belongs to game {rom_hash.game_id} ({rom_hash.game}), "
             f"not to {GAME_TITLE!r} (game {game.pk})"
         )
+    else:
+        pass  # the hash is this game's
     author, _ = get_user_model().objects.get_or_create(
         username=IMPORT_AUTHOR, defaults={"is_active": False}
     )
